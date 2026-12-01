@@ -1,0 +1,7 @@
+{
+  "name": "abate_la_torre",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
