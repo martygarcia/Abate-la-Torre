@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar class="modal-toolbar">
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">Cancelar</ion-button>
+    </ion-buttons>
+    <ion-title>Nueva partida</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="confirm-btn" (click)="confirm()" [strong]="true">Comenzar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding modal-content">
+  <p class="modal-intro">Forja tu identidad antes de entrar a la torre.</p>
+  <ion-item class="modal-item" lines="full">
+    <ion-input labelPlacement="stacked" label="Nombre" [(ngModel)]="nombre" placeholder="Tu nombre" type="text"
+      autocomplete="name"></ion-input>
+  </ion-item>
+  <ion-item class="modal-item" lines="full">
+    <ion-input labelPlacement="stacked" label="Nickname" [(ngModel)]="nickname" placeholder="Tu apodo en la torre"
+      type="text" autocomplete="nickname"></ion-input>
+  </ion-item>
+  <ion-item class="modal-item" lines="full">
+    <ion-input labelPlacement="stacked" label="Correo" [(ngModel)]="correo" placeholder="correo@ejemplo.com"
+      type="email" autocomplete="email"></ion-input>
+  </ion-item>
+</ion-content>

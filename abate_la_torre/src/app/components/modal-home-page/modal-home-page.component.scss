@@ -1,0 +1,51 @@
+:host {
+  --background: #0f0d0b;
+}
+
+.modal-toolbar {
+  --background: linear-gradient(180deg, #1a1612 0%, #0f0d0b 100%);
+  --color: #e8e0d4;
+  --border-color: #6b5a42;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.modal-toolbar ion-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e8dcc8;
+}
+
+.confirm-btn {
+  --color: #c9a86c;
+  font-weight: 700;
+}
+
+.modal-content {
+  --background: #0f0d0b;
+  color: #e8e0d4;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+.modal-intro {
+  margin: 0 0 20px;
+  font-size: 0.85rem;
+  color: #a89a86;
+  line-height: 1.5;
+}
+
+.modal-item {
+  --background: #141210;
+  --color: #e8e0d4;
+  --border-color: #4a4032;
+  --highlight-color-focused: #c9a86c;
+  margin-bottom: 8px;
+  border-radius: 2px;
+}
+
+.modal-item ion-input {
+  --color: #e8e0d4;
+  --placeholder-color: #5c5346;
+}
