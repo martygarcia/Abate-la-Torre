@@ -1,0 +1,87 @@
+<div class="game-screen">
+  <header class="game-topbar">
+    <span class="floor-label">Piso {{ floor }}</span>
+    <span class="energy-label">Energía: {{ energy }} / 3</span>
+  </header>
+
+  <section class="combat-area" aria-label="Área de combate">
+    <!-- Jugador (izquierda) -->
+    <div class="entity-panel player-panel">
+      <p class="entity-name">{{ player.name }}</p>
+      <div class="avatar player-avatar" aria-hidden="true">
+        <span class="avatar-icon">⚔</span>
+      </div>
+      <div class="stats">
+        <div class="stat-row">
+          <span class="stat-label">Vida</span>
+          <span class="stat-value">{{ player.hp }} / {{ player.maxHp }}</span>
+        </div>
+        <div class="bar hp-bar">
+          <div class="bar-fill hp-fill" [style.width.%]="hpPercent(player)"></div>
+        </div>
+        <div class="stat-row block-row">
+          @if (player.block > 0) {
+          <span class="block-badge">🛡 {{ player.block }}</span>
+          } @else {
+          <span class="block-badge empty">🛡 0</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Enemigos (derecha) -->
+    <div class="entity-panel enemies-panel">
+      <p class="panel-title">Enemigos</p>
+      @if (loadingEnemies()) {
+      <div class="loading-enemies">
+        <span class="loading-text">Cargando enemigos...</span>
+      </div>
+      } @else {
+      <div class="enemies-list">
+        @for (enemy of enemies(); track enemy.name) {
+        <div class="enemy-card">
+          <p class="entity-name">{{ enemy.name }}</p>
+          <div class="avatar enemy-avatar" aria-hidden="true">
+            <span class="avatar-icon">☠</span>
+          </div>
+          <div class="stats">
+            <div class="stat-row">
+              <span class="stat-label">Vida</span>
+              <span class="stat-value">{{ enemy.hp }} / {{ enemy.maxHp }}</span>
+            </div>
+            <div class="bar hp-bar">
+              <div class="bar-fill hp-fill enemy-fill" [style.width.%]="hpPercent(enemy)"></div>
+            </div>
+            <div class="stat-row block-row">
+              @if (enemy.block > 0) {
+              <span class="block-badge">🛡 {{ enemy.block }}</span>
+              } @else {
+              <span class="block-badge empty">🛡 0</span>
+              }
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </section>
+
+  <!-- Mano de cartas (abajo) -->
+  <section class="hand-zone" aria-label="Cartas en mano">
+    <p class="hand-label">Tu mano</p>
+    <div class="hand-cards">
+      @for (card of hand; track card.id) {
+      <button type="button" class="card" [class.card-played]="playedCardId === card.id" (click)="playCard(card)">
+        <span class="card-cost">{{ card.cost }}</span>
+        <div class="card-art" aria-hidden="true">
+          <span class="card-art-icon">✦</span>
+        </div>
+        <span class="card-name">{{ card.name }}</span>
+        <span class="card-desc">{{ card.desc }}</span>
+      </button>
+      }
+    </div>
+    <p class="hand-hint">Haz clic en una carta para jugarla (demo)</p>
+  </section>
+</div>
