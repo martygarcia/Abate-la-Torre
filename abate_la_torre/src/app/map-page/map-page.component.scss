@@ -1,0 +1,127 @@
+/* Solo estructura por ahora: posiciones y líneas. El estilo visual va después. */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: #e8e0d4;
+}
+
+.map-screen {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #0b0908;
+}
+
+.map-topbar {
+  padding: 14px 16px;
+  border-bottom: 1px solid #4a4032;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.map-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b89b6a;
+}
+
+.map-subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #7a6a52;
+}
+
+.map-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 16px 48px;
+}
+
+/* Scrollbar sencilla */
+.map-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.map-scroll::-webkit-scrollbar-track {
+  background: #16120f;
+}
+
+.map-scroll::-webkit-scrollbar-thumb {
+  background: #4a4032;
+  border-radius: 4px;
+}
+
+.map-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b89b6a;
+}
+
+.map-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #4a4032 #16120f;
+}
+
+.map-canvas {
+  position: relative;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  aspect-ratio: 1 / 2.5;
+}
+
+/* Capa de líneas: ocupa todo el lienzo, coordenadas en % (viewBox 0-100) */
+.map-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+}
+
+.map-paths line {
+  stroke: #b89b6a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.7;
+}
+
+/* Nodo = caja en blanco (placeholder de la imagen de la sala) */
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  /* % del ancho del lienzo: el nodo escala junto al mapa y nunca se pisa */
+  width: 11%;
+}
+
+.node-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #ffffff;
+  border: 2px solid #4a4032;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.map-node[data-type='start'] {
+  width: 27%;
+}
+
+.map-node[data-type='start'] .node-art {
+  aspect-ratio: 1 / 1.3;
+  border-radius: 50%;
+}
+
+.map-node[data-type='boss'] {
+  width: 15%;
+}

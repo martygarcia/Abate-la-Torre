@@ -1,0 +1,52 @@
+<div class="map-screen">
+  <header class="map-topbar">
+    <span class="map-title">Mapa de la Torre</span>
+    <span class="map-subtitle">Elige tu camino</span>
+  </header>
+
+  <main class="map-scroll">
+    <div class="map-canvas" aria-label="Mapa de la partida">
+      <!-- Líneas de conexión entre nodos (las "rallitas") -->
+      <svg
+        class="map-paths"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        @for (line of lines; track line.id) {
+          <line
+            [attr.x1]="line.x1"
+            [attr.y1]="line.y1"
+            [attr.x2]="line.x2"
+            [attr.y2]="line.y2"
+          />
+        }
+      </svg>
+
+      <!-- Nodos: cajas en blanco donde irán las imágenes de cada sala -->
+      @for (node of nodes; track node.id) {
+        <div
+          class="map-node"
+          [attr.data-type]="node.type"
+          [style.left.%]="node.x"
+          [style.top.%]="node.y"
+        >
+          @if (node.type === 'battle') {
+            <img class="node-art" src="assets/icon/batalla-normal-mapa.jpeg" alt="" />
+          } @else if(node.type === 'elite'){
+            <img class="node-art" src="assets/icon/batalla-elite-mapa.jpeg" alt="" />
+          } @else if(node.type === 'rest'){
+            <img class="node-art" src="assets/icon/hoguera-mapa.jpeg" alt="" />
+          } @else if(node.type === 'treasure') {
+            <img class="node-art" src="assets/icon/cofre-mapa.jpeg" alt="" />
+          } @else if(node.type === 'start') {
+            <img class="node-art" src="assets/icon/LunaAngelical.jpeg" alt="" />
+          } @else {
+            <span class="node-art" aria-hidden="true"></span>
+          }
+        </div>
+      }
+    </div>
+  </main>
+</div>
