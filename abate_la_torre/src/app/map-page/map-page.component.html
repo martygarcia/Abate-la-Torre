@@ -37,11 +37,17 @@
               <img class="node-art" src="assets/icon/batalla-normal-mapa.jpeg" alt="" />
             </a>
           } @else if(node.type === 'elite'){
-            <img class="node-art" src="assets/icon/batalla-elite-mapa.jpeg" alt="" />
+            <a routerLink="/game">
+              <img class="node-art" src="assets/icon/batalla-elite-mapa.jpeg" alt="" />
+            </a>
           } @else if(node.type === 'rest'){
-            <img class="node-art" src="assets/icon/hoguera-mapa.jpeg" alt="" />
+            <a routerLink="/rest">
+              <img class="node-art" src="assets/icon/hoguera-mapa.jpeg" alt="" />
+            </a>
           } @else if(node.type === 'treasure') {
-            <img class="node-art" src="assets/icon/cofre-mapa.jpeg" alt="" />
+            <a routerLink="/treasure">
+              <img class="node-art" src="assets/icon/cofre-mapa.jpeg" alt="" />
+            </a>
           } @else if(node.type === 'start') {
             <img class="node-art" src="assets/icon/LunaAngelical.jpeg" alt="" />
           } @else {

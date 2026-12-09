@@ -14,6 +14,14 @@ export const routes: Routes = [
     loadComponent: () => import('./map-page/map-page.component').then((m) => m.MapPageComponent),
   },
   {
+    path: 'rest',
+    loadComponent: () => import('./rest-page/rest-page.component').then((m) => m.RestPageComponent),
+  },
+  {
+    path: 'treasure',
+    loadComponent: () => import('./treasure-page/treasure-page.component').then((m) => m.TreasurePageComponent),
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',
