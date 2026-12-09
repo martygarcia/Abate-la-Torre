@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-
+import { RouterLink } from '@angular/router';
 
 export type MapNodeType =
   | 'start'
@@ -44,7 +44,7 @@ function rollType(): MapNodeType {
   selector: 'app-map-page',
   templateUrl: './map-page.component.html',
   styleUrls: ['./map-page.component.scss'],
-  imports: [],
+  imports: [RouterLink],
 })
 export class MapPageComponent  {
   // Mapa de abajo (inicio) arriba (jefe), con bifurcaciones y re-encuentros

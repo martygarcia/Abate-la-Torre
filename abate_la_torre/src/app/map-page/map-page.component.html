@@ -33,7 +33,9 @@
           [style.top.%]="node.y"
         >
           @if (node.type === 'battle') {
-            <img class="node-art" src="assets/icon/batalla-normal-mapa.jpeg" alt="" />
+            <a routerLink="/game">
+              <img class="node-art" src="assets/icon/batalla-normal-mapa.jpeg" alt="" />
+            </a>
           } @else if(node.type === 'elite'){
             <img class="node-art" src="assets/icon/batalla-elite-mapa.jpeg" alt="" />
           } @else if(node.type === 'rest'){
