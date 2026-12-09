@@ -8,7 +8,9 @@
 }
 
 .map-screen {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: #0b0908;
@@ -38,8 +40,32 @@
 
 .map-scroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 24px 16px 48px;
+}
+
+/* Scrollbar sencilla */
+.map-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.map-scroll::-webkit-scrollbar-track {
+  background: #16120f;
+}
+
+.map-scroll::-webkit-scrollbar-thumb {
+  background: #4a4032;
+  border-radius: 4px;
+}
+
+.map-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b89b6a;
+}
+
+.map-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #4a4032 #16120f;
 }
 
 .map-canvas {

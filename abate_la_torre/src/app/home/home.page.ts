@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, ModalController } from '@ionic/angular';
+
 import {
   ModalHomePageComponent,
   type NewGamePlayerData,
@@ -14,13 +15,12 @@ import {
   imports: [IonContent, IonButton],
 })
 export class HomePage {
-  constructor(
-    private readonly router: Router,
-    private readonly modalCtrl: ModalController,
-  ) {}
+  private readonly router = inject(Router);
+  private readonly modalCtrl = inject(ModalController);
 
   //se carga al hacer nueva partida 
   async startRun(): Promise<void> {
+
     const modal = await this.modalCtrl.create({
       component: ModalHomePageComponent,
     });
@@ -33,7 +33,7 @@ export class HomePage {
       localStorage.setItem('player_data', JSON.stringify(data));
       // TODO: navegar a la pantalla de nueva partida
       console.log('Datos guardados en localStorage:', data);
-      this.router.navigate(['/game']);
+      this.router.navigate(['/map']);
     }
   }
 

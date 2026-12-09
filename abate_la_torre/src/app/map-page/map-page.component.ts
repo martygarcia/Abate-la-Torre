@@ -50,62 +50,97 @@ export class MapPageComponent  {
   // Mapa de abajo (inicio) arriba (jefe), con bifurcaciones y re-encuentros
   
   // 1 node, tienen que hacerse random más adelante
-  readonly nodes: MapNode[] = [
-    { id: 'start', x: 50, y: 92, type: 'start' },
+    readonly nodes: MapNode[] = [
+    { id: 'start', x: 46, y: 93, type: 'start' },
 
-    { id: 'n1', x: 30, y: 80, type: rollType() },
-    { id: 'n2', x: 70, y: 80, type: rollType() },
+    { id: 'a1', x: 20, y: 83, type: rollType() },
+    { id: 'a2', x: 52, y: 83, type: rollType() },
+    { id: 'a3', x: 80, y: 83, type: rollType() },
 
-    { id: 'n3', x: 18, y: 68, type: rollType() },
-    { id: 'n5', x: 82, y: 68, type: rollType() },
+    { id: 'b1', x: 10, y: 73, type: rollType() },
+    { id: 'b2', x: 36, y: 73, type: rollType() },
+    { id: 'b3', x: 62, y: 73, type: rollType() },
+    { id: 'b4', x: 87, y: 73, type: rollType() },
 
-    { id: 'n6', x: 32, y: 56, type: rollType() },
-    { id: 'n7', x: 68, y: 56, type: rollType() },
+    { id: 'c1', x: 24, y: 63, type: rollType() },
+    { id: 'c2', x: 50, y: 63, type: rollType() },
+    { id: 'c3', x: 76, y: 63, type: rollType() },
 
-    { id: 'n8', x: 18, y: 44, type: rollType() },
-    { id: 'n9', x: 50, y: 44, type: rollType() },
+    { id: 'd1', x: 14, y: 53, type: rollType() },
+    { id: 'd2', x: 42, y: 53, type: rollType() },
+    { id: 'd3', x: 68, y: 53, type: rollType() },
+    { id: 'd4', x: 90, y: 53, type: rollType() },
 
-    { id: 'n11', x: 32, y: 32, type: rollType() },
-    { id: 'n12', x: 68, y: 32, type: rollType() },
+    { id: 'e1', x: 26, y: 43, type: rollType() },
+    { id: 'e2', x: 55, y: 43, type: rollType() },
+    { id: 'e3', x: 82, y: 43, type: rollType() },
 
-    { id: 'n14', x: 50, y: 20, type: rollType() },
-    { id: 'n15', x: 75, y: 20, type: rollType() },
+    { id: 'f1', x: 16, y: 33, type: rollType() },
+    { id: 'f2', x: 46, y: 33, type: rollType() },
+    { id: 'f3', x: 74, y: 33, type: rollType() },
 
-    { id: 'boss', x: 50, y: 8, type: 'boss' },
+    { id: 'g1', x: 30, y: 23, type: rollType() },
+    { id: 'g2', x: 58, y: 23, type: rollType() },
+    { id: 'g3', x: 86, y: 23, type: rollType() },
+
+    { id: 'h1', x: 40, y: 13, type: rollType() },
+    { id: 'h2', x: 68, y: 13, type: rollType() },
+
+    { id: 'boss', x: 52, y: 4, type: 'boss' },
   ];
 
   readonly edges: MapEdge[] = [
-    { from: 'start', to: 'n1' },
-    { from: 'start', to: 'n2' },
+    { from: 'start', to: 'a1' },
+    { from: 'start', to: 'a2' },
+    { from: 'start', to: 'a3' },
 
-    { from: 'n1', to: 'n3' },
-    { from: 'n1', to: 'n4' },
-    { from: 'n2', to: 'n4' },
-    { from: 'n2', to: 'n5' },
+    { from: 'a1', to: 'b1' },
+    { from: 'a1', to: 'b2' },
+    { from: 'a2', to: 'b2' },
+    { from: 'a2', to: 'b3' },
+    { from: 'a3', to: 'b3' },
+    { from: 'a3', to: 'b4' },
 
-    { from: 'n3', to: 'n6' },
-    { from: 'n4', to: 'n6' },
-    { from: 'n4', to: 'n7' },
-    { from: 'n5', to: 'n7' },
+    { from: 'b1', to: 'c1' },
+    { from: 'b2', to: 'c1' },
+    { from: 'b2', to: 'c2' },
+    { from: 'b3', to: 'c2' },
+    { from: 'b3', to: 'c3' },
+    { from: 'b4', to: 'c3' },
 
-    { from: 'n6', to: 'n8' },
-    { from: 'n6', to: 'n9' },
-    { from: 'n7', to: 'n9' },
-    { from: 'n7', to: 'n10' },
+    { from: 'c1', to: 'd1' },
+    { from: 'c1', to: 'd2' },
+    { from: 'c2', to: 'd2' },
+    { from: 'c2', to: 'd3' },
+    { from: 'c3', to: 'd3' },
+    { from: 'c3', to: 'd4' },
 
-    { from: 'n8', to: 'n11' },
-    { from: 'n9', to: 'n11' },
-    { from: 'n9', to: 'n12' },
-    { from: 'n10', to: 'n12' },
+    { from: 'd1', to: 'e1' },
+    { from: 'd2', to: 'e1' },
+    { from: 'd2', to: 'e2' },
+    { from: 'd3', to: 'e2' },
+    { from: 'd3', to: 'e3' },
+    { from: 'd4', to: 'e3' },
 
-    { from: 'n11', to: 'n13' },
-    { from: 'n11', to: 'n14' },
-    { from: 'n12', to: 'n14' },
-    { from: 'n12', to: 'n15' },
+    { from: 'e1', to: 'f1' },
+    { from: 'e1', to: 'f2' },
+    { from: 'e2', to: 'f2' },
+    { from: 'e2', to: 'f3' },
+    { from: 'e3', to: 'f3' },
 
-    { from: 'n13', to: 'boss' },
-    { from: 'n14', to: 'boss' },
-    { from: 'n15', to: 'boss' },
+    { from: 'f1', to: 'g1' },
+    { from: 'f2', to: 'g1' },
+    { from: 'f2', to: 'g2' },
+    { from: 'f3', to: 'g2' },
+    { from: 'f3', to: 'g3' },
+
+    { from: 'g1', to: 'h1' },
+    { from: 'g2', to: 'h1' },
+    { from: 'g2', to: 'h2' },
+    { from: 'g3', to: 'h2' },
+
+    { from: 'h1', to: 'boss' },
+    { from: 'h2', to: 'boss' },
   ];
 
   private readonly positions = new Map(this.nodes.map((n) => [n.id, n]));
