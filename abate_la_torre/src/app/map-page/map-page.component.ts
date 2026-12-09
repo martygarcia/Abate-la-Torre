@@ -51,42 +51,42 @@ export class MapPageComponent  {
   
   // 1 node, tienen que hacerse random más adelante
     readonly nodes: MapNode[] = [
-    { id: 'start', x: 46, y: 93, type: 'start' },
+    { id: 'start', x: 46, y: 7, type: 'start' },
 
-    { id: 'a1', x: 20, y: 83, type: rollType() },
-    { id: 'a2', x: 52, y: 83, type: rollType() },
-    { id: 'a3', x: 80, y: 83, type: rollType() },
+    { id: 'a1', x: 20, y: 17, type: rollType() },
+    { id: 'a2', x: 52, y: 17, type: rollType() },
+    { id: 'a3', x: 80, y: 17, type: rollType() },
 
-    { id: 'b1', x: 10, y: 73, type: rollType() },
-    { id: 'b2', x: 36, y: 73, type: rollType() },
-    { id: 'b3', x: 62, y: 73, type: rollType() },
-    { id: 'b4', x: 87, y: 73, type: rollType() },
+    { id: 'b1', x: 10, y: 27, type: rollType() },
+    { id: 'b2', x: 36, y: 27, type: rollType() },
+    { id: 'b3', x: 62, y: 27, type: rollType() },
+    { id: 'b4', x: 87, y: 27, type: rollType() },
 
-    { id: 'c1', x: 24, y: 63, type: rollType() },
-    { id: 'c2', x: 50, y: 63, type: rollType() },
-    { id: 'c3', x: 76, y: 63, type: rollType() },
+    { id: 'c1', x: 24, y: 37, type: rollType() },
+    { id: 'c2', x: 50, y: 37, type: rollType() },
+    { id: 'c3', x: 76, y: 37, type: rollType() },
 
-    { id: 'd1', x: 14, y: 53, type: rollType() },
-    { id: 'd2', x: 42, y: 53, type: rollType() },
-    { id: 'd3', x: 68, y: 53, type: rollType() },
-    { id: 'd4', x: 90, y: 53, type: rollType() },
+    { id: 'd1', x: 14, y: 47, type: rollType() },
+    { id: 'd2', x: 42, y: 47, type: rollType() },
+    { id: 'd3', x: 68, y: 47, type: rollType() },
+    { id: 'd4', x: 90, y: 47, type: rollType() },
 
-    { id: 'e1', x: 26, y: 43, type: rollType() },
-    { id: 'e2', x: 55, y: 43, type: rollType() },
-    { id: 'e3', x: 82, y: 43, type: rollType() },
+    { id: 'e1', x: 26, y: 57, type: rollType() },
+    { id: 'e2', x: 55, y: 57, type: rollType() },
+    { id: 'e3', x: 82, y: 57, type: rollType() },
 
-    { id: 'f1', x: 16, y: 33, type: rollType() },
-    { id: 'f2', x: 46, y: 33, type: rollType() },
-    { id: 'f3', x: 74, y: 33, type: rollType() },
+    { id: 'f1', x: 16, y: 67, type: rollType() },
+    { id: 'f2', x: 46, y: 67, type: rollType() },
+    { id: 'f3', x: 74, y: 67, type: rollType() },
 
-    { id: 'g1', x: 30, y: 23, type: rollType() },
-    { id: 'g2', x: 58, y: 23, type: rollType() },
-    { id: 'g3', x: 86, y: 23, type: rollType() },
+    { id: 'g1', x: 30, y: 77, type: rollType() },
+    { id: 'g2', x: 58, y: 77, type: rollType() },
+    { id: 'g3', x: 86, y: 77, type: rollType() },
 
-    { id: 'h1', x: 40, y: 13, type: rollType() },
-    { id: 'h2', x: 68, y: 13, type: rollType() },
+    { id: 'h1', x: 40, y: 87, type: rollType() },
+    { id: 'h2', x: 68, y: 87, type: rollType() },
 
-    { id: 'boss', x: 52, y: 4, type: 'boss' },
+    { id: 'boss', x: 52, y: 96, type: 'boss' },
   ];
 
   readonly edges: MapEdge[] = [

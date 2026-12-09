@@ -72,7 +72,7 @@
   position: relative;
   width: min(100%, 520px);
   margin: 0 auto;
-  aspect-ratio: 1 / 1.75;
+  aspect-ratio: 1 / 2.5;
 }
 
 /* Capa de líneas: ocupa todo el lienzo, coordenadas en % (viewBox 0-100) */
@@ -98,23 +98,30 @@
   position: absolute;
   transform: translate(-50%, -50%);
   z-index: 2;
+  /* % del ancho del lienzo: el nodo escala junto al mapa y nunca se pisa */
+  width: 11%;
 }
 
 .node-art {
   display: block;
-  width: 52px;
-  height: 52px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   background: #ffffff;
   border: 2px solid #4a4032;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
+.map-node[data-type='start'] {
+  width: 27%;
+}
+
 .map-node[data-type='start'] .node-art {
+  aspect-ratio: 1 / 1.3;
   border-radius: 50%;
 }
 
-.map-node[data-type='boss'] .node-art {
-  width: 68px;
-  height: 68px;
+.map-node[data-type='boss'] {
+  width: 15%;
 }
