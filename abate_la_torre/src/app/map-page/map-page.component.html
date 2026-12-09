@@ -32,7 +32,19 @@
           [style.left.%]="node.x"
           [style.top.%]="node.y"
         >
-          <span class="node-art" aria-hidden="true"></span>
+          @if (node.type === 'battle') {
+            <img class="node-art" src="assets/icon/batalla-normal-mapa.jpeg" alt="" />
+          } @else if(node.type === 'elite'){
+            <img class="node-art" src="assets/icon/batalla-elite-mapa.jpeg" alt="" />
+          } @else if(node.type === 'rest'){
+            <img class="node-art" src="assets/icon/hoguera-mapa.jpeg" alt="" />
+          } @else if(node.type === 'treasure') {
+            <img class="node-art" src="assets/icon/cofre-mapa.jpeg" alt="" />
+          } @else if(node.type === 'start') {
+            <img class="node-art" src="assets/icon/LunaAngelical.jpeg" alt="" />
+          } @else {
+            <span class="node-art" aria-hidden="true"></span>
+          }
         </div>
       }
     </div>

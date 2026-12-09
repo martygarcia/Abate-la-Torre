@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 
 interface CombatEntity {
   name: string;
@@ -7,12 +7,24 @@ interface CombatEntity {
   block: number;
 }
 
-interface Card {
+export interface CardDef {
   id: number;
   name: string;
   cost: number;
   desc: string;
-  art?: string;
+  type: 'attack' | 'skill' | 'power';
+  rarity: 'starter' | 'common' | 'uncommon' | 'rare';
+  target: 'enemy' | 'self' | 'all_enemies';
+  damage: number;
+  block: number;
+  draw: number;
+  hits: number;
+  exhaust: boolean;
+  upgraded: boolean;
+}
+
+export interface CardInstance extends CardDef {
+  uid: string;
 }
 
 interface EnemyDef {
@@ -44,19 +56,25 @@ export class GamePageComponent implements OnInit {
     block: 6,
   };
 
+  private readonly STARTER_DECK_IDS = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3]; // 10 ids reales
+  readonly HAND_SIZE = 5;       // máximo en la mano
+  readonly MAX_DECK_SIZE = 10;  // máximo de cartas en tu colección/mazo
+
+  drawPile = signal<CardInstance[]>([]);     // mazo (por robar)
+  hand = signal<CardInstance[]>([]);         // mano (máx. 5)
+  discardPile = signal<CardInstance[]>([]);  // descarte
+
+  deck = signal<CardInstance[]>([]);
+  cards = signal<CardDef[]>([]);
+  loadingCards = signal(true);
+  loadCardsError = signal(false);
+
   enemies = signal<CombatEntity[]>([]);
   loadingEnemies = signal(true);
   loadError = signal(false);
 
-  hand: Card[] = [
-    { id: 1, name: 'Golpe', cost: 1, desc: 'Inflige 6 daño' },
-    { id: 2, name: 'Defender', cost: 1, desc: 'Gana 5 bloqueo' },
-    { id: 3, name: 'Golpe', cost: 1, desc: 'Inflige 6 daño' },
-    { id: 4, name: 'Impacto', cost: 2, desc: 'Inflige 14 daño' },
-    { id: 5, name: 'Defender', cost: 1, desc: 'Gana 5 bloqueo' },
-  ];
-
-  playedCardId: number | null = null;
+  playedCardId: string | null = null;  // antes era number | null
+  private nextUid = 0;
 
   async ngOnInit(): Promise<void> {
     // Cargar datos del usuario desde localStorage (síncrono, disponible inmediatamente)
@@ -103,15 +121,118 @@ export class GamePageComponent implements OnInit {
     } finally {
       this.loadingEnemies.set(false);
     }
+
+    //Carga de cartas 
+      await this.loadCards();
   }
 
-  playCard(card: Card): void {
-    this.playedCardId = card.id;
-    setTimeout(() => {
-      this.hand = this.hand.filter((c) => c.id !== card.id);
-      this.playedCardId = null;
-    }, 350);
+   private toInstance(card: CardDef): CardInstance {
+    return { ...card, uid: `${card.id}-${this.nextUid++}` };
   }
+
+// ids de las cartas del mazo inicial (un id repetido = varias copias)
+
+async loadCards(): Promise<void> {
+  this.loadingCards.set(true);
+  this.loadCardsError.set(false);
+  try {
+    const res = await fetch('assets/data/card.json');
+    const data = (await res.json()) as { cards: CardDef[] };
+
+    // las 50 cartas quedan disponibles para recompensas, tienda...
+    this.cards.set(data.cards);
+
+    // monta el mazo inicial a partir de la lista de ids
+    const deck = this.STARTER_DECK_IDS
+      .map((id) => data.cards.find((c) => c.id === id))
+      .filter((c): c is CardDef => !!c)
+      .map((c) => this.toInstance(c));
+
+    // baraja y reparte: 5 a la mano, 5 se quedan en el mazo
+    this.drawPile.set(this.shuffle(deck));
+    this.hand.set([]);
+    this.discardPile.set([]);
+    this.drawCards(this.HAND_SIZE);    console.log("esto es tu mano ")
+    console.log(this.hand)
+    console.log("esto es tu deck ")
+    console.log(this.deck)
+  } catch (e) {
+    console.error('Error cargando cartas:', e);
+    this.loadCardsError.set(true);
+    this.drawPile.set([]);
+    this.discardPile.set([]);
+  } finally {
+    this.loadingCards.set(false);
+  }
+}
+
+private shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+drawCards(amount: number): void {
+  for (let i = 0; i < amount; i++) {
+    if (this.hand().length >= this.HAND_SIZE) break;   // mano llena
+
+    // si el mazo está vacío, rebaraja el descarte
+    if (this.drawPile().length === 0) {
+      if (this.discardPile().length === 0) break;      // no queda nada que robar
+      this.drawPile.set(this.shuffle(this.discardPile()));
+      this.discardPile.set([]);
+    }
+
+    const [top, ...rest] = this.drawPile();
+    this.drawPile.set(rest);
+    this.hand.update((h) => [...h, top]);
+  }
+}
+
+// true si se puede robar: mano no llena y queda algo en mazo o descarte
+canDraw(): boolean {
+  return (
+    this.hand().length < this.HAND_SIZE &&
+    this.drawPile().length + this.discardPile().length > 0
+  );
+}
+
+// total de cartas de tu mazo (mazo + mano + descarte)
+deckSize(): number {
+  return this.drawPile().length + this.hand().length + this.discardPile().length;
+}
+
+drawOne(): void {
+  if (!this.canDraw()) return;
+  this.drawCards(1);
+}
+
+playCard(card: CardInstance): void {
+  this.playedCardId = card.uid;
+  setTimeout(() => {
+    this.hand.update((h) => h.filter((c) => c.uid !== card.uid));
+    if (!card.exhaust) {
+      this.discardPile.update((d) => [...d, card]);
+    }
+    this.playedCardId = null;
+    if (card.draw > 0) this.drawCards(card.draw);   // cartas que roban
+  }, 350);
+}
+
+endTurn(): void {
+  this.discardPile.update((d) => [...d, ...this.hand()]);
+  this.hand.set([]);
+  this.drawCards(this.HAND_SIZE);
+}
+
+addCardToDeck(card: CardDef): boolean {
+  if (this.deckSize() >= this.MAX_DECK_SIZE) return false;
+  this.discardPile.update((d) => [...d, this.toInstance(card)]);
+  return true;
+}
 
   //se calcula el % real de vida 
   hpPercent(entity: CombatEntity): number {
