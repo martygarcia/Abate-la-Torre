@@ -1,6 +1,7 @@
 <div class="game-screen">
   <header class="game-topbar">
     <span class="floor-label">Piso {{ floor }}</span>
+    <span class="deck-label">Mazo total: {{ deckSize() }} / {{ MAX_DECK_SIZE }}</span>
     <span class="energy-label">Energía: {{ energy }} / 3</span>
   </header>
 
@@ -69,10 +70,23 @@
 
   <!-- Mano de cartas (abajo) -->
   <section class="hand-zone" aria-label="Cartas en mano">
-    <p class="hand-label">Tu mano</p>
+    <div class="hand-header">
+      <p class="hand-label">Tu mano ({{ hand().length }} / {{ HAND_SIZE }})</p>
+      <p class="pile-info">
+        Mazo: {{ drawPile().length }} · Descarte: {{ discardPile().length }}
+      </p>
+    </div>
+
+    @if (loadingCards()) {
+    <p class="hand-hint">Cargando cartas...</p>
+    } @else if (loadCardsError()) {
+    <p class="hand-hint">Error al cargar las cartas</p>
+    } @else {
     <div class="hand-cards">
-      @for (card of hand; track card.id) {
-      <button type="button" class="card" [class.card-played]="playedCardId === card.id" (click)="playCard(card)">
+      @for (card of hand(); track card.uid) {
+      <button type="button" class="card" [class.card-attack]="card.type === 'attack'"
+        [class.card-skill]="card.type === 'skill'" [class.card-power]="card.type === 'power'"
+        [class.card-played]="playedCardId === card.uid" (click)="playCard(card)">
         <span class="card-cost">{{ card.cost }}</span>
         <div class="card-art" aria-hidden="true">
           <span class="card-art-icon">✦</span>
@@ -80,8 +94,21 @@
         <span class="card-name">{{ card.name }}</span>
         <span class="card-desc">{{ card.desc }}</span>
       </button>
+      } @empty {
+      <p class="hand-hint">No tienes cartas en la mano</p>
       }
     </div>
+
+    <div class="hand-actions">
+      <button type="button" class="action-btn draw-btn" [disabled]="!canDraw()" (click)="drawOne()">
+        Robar carta
+      </button>
+      <button type="button" class="action-btn end-turn-btn" (click)="endTurn()">
+        Terminar turno
+      </button>
+    </div>
+    }
+
     <p class="hand-hint">Haz clic en una carta para jugarla (demo)</p>
   </section>
 </div>

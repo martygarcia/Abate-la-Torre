@@ -357,3 +357,50 @@
   letter-spacing: 0.1em;
   color: #5c5346;
 }
+
+.card-attack { border-color: #c0392b; }
+.card-skill  { border-color: #2980b9; }
+.card-power  { border-color: #8e44ad; }
+
+.hand-cards {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hand-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pile-info {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.hand-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.action-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.2);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
