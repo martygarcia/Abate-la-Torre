@@ -25,6 +25,8 @@ export interface MapEdge {
 
 interface MapLine {
   id: string;
+  /** Nodo del que sale la línea: permite iluminar sólo los movimientos posibles. */
+  from: string;
   x1: number;
   y1: number;
   x2: number;
@@ -152,6 +154,89 @@ export class MapPageComponent  {
     if (!from || !to) {
       return [];
     }
-    return [{ id: `${e.from}-${e.to}`, x1: from.x, y1: from.y, x2: to.x, y2: to.y }];
+    return [
+      { id: `${e.from}-${e.to}`, from: e.from, x1: from.x, y1: from.y, x2: to.x, y2: to.y },
+    ];
   });
+
+  private static readonly STORE_KEY = 'map.current';
+
+  /**
+   * Valor de `currentId` antes de empezar: no estás en ninguna sala y el único
+   * nodo que se ofrece como opción es el `start`; todo lo demás queda capado.
+   */
+  private static readonly IDLE = '';
+
+  /** Sala en la que está el jugador ahora mismo. */
+  currentId: string;
+
+  constructor() {
+    // Guardamos en currentId para volver y estar en el mismo piso
+    // arrancamos "apagados": sólo el start será clicable.
+    const saved = localStorage.getItem(MapPageComponent.STORE_KEY);
+    this.currentId = saved !== null && this.positions.has(saved) ? saved : MapPageComponent.IDLE;
+
+    // El capado sólo es correcto si TODAS las líneas van hacia delante.
+    // Si alguna va hacia atrás se avisa.
+    for (const edge of this.edges) {
+      const from = this.positions.get(edge.from);
+      const to = this.positions.get(edge.to);
+      if (!from || !to) {
+        console.warn(`[map] Línea inexistente: ${edge.from} -> ${edge.to}`);
+      } else if (to.y <= from.y) {
+        console.warn(`[map] Línea hacia atrás: ${edge.from} -> ${edge.to}`);
+      }
+    }
+  }
+
+  /**
+   * Únicos movimientos posibles: los destinos de las líneas que salen de donde
+   * estás. De aquí salen solas las tres reglas pedidas:
+   *   · sólo hacia delante -> ninguna línea retrocede (comprobado en el constructor)
+   *   · sólo conectados    -> hay que ser el origen de la línea
+   *   · sin saltos         -> "e1 -> boss" no existe como línea, luego es imposible
+   * Antes de empezar (IDLE) no hay posición, así que sólo se ofrece el `start`.
+   */
+  get available(): ReadonlySet<string> {
+    if (this.currentId === MapPageComponent.IDLE) {
+      return new Set(['start']);
+    }
+    return new Set(this.edges.filter((e) => e.from === this.currentId).map((e) => e.to));
+  }
+
+  /** 'current' = dónde estás · 'available' = siguiente paso · 'locked' = capado */
+  stateOf(id: string): 'current' | 'available' | 'locked' {
+    if (this.currentId !== MapPageComponent.IDLE && id === this.currentId) {
+      return 'current';
+    }
+    return this.available.has(id) ? 'available' : 'locked'; // donde estabamos pasa a ser locked
+  }
+
+  /**
+   * Ruta de la sala, pero sólo si el nodo es un movimiento posible.
+   * `null` desactiva el <a>: no navega y no entra en el tabulador.
+   * Cuando existan /rest y /treasure, añádelos aquí.
+   */
+  linkFor(node: MapNode): string | null {
+    if (this.stateOf(node.id) !== 'available') return null;
+    return node.type === 'battle' || node.type === 'elite' ? '/game' : null;
+  }
+
+  /** Mueve al jugador. Si la sala no está conectada con una línea, no hace nada. */
+  moveTo(id: string): void {
+    if (!this.available.has(id)) return;
+    this.currentId = id;
+    localStorage.setItem(MapPageComponent.STORE_KEY, id);
+  }
+
+  /**
+   * Enter sólo actúa en las salas sin href. Si lo tienen, el navegador dispara
+   * el click por su cuenta: mover aquí borraría el href antes de que el
+   * navegador lo siga y se perdería la navegación.
+   */
+  onEnter(node: MapNode): void {
+    if (this.linkFor(node) === null) {
+      this.moveTo(node.id);
+    }
+  }
 }

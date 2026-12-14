@@ -20,6 +20,7 @@
             [attr.y1]="line.y1"
             [attr.x2]="line.x2"
             [attr.y2]="line.y2"
+            [class.is-active]="line.from === currentId"
           />
         }
       </svg>
@@ -29,30 +30,41 @@
         <div
           class="map-node"
           [attr.data-type]="node.type"
+          [attr.data-state]="stateOf(node.id)"
           [style.left.%]="node.x"
           [style.top.%]="node.y"
         >
-          @if (node.type === 'battle') {
-            <a routerLink="/game">
-              <img class="node-art" src="assets/icon/batalla-normal-mapa.jpeg" alt="" />
-            </a>
-          } @else if(node.type === 'elite'){
-            <a routerLink="/game">
-              <img class="node-art" src="assets/icon/batalla-elite-mapa.jpeg" alt="" />
-            </a>
-          } @else if(node.type === 'rest'){
-            <a routerLink="/rest">
-              <img class="node-art" src="assets/icon/hoguera-mapa.jpeg" alt="" />
-            </a>
-          } @else if(node.type === 'treasure') {
-            <a routerLink="/treasure">
-              <img class="node-art" src="assets/icon/cofre-mapa.jpeg" alt="" />
-            </a>
-          } @else if(node.type === 'start') {
-            <img class="node-art" src="assets/icon/LunaAngelical.jpeg" alt="" />
-          } @else {
-            <span class="node-art" aria-hidden="true"></span>
-          }
+          <!--
+            routerLink recibe null cuando NO es un movimiento posible desde donde
+            estás: entonces el <a> no tiene href, no navega y no se tabula.
+          -->
+          <a
+            [routerLink]="linkFor(node)"
+            [attr.tabindex]="stateOf(node.id) === 'available' ? 0 : null"
+            (click)="moveTo(node.id)"
+            (keydown.enter)="onEnter(node)"
+          >
+            @switch (node.type) {
+              @case ('battle') {
+                <img class="node-art" src="assets/icon/batalla-normal-mapa.jpeg" alt="" />
+              }
+              @case ('elite') {
+                <img class="node-art" src="assets/icon/batalla-elite-mapa.jpeg" alt="" />
+              }
+              @case ('rest') {
+                <img class="node-art" src="assets/icon/hoguera-mapa.jpeg" alt="" />
+              }
+              @case ('treasure') {
+                <img class="node-art" src="assets/icon/cofre-mapa.jpeg" alt="" />
+              }
+              @case ('start') {
+                <img class="node-art" src="assets/icon/LunaAngelical.jpeg" alt="" />
+              }
+              @default {
+                <span class="node-art" aria-hidden="true"></span>
+              }
+            }
+          </a>
         </div>
       }
     </div>
