@@ -90,7 +90,14 @@
   stroke-width: 2;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  opacity: 0.7;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+/* Sólo las líneas por las que puedes moverte ahora mismo */
+.map-paths line.is-active {
+  opacity: 1;
+  stroke-width: 3;
 }
 
 /* Nodo = caja en blanco (placeholder de la imagen de la sala) */
@@ -111,7 +118,11 @@
   border: 2px solid #4a4032;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.2s ease,
+    filter 0.2s ease;
 }
 
 .map-node[data-type='start'] {
@@ -125,4 +136,38 @@
 
 .map-node[data-type='boss'] {
   width: 15%;
+}
+
+/* ── Capado de movimientos ─────────────────────────────────────────────
+   current  = dónde estás ahora
+   available= los únicos siguientes pasos posibles (líneas que salen de ahí)
+   locked   = todo lo demás: ni hacia atrás, ni saltos de fila*/
+.map-node[data-state='locked'] .node-art {
+  opacity: 0.28;
+  filter: grayscale(0.9) brightness(0.65);
+  // cursor: not-allowed;
+}
+
+.map-node[data-state='current'] .node-art {
+  cursor: default;
+  border-color: #e8e0d4;
+  box-shadow:
+    0 0 0 3px rgba(232, 224, 212, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.map-node[data-state='available'] .node-art {
+  cursor: pointer;
+  border-color: #b89b6a;
+  box-shadow:
+    0 0 0 3px rgba(184, 155, 106, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.map-node[data-state='available']:hover .node-art,
+.map-node[data-state='available']:focus-within .node-art {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 5px rgba(184, 155, 106, 0.55),
+    0 4px 10px rgba(0, 0, 0, 0.6);
 }
