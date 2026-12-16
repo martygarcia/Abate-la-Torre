@@ -167,8 +167,8 @@
       ]
     },
     {
-      "id": "bruja_maldiciones",
-      "name": "Bruja de Maldiciones",
+      "id": "brujo_sectario",
+      "name": "Brujo de Sectas",
       "tier": "elite",
       "minFloor": 9,
       "maxFloor": 16,
