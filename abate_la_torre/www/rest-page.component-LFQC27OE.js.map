@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/app/rest-page/rest-page.component.ts",
+    "src/app/rest-page/rest-page.component.html"
+  ],
+  "sourcesContent": [
+    "import { Component, OnInit } from '@angular/core';\r\n\r\n@Component({\r\n  selector: 'app-rest-page',\r\n  templateUrl: './rest-page.component.html',\r\n  styleUrls: ['./rest-page.component.scss'],\r\n  imports: [],\r\n})\r\nexport class RestPageComponent implements OnInit {\r\n  constructor() {}\r\n\r\n  ngOnInit() {}\r\n}\r\n",
+    "<p>rest-page works!</p>\r\n"
+  ],
+  "mappings": ";;;;;;;;;;;;AAQM,IAAO,qBAAP,MAAO,mBAAiB;EAC5B,cAAA;EAAe;EAEf,WAAQ;EAAI;;;mCAHD,oBAAiB;AAAA;mFAAjB,oBAAiB,WAAA,CAAA,CAAA,eAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,UAAA,SAAA,2BAAA,IAAA,KAAA;AAAA,MAAA,KAAA,GAAA;ACR9B,IAAA,4BAAA,GAAA,GAAA;AAAG,IAAA,iBAAA,GAAA,kBAAA;AAAgB,IAAA,0BAAA;;;ADQb,IAAO,oBAAP;;sEAAO,mBAAiB,CAAA;UAN7B;uBACW,iBAAe,SAGhB,CAAA,GAAE,UAAA,+BAAA,QAAA,CAAA,yGAAA,EAAA,CAAA;;;;6EAEA,mBAAiB,EAAA,WAAA,qBAAA,UAAA,4CAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "9be9b523-fb85-527d-b8db-f7dc310d3535"
+}

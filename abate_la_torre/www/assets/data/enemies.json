@@ -1,0 +1,370 @@
+{
+  "enemies": [
+    {
+      "id": "esbirro_torre",
+      "name": "Esbirro de la Torre",
+      "tier": "normal",
+      "minFloor": 1,
+      "maxFloor": 5,
+      "baseMaxHp": 40,
+      "initialBlock": 0,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "actions": [
+        { "id": "golpe_oxidado", "name": "Golpe Oxidado", "type": "attack", "baseDamage": 7 },
+        { "id": "cuchillada", "name": "Cuchillada Rápida", "type": "attack", "baseDamage": 10 }
+      ]
+    },
+    {
+      "id": "guardian_roto",
+      "name": "Guardían Roto",
+      "tier": "normal",
+      "minFloor": 1,
+      "maxFloor": 6,
+      "baseMaxHp": 55,
+      "initialBlock": 3,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "actions": [
+        { "id": "maza_pesada", "name": "Maza Pesada", "type": "attack", "baseDamage": 9 },
+        { "id": "coraza_rota", "name": "Cubrirse", "type": "defend", "baseBlock": 8 }
+      ]
+    },
+    {
+      "id": "rata_carroñera",
+      "name": "Rata Carroñera",
+      "tier": "normal",
+      "minFloor": 1,
+      "maxFloor": 4,
+      "baseMaxHp": 32,
+      "initialBlock": 0,
+      "critChance": 0.22,
+      "critMultiplier": 1.65,
+      "actions": [
+        { "id": "mordisco_rapido", "name": "Mordisco Rápido", "type": "attack", "baseDamage": 6 },
+        { "id": "arañazo_frenetico", "name": "Arañazo Frenético", "type": "attack", "baseDamage": 9 }
+      ]
+    },
+    {
+      "id": "limo_acido",
+      "name": "Limo Ácido",
+      "tier": "normal",
+      "minFloor": 1,
+      "maxFloor": 5,
+      "baseMaxHp": 48,
+      "initialBlock": 2,
+      "critChance": 0.12,
+      "critMultiplier": 1.5,
+      "actions": [
+        { "id": "escupitajo_acido", "name": "Escupitajo Ácido", "type": "attack", "baseDamage": 8 },
+        { "id": "masa_viscosa", "name": "Masa Viscosa", "type": "attack_defend", "baseDamage": 5, "baseBlock": 6 }
+      ]
+    },
+    {
+      "id": "cultista_menor",
+      "name": "Cultista Menor",
+      "tier": "normal",
+      "minFloor": 2,
+      "maxFloor": 6,
+      "baseMaxHp": 44,
+      "initialBlock": 0,
+      "critChance": 0.2,
+      "critMultiplier": 1.75,
+      "actions": [
+        { "id": "ritual_oscuro", "name": "Daga Ritual", "type": "attack", "baseDamage": 8 },
+        { "id": "guardia_sombria", "name": "Velo Sombrío", "type": "attack_defend", "baseDamage": 6, "baseBlock": 5 }
+      ]
+    },
+    {
+      "id": "esqueleto_arquero",
+      "name": "Esqueleto Arquero",
+      "tier": "normal",
+      "minFloor": 2,
+      "maxFloor": 7,
+      "baseMaxHp": 42,
+      "initialBlock": 0,
+      "critChance": 0.25,
+      "critMultiplier": 1.8,
+      "actions": [
+        { "id": "flecha_hueso", "name": "Flecha de Hueso", "type": "attack", "baseDamage": 10 },
+        { "id": "disparo_certero", "name": "Disparo Certero", "type": "attack", "baseDamage": 12 }
+      ]
+    },
+    {
+      "id": "acechador_cripta",
+      "name": "Acechador de la Cripta",
+      "tier": "normal",
+      "minFloor": 6,
+      "maxFloor": 12,
+      "baseMaxHp": 72,
+      "initialBlock": 0,
+      "critChance": 0.25,
+      "critMultiplier": 1.75,
+      "actions": [
+        { "id": "emboscada", "name": "Emboscada", "type": "attack", "baseDamage": 14 },
+        { "id": "paso_fantasma", "name": "Paso Evasivo", "type": "attack_defend", "baseDamage": 10, "baseBlock": 8 }
+      ]
+    },
+    {
+      "id": "golem_runico",
+      "name": "Gólem Rúnico",
+      "tier": "normal",
+      "minFloor": 7,
+      "maxFloor": 13,
+      "baseMaxHp": 95,
+      "initialBlock": 10,
+      "critChance": 0.12,
+      "critMultiplier": 1.6,
+      "actions": [
+        { "id": "punetazo_piedra", "name": "Puñetazo de Piedra", "type": "attack", "baseDamage": 16 },
+        { "id": "muralla_runica", "name": "Muralla Rúnica", "type": "defend", "baseBlock": 14 }
+      ]
+    },
+    {
+      "id": "acólito_sangre",
+      "name": "Acólito de Sangre",
+      "tier": "normal",
+      "minFloor": 6,
+      "maxFloor": 11,
+      "baseMaxHp": 68,
+      "initialBlock": 4,
+      "critChance": 0.2,
+      "critMultiplier": 1.7,
+      "actions": [
+        { "id": "corte_carmin", "name": "Corte Carmesí", "type": "attack", "baseDamage": 13 },
+        { "id": "escudo_sangre", "name": "Barrera de Sangre", "type": "attack_defend", "baseDamage": 9, "baseBlock": 9 }
+      ]
+    },
+    {
+      "id": "gargola_vigia",
+      "name": "Gárgola Vigía",
+      "tier": "normal",
+      "minFloor": 7,
+      "maxFloor": 12,
+      "baseMaxHp": 78,
+      "initialBlock": 8,
+      "critChance": 0.18,
+      "critMultiplier": 1.65,
+      "actions": [
+        { "id": "picada_petrea", "name": "Picada Pétrea", "type": "attack", "baseDamage": 15 },
+        { "id": "piel_granito", "name": "Piel de Granito", "type": "defend", "baseBlock": 12 }
+      ]
+    },
+    {
+      "id": "espectro_ceniciento",
+      "name": "Espectro Ceniciento",
+      "tier": "normal",
+      "minFloor": 11,
+      "maxFloor": 18,
+      "baseMaxHp": 92,
+      "initialBlock": 6,
+      "critChance": 0.28,
+      "critMultiplier": 1.85,
+      "actions": [
+        { "id": "toque_helado", "name": "Toque Helado", "type": "attack", "baseDamage": 18 },
+        { "id": "niebla_espectral", "name": "Niebla Espectral", "type": "attack_defend", "baseDamage": 13, "baseBlock": 11 }
+      ]
+    },
+    {
+      "id": "coloso_hierro",
+      "name": "Coloso de Hierro",
+      "tier": "normal",
+      "minFloor": 12,
+      "maxFloor": 19,
+      "baseMaxHp": 125,
+      "initialBlock": 14,
+      "critChance": 0.15,
+      "critMultiplier": 1.75,
+      "actions": [
+        { "id": "pisoton_ferreo", "name": "Pisotón Férreo", "type": "attack", "baseDamage": 21 },
+        { "id": "blindaje_total", "name": "Blindaje Pesado", "type": "defend", "baseBlock": 18 }
+      ]
+    },
+    {
+      "id": "asesino_sombras",
+      "name": "Asesino de las Sombras",
+      "tier": "normal",
+      "minFloor": 12,
+      "maxFloor": 20,
+      "baseMaxHp": 88,
+      "initialBlock": 0,
+      "critChance": 0.35,
+      "critMultiplier": 2.0,
+      "actions": [
+        { "id": "golpe_letal", "name": "Golpe Letal", "type": "attack", "baseDamage": 20 },
+        { "id": "finta_oscura", "name": "Finta Oscura", "type": "attack_defend", "baseDamage": 15, "baseBlock": 10 }
+      ]
+    },
+    {
+      "id": "mago_abismo",
+      "name": "Mago del Abismo",
+      "tier": "normal",
+      "minFloor": 13,
+      "maxFloor": 20,
+      "baseMaxHp": 84,
+      "initialBlock": 8,
+      "critChance": 0.25,
+      "critMultiplier": 1.9,
+      "actions": [
+        { "id": "lanza_vacio_menor", "name": "Descarga del Vacío", "type": "attack", "baseDamage": 19 },
+        { "id": "esfera_arcana", "name": "Esfera Arcana", "type": "attack_defend", "baseDamage": 14, "baseBlock": 12 }
+      ]
+    },
+
+    {
+      "id": "verdugo_ceniza",
+      "name": "Verdugo de Ceniza",
+      "tier": "elite",
+      "minFloor": 3,
+      "maxFloor": 9,
+      "baseMaxHp": 115,
+      "initialBlock": 5,
+      "critChance": 0.25,
+      "critMultiplier": 2.0,
+      "actions": [
+        { "id": "tajo_ejecutor", "name": "Tajo Ejecutor", "type": "attack", "baseDamage": 18 },
+        { "id": "parada_brutal", "name": "Parada Brutal", "type": "attack_defend", "baseDamage": 12, "baseBlock": 12 }
+      ]
+    },
+    {
+      "id": "bestia_colmillos",
+      "name": "Bestia de Colmillos",
+      "tier": "elite",
+      "minFloor": 4,
+      "maxFloor": 10,
+      "baseMaxHp": 108,
+      "initialBlock": 0,
+      "critChance": 0.3,
+      "critMultiplier": 1.9,
+      "actions": [
+        { "id": "desgarro_salvaje", "name": "Desgarro Salvaje", "type": "attack", "baseDamage": 17 },
+        { "id": "rugido_caza", "name": "Caza Feroz", "type": "attack_defend", "baseDamage": 14, "baseBlock": 8 }
+      ]
+    },
+    {
+      "id": "centinela_abismal",
+      "name": "Centinela Abismal",
+      "tier": "elite",
+      "minFloor": 8,
+      "maxFloor": 15,
+      "baseMaxHp": 150,
+      "initialBlock": 12,
+      "critChance": 0.3,
+      "critMultiplier": 1.85,
+      "actions": [
+        { "id": "lanza_vacio", "name": "Lanza del Vacío", "type": "attack", "baseDamage": 22 },
+        { "id": "bastion_oscuro", "name": "Bastión Oscuro", "type": "defend", "baseBlock": 18 }
+      ]
+    },
+    {
+      "id": "bruja_maldiciones",
+      "name": "Bruja de Maldiciones",
+      "tier": "elite",
+      "minFloor": 9,
+      "maxFloor": 16,
+      "baseMaxHp": 138,
+      "initialBlock": 10,
+      "critChance": 0.28,
+      "critMultiplier": 2.0,
+      "actions": [
+        { "id": "maldicion_ardiente", "name": "Rayo Maldito", "type": "attack", "baseDamage": 21 },
+        { "id": "manto_hex", "name": "Manto de Maldición", "type": "attack_defend", "baseDamage": 15, "baseBlock": 14 }
+      ]
+    },
+    {
+      "id": "titan_obsidiana",
+      "name": "Titán de Obsidiana",
+      "tier": "elite",
+      "minFloor": 13,
+      "maxFloor": 20,
+      "baseMaxHp": 195,
+      "initialBlock": 16,
+      "critChance": 0.22,
+      "critMultiplier": 1.9,
+      "actions": [
+        { "id": "impacto_volcanico", "name": "Impacto Volcánico", "type": "attack", "baseDamage": 26 },
+        { "id": "coraza_obsidiana", "name": "Coraza de Obsidiana", "type": "defend", "baseBlock": 22 }
+      ]
+    },
+    {
+      "id": "segador_almas",
+      "name": "Segador de Almas",
+      "tier": "elite",
+      "minFloor": 14,
+      "maxFloor": 20,
+      "baseMaxHp": 175,
+      "initialBlock": 8,
+      "critChance": 0.35,
+      "critMultiplier": 2.1,
+      "actions": [
+        { "id": "cosecha_oscura", "name": "Cosecha Oscura", "type": "attack", "baseDamage": 25 },
+        { "id": "guadana_sombras", "name": "Guadaña de Sombras", "type": "attack_defend", "baseDamage": 18, "baseBlock": 14 }
+      ]
+    },
+
+    {
+      "id": "senor_forja",
+      "name": "Señor de la Forja",
+      "tier": "boss",
+      "minFloor": 5,
+      "maxFloor": 10,
+      "baseMaxHp": 210,
+      "initialBlock": 8,
+      "critChance": 0.2,
+      "critMultiplier": 1.75,
+      "actions": [
+        { "id": "martillo_incandescente", "name": "Martillo Incandescente", "type": "attack", "baseDamage": 20 },
+        { "id": "yunque_protector", "name": "Forjar Coraza", "type": "defend", "baseBlock": 16 },
+        { "id": "onda_calor", "name": "Onda de Calor", "type": "attack_defend", "baseDamage": 14, "baseBlock": 10 }
+      ]
+    },
+    {
+      "id": "archiliche_cripta",
+      "name": "Archiliche de la Cripta",
+      "tier": "boss",
+      "minFloor": 8,
+      "maxFloor": 13,
+      "baseMaxHp": 255,
+      "initialBlock": 12,
+      "critChance": 0.25,
+      "critMultiplier": 1.9,
+      "actions": [
+        { "id": "cataclismo_hueso", "name": "Cataclismo de Hueso", "type": "attack", "baseDamage": 24 },
+        { "id": "filacteria_escudo", "name": "Escudo de Filacteria", "type": "defend", "baseBlock": 20 },
+        { "id": "drenaje_vital", "name": "Drenaje Necrótico", "type": "attack_defend", "baseDamage": 17, "baseBlock": 12 }
+      ]
+    },
+    {
+      "id": "soberano_aguja",
+      "name": "Soberano de la Aguja",
+      "tier": "boss",
+      "minFloor": 14,
+      "maxFloor": 18,
+      "baseMaxHp": 320,
+      "initialBlock": 15,
+      "critChance": 0.28,
+      "critMultiplier": 2.0,
+      "actions": [
+        { "id": "juicio_astral", "name": "Juicio Astral", "type": "attack", "baseDamage": 28 },
+        { "id": "escudo_eclipse", "name": "Eclipse Defensivo", "type": "defend", "baseBlock": 24 },
+        { "id": "estocada_real", "name": "Estocada Real", "type": "attack_defend", "baseDamage": 19, "baseBlock": 14 }
+      ]
+    },
+    {
+      "id": "emperador_vacio",
+      "name": "Emperador del Vacío",
+      "tier": "boss",
+      "minFloor": 18,
+      "maxFloor": 20,
+      "baseMaxHp": 400,
+      "initialBlock": 20,
+      "critChance": 0.32,
+      "critMultiplier": 2.15,
+      "actions": [
+        { "id": "aniquilacion_estelar", "name": "Aniquilación Estelar", "type": "attack", "baseDamage": 34 },
+        { "id": "horizonte_sucesos", "name": "Horizonte de Sucesos", "type": "defend", "baseBlock": 28 },
+        { "id": "ruina_dimensional", "name": "Ruina Dimensional", "type": "attack_defend", "baseDamage": 24, "baseBlock": 18 }
+      ]
+    }
+  ]
+}
