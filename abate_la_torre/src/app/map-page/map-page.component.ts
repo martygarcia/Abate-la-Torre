@@ -85,8 +85,8 @@ export class MapPageComponent  {
     { id: 'g2', x: 58, y: 77, type: rollType() },
     { id: 'g3', x: 86, y: 77, type: rollType() },
 
-    { id: 'h1', x: 40, y: 87, type: rollType() },
-    { id: 'h2', x: 68, y: 87, type: rollType() },
+    { id: 'h1', x: 40, y: 87, type: 'rest' },
+    { id: 'h2', x: 68, y: 87, type: 'rest' },
 
     { id: 'boss', x: 52, y: 96, type: 'boss' },
   ];
