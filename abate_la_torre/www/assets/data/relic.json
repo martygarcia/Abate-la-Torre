@@ -1,0 +1,232 @@
+{
+  "relics": [
+    {
+      "id": "anillo_de_sangre",
+      "name": "Anillo de Sangre",
+      "rarity": "common",
+      "description": "Al final del combate, recuperas 6 de vida.",
+      "trigger": "on_combat_end",
+      "effect": {
+        "type": "heal",
+        "value": 6
+      }
+    },
+    {
+      "id": "pluma_de_hierro",
+      "name": "Pluma de Hierro",
+      "rarity": "common",
+      "description": "Empiezas cada combate con 4 de bloqueo.",
+      "trigger": "on_combat_start",
+      "effect": {
+        "type": "gain_block",
+        "value": 4
+      }
+    },
+    {
+      "id": "cristal_de_energia",
+      "name": "Cristal de Energía",
+      "rarity": "rare",
+      "description": "Tienes 1 de energía adicional al inicio de cada turno.",
+      "trigger": "on_turn_start",
+      "effect": {
+        "type": "gain_energy",
+        "value": 1
+      }
+    },
+    {
+      "id": "mochila_vieja",
+      "name": "Mochila Vieja",
+      "rarity": "uncommon",
+      "description": "Robas 1 carta adicional al inicio de cada turno.",
+      "trigger": "on_turn_start",
+      "effect": {
+        "type": "draw_cards",
+        "value": 1
+      }
+    },
+    {
+      "id": "espada_oxidada",
+      "name": "Espada Oxidada",
+      "rarity": "common",
+      "description": "Empiezas cada combate con 1 de fuerza.",
+      "trigger": "on_combat_start",
+      "effect": {
+        "type": "gain_strength",
+        "value": 1
+      }
+    },
+    {
+      "id": "bolsa_de_monedas",
+      "name": "Bolsa de Monedas",
+      "rarity": "common",
+      "description": "Ganas 15 de oro extra al terminar cada combate.",
+      "trigger": "on_combat_end",
+      "effect": {
+        "type": "gain_gold",
+        "value": 15
+      }
+    },
+    {
+      "id": "corazon_de_piedra",
+      "name": "Corazón de Piedra",
+      "rarity": "uncommon",
+      "description": "Aumenta tu vida máxima en 10.",
+      "trigger": "on_pickup",
+      "effect": {
+        "type": "max_hp",
+        "value": 10
+      }
+    },
+    {
+      "id": "escudo_de_madera",
+      "name": "Escudo de Madera",
+      "rarity": "common",
+      "description": "Al final de tu turno, ganas 2 de bloqueo.",
+      "trigger": "on_turn_end",
+      "effect": {
+        "type": "gain_block",
+        "value": 2
+      }
+    },
+    {
+      "id": "daga_afilada",
+      "name": "Daga Afilada",
+      "rarity": "common",
+      "description": "El primer ataque de cada combate hace 5 de daño adicional.",
+      "trigger": "on_first_attack",
+      "effect": {
+        "type": "bonus_damage",
+        "value": 5
+      }
+    },
+    {
+      "id": "reloj_de_arena",
+      "name": "Reloj de Arena",
+      "rarity": "uncommon",
+      "description": "Cada 3 turnos, ganas 1 de energía.",
+      "trigger": "every_n_turns",
+      "n": 3,
+      "effect": {
+        "type": "gain_energy",
+        "value": 1
+      }
+    },
+    {
+      "id": "amuleto_de_espinas",
+      "name": "Amuleto de Espinas",
+      "rarity": "uncommon",
+      "description": "Cuando recibes daño de un ataque, el atacante recibe 2 de daño.",
+      "trigger": "on_damage_taken",
+      "effect": {
+        "type": "reflect_damage",
+        "value": 2
+      }
+    },
+    {
+      "id": "pocion_eterna",
+      "name": "Poción Eterna",
+      "rarity": "rare",
+      "description": "Al inicio de cada combate, ganas una poción aleatoria.",
+      "trigger": "on_combat_start",
+      "effect": {
+        "type": "gain_potion",
+        "value": 1
+      }
+    },
+    {
+      "id": "botas_ligeras",
+      "name": "Botas Ligeras",
+      "rarity": "common",
+      "description": "Las cartas de coste 0 dan 1 de bloqueo al jugarlas.",
+      "trigger": "on_card_played_cost_0",
+      "effect": {
+        "type": "gain_block",
+        "value": 1
+      }
+    },
+    {
+      "id": "vela_encendida",
+      "name": "Vela Encendida",
+      "rarity": "common",
+      "description": "En las salas de descanso, curas 5 de vida adicionales.",
+      "trigger": "on_rest_site",
+      "effect": {
+        "type": "heal",
+        "value": 5
+      }
+    },
+    {
+      "id": "mapa_arrugado",
+      "name": "Mapa Arrugado",
+      "rarity": "uncommon",
+      "description": "Puedes ver una carta extra al elegir recompensa de cartas.",
+      "trigger": "on_card_reward",
+      "effect": {
+        "type": "extra_card_choice",
+        "value": 1
+      }
+    },
+    {
+      "id": "campana_de_alarma",
+      "name": "Campana de Alarma",
+      "rarity": "uncommon",
+      "description": "Si empiezas el turno sin bloqueo, ganas 3 de bloqueo.",
+      "trigger": "on_turn_start_no_block",
+      "effect": {
+        "type": "gain_block",
+        "value": 3
+      }
+    },
+    {
+      "id": "gema_roja",
+      "name": "Gema Roja",
+      "rarity": "rare",
+      "description": "Tus ataques hacen 1 de daño adicional.",
+      "trigger": "passive",
+      "effect": {
+        "type": "bonus_damage",
+        "value": 1
+      }
+    },
+    {
+      "id": "calavera_sonriente",
+      "name": "Calavera Sonriente",
+      "rarity": "common",
+      "description": "Al derrotar a un enemigo, ganas 2 de vida.",
+      "trigger": "on_enemy_killed",
+      "effect": {
+        "type": "heal",
+        "value": 2
+      }
+    },
+    {
+      "id": "tarro_de_cristal",
+      "name": "Tarro de Cristal",
+      "rarity": "uncommon",
+      "description": "Al jugar 3 cartas en un turno, robas 1 carta.",
+      "trigger": "on_cards_played_in_turn",
+      "n": 3,
+      "effect": {
+        "type": "draw_cards",
+        "value": 1
+      }
+    },
+    {
+      "id": "corona_dorada",
+      "name": "Corona Dorada",
+      "rarity": "boss",
+      "description": "Ganas 1 de energía adicional por turno, pero robas 1 carta menos.",
+      "trigger": "on_turn_start",
+      "effect": [
+        {
+          "type": "gain_energy",
+          "value": 1
+        },
+        {
+          "type": "draw_cards",
+          "value": -1
+        }
+      ]
+    }
+  ]
+}

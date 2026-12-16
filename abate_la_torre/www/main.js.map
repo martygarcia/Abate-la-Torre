@@ -1,0 +1,18 @@
+{
+  "version": 3,
+  "sources": [
+    "src/app/app.component.ts",
+    "src/app/app.component.html",
+    "src/app/app.routes.ts",
+    "src/main.ts"
+  ],
+  "sourcesContent": [
+    "import { Component } from '@angular/core';\nimport { IonApp, IonRouterOutlet } from '@ionic/angular';\n\n@Component({\n  selector: 'app-root',\n  templateUrl: 'app.component.html',\n  imports: [IonApp, IonRouterOutlet],\n})\nexport class AppComponent {\n  constructor() {}\n}\n",
+    "<ion-app>\n  <ion-router-outlet></ion-router-outlet>\n</ion-app>\n",
+    "import type { Routes } from '@angular/router';\r\n\r\nexport const routes: Routes = [\r\n  {\r\n    path: 'home',\r\n    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),\r\n  },\r\n  {\r\n    path: 'game',\r\n    loadComponent: () => import('./game-page/game-page.component').then((m) => m.GamePageComponent),\r\n  },\r\n  {\r\n    path: 'map',\r\n    loadComponent: () => import('./map-page/map-page.component').then((m) => m.MapPageComponent),\r\n  },\r\n  {\r\n    path: 'rest',\r\n    loadComponent: () => import('./rest-page/rest-page.component').then((m) => m.RestPageComponent),\r\n  },\r\n  {\r\n    path: 'treasure',\r\n    loadComponent: () => import('./treasure-page/treasure-page.component').then((m) => m.TreasurePageComponent),\r\n  },\r\n  {\r\n    path: '',\r\n    redirectTo: 'home',\r\n    pathMatch: 'full',\r\n  },\r\n];\r\n",
+    "import { bootstrapApplication } from '@angular/platform-browser';\nimport {\n  RouteReuseStrategy,\n  provideRouter,\n  withComponentInputBinding,\n  withPreloading,\n  PreloadAllModules,\n} from '@angular/router';\nimport { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';\n\nimport { AppComponent } from './app/app.component';\nimport { routes } from './app/app.routes';\n\nbootstrapApplication(AppComponent, {\n  providers: [\n    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },\n    provideIonicAngular(),\n    provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),\n  ],\n});\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAQM,IAAO,gBAAP,MAAO,cAAY;EACvB,cAAA;EAAe;;;mCADJ,eAAY;AAAA;8EAAZ,eAAY,WAAA,CAAA,CAAA,UAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,UAAA,SAAA,sBAAA,IAAA,KAAA;AAAA,MAAA,KAAA,GAAA;ACRzB,IAAA,yBAAA,GAAA,SAAA;AACE,IAAA,oBAAA,GAAA,mBAAA;AACF,IAAA,uBAAA;;kBDIY,QAAQ,eAAe,GAAA,eAAA,EAAA,CAAA;AAE7B,IAAO,eAAP;;sEAAO,cAAY,CAAA;UALxB;uBACW,YAAU,SAEX,CAAC,QAAQ,eAAe,GAAC,UAAA,qEAAA,CAAA;;;;6EAEvB,cAAY,EAAA,WAAA,gBAAA,UAAA,4BAAA,YAAA,EAAA,CAAA;AAAA,GAAA;;;AENlB,IAAM,SAAiB;EAC5B;IACE,MAAM;IACN,eAAe,MAAM,OAAO,yBAAkB,EAAE,KAAK,CAAC,MAAM,EAAE,QAAQ;;EAExE;IACE,MAAM;IACN,eAAe,MAAM,OAAO,mCAAiC,EAAE,KAAK,CAAC,MAAM,EAAE,iBAAiB;;EAEhG;IACE,MAAM;IACN,eAAe,MAAM,OAAO,kCAA+B,EAAE,KAAK,CAAC,MAAM,EAAE,gBAAgB;;EAE7F;IACE,MAAM;IACN,eAAe,MAAM,OAAO,mCAAiC,EAAE,KAAK,CAAC,MAAM,EAAE,iBAAiB;;EAEhG;IACE,MAAM;IACN,eAAe,MAAM,OAAO,uCAAyC,EAAE,KAAK,CAAC,MAAM,EAAE,qBAAqB;;EAE5G;IACE,MAAM;IACN,YAAY;IACZ,WAAW;;;;;ACbf,qBAAqB,cAAc;EACjC,WAAW;IACT,EAAE,SAAS,oBAAoB,UAAU,mBAAkB;IAC3D,oBAAmB;IACnB,cAAc,QAAQ,eAAe,iBAAiB,GAAG,0BAAyB,CAAE;;CAEvF;",
+  "names": [],
+  "debugId": "d0362c25-0a92-5dd8-9cd3-a7ee03d6a1ec"
+}
