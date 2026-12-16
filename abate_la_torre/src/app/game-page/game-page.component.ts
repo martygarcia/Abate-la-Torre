@@ -1,4 +1,5 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 
 interface CombatEntity {
   name: string;
@@ -56,11 +57,6 @@ interface EnemyDef {
   actions: EnemyActionDef[];
 }
 
-interface CombatLogEntry {
-  text: string;
-  type: 'system';
-}
-
 interface FloatingDamage {
   id: string;
   amount: number;
@@ -70,6 +66,16 @@ interface FloatingDamage {
   y: number;
   isCrit: boolean;
   isBlock: boolean;
+}
+
+interface FloatingMessage {
+  id: string;
+  text: string;
+  target: 'player' | 'enemy';
+  enemyIndex?: number;
+  x: number;
+  y: number;
+  kind: 'info' | 'block' | 'turn' | 'victory' | 'defeat';
 }
 
 type Turn = 'player' | 'enemy';
@@ -121,9 +127,12 @@ export class GamePageComponent implements OnInit {
 
   turn = signal<Turn>('player');
   gameStatus = signal<GameStatus>('playing');
-  combatLog = signal<CombatLogEntry[]>([]);
   floatingDamage = signal<FloatingDamage[]>([]);
+  floatingMessages = signal<FloatingMessage[]>([]);
   private floatId = 0;
+  private messageId = 0;
+
+  private readonly router = inject(Router);
 
   async ngOnInit(): Promise<void> {
     const playerData = localStorage.getItem('player_data');
@@ -170,7 +179,7 @@ export class GamePageComponent implements OnInit {
     // Aplicar el escudo que los enemigos van a usar, para que el jugador pueda verlo y restarlo de sus ataques
     this.applyEnemyIntentBlocks();
 
-    this.logCombat('¡Comienza el combate! Tú empiezas.');
+    this.announce('¡COMBATE!', 'player', 'info');
   }
 
   private toInstance(card: CardDef): CardInstance {
@@ -229,7 +238,16 @@ export class GamePageComponent implements OnInit {
     }
   }
 
+  /** Selecciona un enemigo haciendo clic sobre su tarjeta */
+  selectEnemy(index: number): void {
+    if (this.turn() !== 'player' || this.gameStatus() !== 'playing') return;
+    const enemy = this.enemies()[index];
+    if (!enemy || enemy.hp <= 0) return;
+    this.selectedEnemyIndex = index;
+  }
+
   canDraw(): boolean {
+    if (this.turn() !== 'player' || this.gameStatus() !== 'playing') return false;
     return (
       this.energy() >= 1 &&
       this.hand().length < this.HAND_SIZE &&
@@ -245,6 +263,14 @@ export class GamePageComponent implements OnInit {
     if (!this.canDraw()) return;
     this.energy.update((e) => e - 1);
     this.drawCards(1);
+    void this.maybeAutoEndTurn();
+  }
+
+  /** Pasa el turno automáticamente cuando se agota la energía */
+  private async maybeAutoEndTurn(): Promise<void> {
+    if (this.turn() === 'player' && this.gameStatus() === 'playing' && this.energy() <= 0) {
+      await this.endTurn();
+    }
   }
 
   /** Devuelve true si la carta se puede jugar ahora */
@@ -285,7 +311,10 @@ export class GamePageComponent implements OnInit {
 
     if (!this.enemiesAlive()) {
       this.endCombat('victory');
+      return;
     }
+
+    await this.maybeAutoEndTurn();
   }
 
   private async applyCardEffects(card: CardInstance): Promise<void> {
@@ -355,7 +384,7 @@ export class GamePageComponent implements OnInit {
 
   private gainBlock(amount: number): void {
     this.player.block += amount;
-    this.logCombat(`Ganaste ${amount} bloqueo.`);
+    this.announce(`🛡 +${amount}`, 'player', 'block');
   }
 
   enemiesAlive(): boolean {
@@ -370,13 +399,16 @@ export class GamePageComponent implements OnInit {
   async endTurn(): Promise<void> {
     if (this.turn() !== 'player' || this.gameStatus() !== 'playing') return;
 
-    this.discardPile.update((d) => [...d, ...this.hand()]);
-    this.hand.set([]);
+    // La mano se conserva visible (desactivada) durante el turno enemigo;
+    // se descarta al empezar de nuevo el turno del jugador.
     // NO se resetea el bloqueo del jugador aquí: se mantiene para que el enemigo lo ataque primero
     this.selectedEnemyIndex = null;
 
     // Ejecutar las intenciones que YA se mostraron durante el turno del jugador
-    this.logCombat('Turno de los enemigos...');
+    const firstAlive = this.enemies().findIndex((e) => e.hp > 0);
+    if (firstAlive >= 0) {
+      this.announce('Turno enemigo', 'enemy', 'turn', firstAlive);
+    }
 
     this.turn.set('enemy');
     await this.enemyTurn();
@@ -432,6 +464,8 @@ export class GamePageComponent implements OnInit {
     this.player.block = 0;
     this.turn.set('player');
     this.energy.set(this.MAX_ENERGY);
+    this.discardPile.update((d) => [...d, ...this.hand()]);
+    this.hand.set([]);
     this.drawCards(this.HAND_SIZE);
 
     // Calcular y mostrar las NUEVAS intenciones ANTES de que el jugador juegue, en todos los turnos
@@ -439,7 +473,7 @@ export class GamePageComponent implements OnInit {
     // Aplicar de antemano el escudo que los enemigos van a ganar, para que el jugador pueda verlo y restarlo de sus ataques
     this.applyEnemyIntentBlocks();
 
-    this.logCombat('¡Tu turno! Energía restaurada.');
+    this.announce('¡TU TURNO!', 'player', 'turn');
   }
 
   /** Aplicar a cada enemigo el bloqueo anunciado en su intención, antes de que el jugador ataque */
@@ -502,10 +536,18 @@ export class GamePageComponent implements OnInit {
     this.gameStatus.set(status);
     this.turn.set('enemy');
     if (status === 'victory') {
-      this.logCombat('¡Victoria! Has derrotado a todos los enemigos.');
+      this.announce('¡VICTORIA!', 'player', 'victory');
     } else {
-      this.logCombat('Has sido derrotado...');
+      // Derrota: borrar TODO el progreso guardado para empezar de cero
+      this.clearSavedProgress();
+      this.announce('DERROTA', 'player', 'defeat');
     }
+  }
+
+  /** Elimina los datos de la partida guardada (jugador y posición en el mapa) */
+  private clearSavedProgress(): void {
+    localStorage.removeItem('player_data');
+    localStorage.removeItem('map.current');
   }
 
   private addFloatingDamage(dmg: FloatingDamage): void {
@@ -513,19 +555,45 @@ export class GamePageComponent implements OnInit {
     // Auto-eliminar el texto flotante tras la animación
     setTimeout(() => {
       this.floatingDamage.update((f) => f.filter((x) => x.id !== dmg.id));
-    }, 1200);
+    }, 2400);
   }
 
-  private logCombat(text: string): void {
-    this.combatLog.update((log) => [...log, { text, type: 'system' }]);
+  /** Mostrar un texto flotante junto al personaje al que le corresponde */
+  private announce(
+    text: string,
+    target: 'player' | 'enemy',
+    kind: FloatingMessage['kind'],
+    enemyIndex?: number
+  ): void {
+    const id = `msg-${this.messageId++}`;
+    this.floatingMessages.update((msgs) => [
+      ...msgs,
+      {
+        id,
+        text,
+        target,
+        enemyIndex,
+        x: 50 + Math.random() * 20,
+        y: 12 + Math.random() * 12,
+        kind,
+      },
+    ]);
+
+    // Auto-eliminar tras la animación
+    setTimeout(() => {
+      this.floatingMessages.update((msgs) => msgs.filter((m) => m.id !== id));
+    }, 3000);
   }
 
   hpPercent(entity: CombatEntity): number {
     return Math.max(0, Math.min(100, (entity.hp / entity.maxHp) * 100));
   }
 
-  restartGame(): void {
-    window.location.reload();
+  /** Al terminar el combate, navegar según el resultado */
+  navigateAfterCombat(): void {
+    // El progreso ya se borró en endCombat() al perder
+    const route = this.gameStatus() === 'victory' ? '/map' : '/home';
+    this.router.navigate([route]);
   }
 
   addCardToDeck(card: CardDef): boolean {

@@ -27,7 +27,8 @@
   background:
     radial-gradient(ellipse 60% 40% at 30% 20%, rgba(120, 30, 20, 0.15) 0%, transparent 50%),
     radial-gradient(ellipse 50% 35% at 75% 30%, rgba(60, 15, 8, 0.2) 0%, transparent 45%),
-    linear-gradient(180deg, #0f0c0b 0%, #141210 35%, #0f0c0b 100%);
+    linear-gradient(180deg, rgba(15, 12, 11, 0.82) 0%, rgba(20, 18, 16, 0.88) 35%, rgba(15, 12, 11, 0.9) 100%),
+    url('/assets/icon/fondo-batalla.jpeg') center / cover no-repeat;
   padding: 12px 12px 20px;
   display: flex;
   flex-direction: column;
@@ -46,7 +47,7 @@
   padding: 7px 11px;
   border: 1px solid var(--border);
   background: rgba(0, 0, 0, 0.45);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #b89b6a;
@@ -149,10 +150,10 @@
 /* Área de combate - sin min-height fija para evitar cortes */
 .combat-area {
   display: grid;
-  grid-template-columns: 1fr 1.7fr;
-  gap: 16px;
+  grid-template-columns: minmax(200px, 0.85fr) minmax(0, 1.6fr);
+  gap: 14px;
   align-items: start;
-  min-height: 240px;
+  min-height: 220px;
 }
 
 @media (max-width: 768px) {
@@ -164,18 +165,50 @@
 }
 
 .entity-panel {
+  position: relative;
+  box-sizing: border-box;
   border: 1px solid var(--border);
   background: var(--panel);
-  padding: 12px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   border-radius: 7px;
 }
 
 .player-panel {
-  justify-content: center;
-  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+  animation: entityFloat 4.6s ease-in-out infinite;
+}
+
+.player-panel .stats {
+  width: 100%;
+}
+
+.player-panel .stat-row {
+  font-size: 0.8rem;
+}
+
+.player-panel .bar {
+  height: 12px;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.player-panel .hp-fill {
+  background: linear-gradient(90deg, #a32620 0%, #d6503c 55%, #ef8b6b 100%);
+  box-shadow: 0 0 10px rgba(214, 80, 60, 0.5);
 }
 
 .panel-title {
@@ -191,21 +224,23 @@
 .entity-name {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   color: var(--text);
   text-align: center;
 }
 
 .avatar {
-  width: 92px;
-  height: 92px;
-  margin: 0 auto 5px;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 4px;
   border: 2px solid var(--border);
   background: radial-gradient(circle at 40% 30%, #2a2218 0%, #0b0a09 70%);
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .avatar-icon {
@@ -214,18 +249,28 @@
 }
 
 .player-avatar {
-  border-color: var(--accent);
-  box-shadow: 0 0 22px rgba(201, 168, 108, 0.18);
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 4px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.player-avatar .avatar-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .enemy-avatar {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 7px;
+  border-color: #6b3b34;
+  box-shadow: 0 0 18px rgba(192, 57, 43, 0.15);
 }
 
 .enemy-avatar .avatar-icon {
-  font-size: 2rem;
+  color: #e8a49c;
 }
 
 .stats {
@@ -247,7 +292,7 @@
 }
 
 .bar {
-  height: 9px;
+  height: 8px;
   background: #161310;
   border: 1px solid var(--border);
   overflow: hidden;
@@ -273,11 +318,11 @@
 }
 
 .block-badge {
-  font-size: 0.7rem;
+  font-size: 0.95rem;
   color: var(--block);
   background: rgba(142, 197, 216, 0.12);
   border: 1px solid rgba(142, 197, 216, 0.35);
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 9px;
 }
 
@@ -295,34 +340,101 @@
 .enemies-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   justify-content: center;
   align-items: flex-start;
+  padding: 6px 0;
 }
 
 .enemy-card {
-  flex: 1 1 160px;
-  max-width: 220px;
-  border: 1px solid var(--border);
-  background: rgba(10, 9, 8, 0.7);
-  padding: 11px;
+  flex: 0 1 190px;
+  width: 190px;
+  max-width: 100%;
+  padding: 6px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  border-radius: 7px;
+  gap: 6px;
   position: relative;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  box-sizing: border-box;
+  background: transparent;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.55));
+  animation: entityFloat 4s ease-in-out infinite;
+  transition: transform 0.25s ease, filter 0.25s ease, background 0.25s ease;
 }
 
+.enemy-card:nth-child(even) { animation-delay: -2s; }
+.enemy-card:nth-child(3n) { animation-delay: -1s; }
+
+.enemy-card:not(.enemy-dead) { cursor: pointer; }
+
 .enemy-card.enemy-selected {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(212, 184, 122, 0.25), 0 6px 18px rgba(0,0,0,0.4);
+  background: radial-gradient(circle at 50% 45%, rgba(168, 50, 40, 0.22), transparent 70%);
+  filter: drop-shadow(0 0 13px rgba(214, 92, 72, 0.5))
+          drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+}
+
+.enemy-card.enemy-selected .entity-name {
+  color: #f1c3b0;
+  text-shadow: 0 0 10px rgba(214, 92, 72, 0.45);
+}
+
+.enemy-card.enemy-selected .enemy-fill {
+  background: linear-gradient(90deg, #9c2a22 0%, #dd5c45 100%);
+}
+
+.enemy-card.enemy-selected:not(.enemy-dead)::after {
+  content: 'OBJETIVO';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border: 1px solid rgba(220, 130, 105, 0.5);
+  border-radius: 10px;
+  background: rgba(22, 12, 10, 0.92);
+  color: #e8b6a2;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  z-index: 12;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+}
+
+.enemy-card:not(.enemy-dead):hover {
+  animation: enemyHover 1.4s ease-in-out infinite;
+  background: radial-gradient(circle at 50% 42%, rgba(214, 180, 130, 0.09), transparent 70%);
+}
+
+.enemy-card:not(.enemy-dead):active {
+  animation: none;
+  transform: translateY(-2px) scale(0.97);
+  filter: drop-shadow(0 0 16px rgba(224, 110, 86, 0.6))
+          drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55));
 }
 
 .enemy-card.enemy-dead {
   opacity: 0.5;
+  background: transparent;
   filter: grayscale(1) brightness(0.7);
-  border-color: #3d352a;
+  animation: none;
+}
+
+@keyframes entityFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes enemyHover {
+  0%, 100% {
+    transform: translateY(-8px) scale(1.03);
+    filter: drop-shadow(0 0 10px rgba(214, 180, 130, 0.3))
+            drop-shadow(0 15px 16px rgba(0, 0, 0, 0.55));
+  }
+  50% {
+    transform: translateY(-14px) scale(1.05);
+    filter: drop-shadow(0 0 18px rgba(224, 170, 120, 0.45))
+            drop-shadow(0 20px 20px rgba(0, 0, 0, 0.6));
+  }
 }
 
 /* Intención */
@@ -334,10 +446,10 @@
 .intent-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: 6px;
+  padding: 3px 10px;
   border-radius: 10px;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 800;
   border: 1px solid currentColor;
   background: rgba(0,0,0,0.35);
@@ -354,11 +466,11 @@
 }
 
 .intent-dmg {
-  font-size: 0.85rem;
+  font-size: 1.15rem;
 }
 
 .intent-block {
-  font-size: 0.85rem;
+  font-size: 1.15rem;
 }
 
 .intent-name {
@@ -423,15 +535,14 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  min-height: 180px;
+  min-height: 200px;
   padding-bottom: 4px;
 }
 
 /* Tarjetas responsivas */
 .card {
-  width: 120px;
-  min-height: 178px;
-  max-height: 210px;
+  width: 130px;
+  height: 200px;
   background:
     linear-gradient(180deg, rgba(212, 184, 122, 0.05) 0%, transparent 35%),
     linear-gradient(180deg, #252019 0%, #161310 60%, #0f0d0b 100%);
@@ -500,7 +611,7 @@
 
 .card-art {
   width: 100%;
-  height: 56px;
+  height: 60px;
   border: 1px solid #5a4a32;
   border-radius: 4px;
   background: radial-gradient(ellipse at 50% 30%, rgba(201, 168, 108, 0.12) 0%, transparent 55%), linear-gradient(180deg, #2a241c 0%, #1a1610 100%);
@@ -512,7 +623,7 @@
 }
 
 .card-art-icon {
-  font-size: 1.6rem;
+  font-size: 2.1rem;
   color: var(--accent);
   opacity: 0.85;
   text-shadow: 0 2px 8px rgba(0,0,0,0.6);
@@ -539,15 +650,12 @@
 }
 
 .card-desc {
-  font-size: 0.58rem;
+  font-size: 0.59rem;
   line-height: 1.25;
   color: #b8a994;
   text-align: center;
   padding: 0 2px;
   flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -595,45 +703,6 @@
 .action-btn:hover:not(:disabled) { filter: brightness(1.25); }
 .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* Registro de combate */
-.combat-log {
-  border: 1px solid var(--border);
-  background: rgba(8, 7, 6, 0.6);
-  border-radius: 7px;
-  padding: 9px 11px;
-  max-height: 130px;
-  overflow-y: auto;
-  flex-shrink: 0;
-}
-
-.log-title {
-  margin: 0 0 6px;
-  font-size: 0.66rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #8a7a66;
-  text-align: center;
-}
-
-.log-entries {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.log-entry {
-  font-size: 0.66rem;
-  line-height: 1.3;
-  padding: 2px 5px;
-  border-radius: 4px;
-  text-align: left;
-  white-space: pre-wrap;
-}
-
-.log-entry.log-player { color: #a5d6a7; }
-.log-entry.log-enemy { color: #f5b7b1; }
-.log-entry.log-system { color: #b8a994; font-style: italic; }
-
 /* Textos flotantes de daño */
 .float-container {
   position: absolute;
@@ -642,18 +711,10 @@
   overflow: visible;
 }
 
-.player-floats {
-  /* El panel del jugador ya es position relative por el .entity-panel? No, lo agregamos abajo */
-}
-
-.enemy-floats {
-  /* El enemy-card tiene position: relative */
-}
-
 .floating-damage {
   position: absolute;
   font-weight: 900;
-  font-size: 1.1rem;
+  font-size: 1.8rem;
   letter-spacing: 0.5px;
   text-shadow: 0 2px 4px rgba(0,0,0,0.8);
   pointer-events: none;
@@ -661,6 +722,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: translateX(-50%);
 }
 
 .floating-damage span {
@@ -684,29 +746,68 @@
 
 @keyframes floatDamage {
   0% {
-    transform: translateY(0) scale(1);
+    transform: translate(-50%, 0) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(-50%, -4px) scale(1.1);
     opacity: 1;
   }
-  60% {
-    transform: translateY(-30px) scale(1.2);
+  70% {
+    transform: translate(-50%, -26px) scale(1.15);
     opacity: 1;
   }
   100% {
-    transform: translateY(-50px) scale(0.9);
+    transform: translate(-50%, -44px) scale(0.95);
     opacity: 0;
   }
 }
 
-/* Hacer que enemy-card y player-panel sean position relative para los floats */
-.entity-panel {
-  position: relative;
+/* Mensajes flotantes que salen de cada personaje */
+.floating-message {
+  position: absolute;
+  z-index: 11;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.9);
+  animation: floatMessage 3s ease-out forwards;
+}
+
+.floating-message.msg-info { color: var(--text); }
+.floating-message.msg-block { color: var(--block); }
+.floating-message.msg-turn { color: var(--accent); }
+.floating-message.msg-victory { color: var(--success); font-size: 1.6rem; }
+.floating-message.msg-defeat { color: #ff6b6b; font-size: 1.6rem; }
+
+@keyframes floatMessage {
+  0% {
+    transform: translate(-50%, 10px) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, 0) scale(1.08);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(-50%, -22px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -38px) scale(0.95);
+    opacity: 0;
+  }
 }
 
 /* Responsive: pantallas pequeñas (laptop y debajo) */
 @media (max-width: 1100px) {
+  .player-avatar { width: 180px; height: 180px; }
   .card {
-    width: 112px;
-    min-height: 168px;
+    width: 122px;
+    height: 190px;
   }
   .card-name { font-size: 0.74rem; }
   .card-desc { font-size: 0.56rem; }
@@ -717,13 +818,16 @@
     grid-template-columns: 1fr;
     min-height: auto;
   }
+  .player-panel { max-width: none; }
+  .player-avatar { width: 180px; height: 180px; }
+  .enemy-card { width: 180px; }
   .card {
-    width: 105px;
-    min-height: 160px;
+    width: 114px;
+    height: 182px;
   }
   .hand-cards {
     gap: 6px;
-    min-height: 170px;
+    min-height: 182px;
   }
   .game-topbar {
     font-size: 0.68rem;
@@ -733,8 +837,8 @@
 
 @media (max-width: 640px) {
   .card {
-    width: 98px;
-    min-height: 150px;
+    width: 104px;
+    height: 172px;
     padding: 4px 4px 8px;
   }
   .card-cost { width: 22px; height: 22px; font-size: 0.72rem; }
@@ -743,8 +847,16 @@
   .card-desc { font-size: 0.54rem; }
   .hand-cards {
     gap: 5px;
-    min-height: 160px;
+    min-height: 172px;
   }
-  .combat-log { max-height: 110px; }
+  .enemy-card {
+    flex: 1 1 150px;
+    width: 150px;
+  }
   .entity-panel { padding: 10px; }
+  .player-avatar { width: 150px; height: 150px; }
+  .floating-damage { font-size: 1.5rem; }
+  .floating-message { font-size: 1.15rem; }
+  .floating-message.msg-victory,
+  .floating-message.msg-defeat { font-size: 1.4rem; }
 }
