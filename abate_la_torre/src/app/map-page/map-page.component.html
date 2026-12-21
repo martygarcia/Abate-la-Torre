@@ -1,19 +1,20 @@
 <div class="map-screen">
   <header class="map-topbar">
     <span class="map-title">Mapa de la Torre</span>
-    <span class="map-subtitle">Elige tu camino</span>
+    <span class="map-subtitle">{{
+      currentId === 'boss'
+        ? '¡Has conquistado la torre!'
+        : currentId
+          ? 'Elige una sala dorada'
+          : 'Pulsa Inicio para entrar'
+    }}</span>
+    <a routerLink="/home">Menú</a>
   </header>
 
   <main class="map-scroll">
     <div class="map-canvas" aria-label="Mapa de la partida">
       <!-- Líneas de conexión entre nodos (las "rallitas") -->
-      <svg
-        class="map-paths"
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
+      <svg class="map-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         @for (line of lines; track line.id) {
           <line
             [attr.x1]="line.x1"
@@ -40,6 +41,10 @@
           -->
           <a
             [routerLink]="linkFor(node)"
+            [attr.aria-label]="labels[node.type]"
+            [attr.title]="labels[node.type]"
+            [attr.role]="node.type === 'start' ? 'button' : null"
+            (keydown.space)="$event.preventDefault(); onEnter(node)"
             [attr.tabindex]="stateOf(node.id) === 'available' ? 0 : null"
             (click)="moveTo(node.id)"
             (keydown.enter)="onEnter(node)"
@@ -61,8 +66,11 @@
                 <img class="node-art" src="assets/icon/LunaAngelical.jpeg" alt="" />
               }
               @default {
-                <span class="node-art" aria-hidden="true"></span>
+                <img class="node-art" src="assets/icon/batalla-elite-mapa.jpeg" alt="" />
               }
+            }
+            @if (stateOf(node.id) !== 'locked' || node.type === 'boss') {
+              <b>{{ stateOf(node.id) === 'current' ? 'Aquí' : labels[node.type] }}</b>
             }
           </a>
         </div>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="1" x2=".95" y2=".1">
+      <stop stop-color="#161931"/>
+      <stop offset=".26" stop-color="#566079"/>
+      <stop offset=".46" stop-color="#a8b8cb"/>
+      <stop offset=".64" stop-color="#fffdec"/>
+      <stop offset=".78" stop-color="#d8e6fa"/>
+      <stop offset="1" stop-color="#526183"/>
+    </linearGradient>
+    <linearGradient id="brass" x1=".2" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff8b6"/>
+      <stop offset=".29" stop-color="#ffc74d"/>
+      <stop offset=".46" stop-color="#994116"/>
+      <stop offset=".72" stop-color="#ffe17d"/>
+      <stop offset="1" stop-color="#773112"/>
+    </linearGradient>
+    <radialGradient id="gem" cx=".35" cy=".2" r=".8">
+      <stop stop-color="#efffff"/>
+      <stop offset=".22" stop-color="#81fbff"/>
+      <stop offset=".61" stop-color="#0390ea"/>
+      <stop offset="1" stop-color="#162485"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ff8452"/>
+      <stop offset=".65" stop-color="#ff5533" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#ff3000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="45" cy="45" r="32" fill="url(#halo)"/>
+  <g stroke="#120e18" stroke-linejoin="round" stroke-width="3">
+    <!-- Bevelled blade -->
+    <path d="M4 4L24 12L55 43L42 56L12 25Z" stroke-width="4" fill="url(#silver)"/>
+    <path d="M6 6L23 13L52 43L47 47Z" stroke="none" fill="#ffffec"/>
+    <path d="M6 6L14 24L42 53L40 47Z" stroke="none" fill="#66769a"/>
+    <path d="M16 16L42 38L46 46L38 42Z" stroke="none" fill="#263860"/>
+    <path d="M24 24L43 43" stroke="#88ffff" stroke-width="2"/>
+    <!-- Grip and pommel -->
+    <path d="M46 54L54 46L75 67L67 75Z" fill="#451923"/>
+    <path d="M55 61L61 55M60 66L66 60" stroke="#edb34f" stroke-width="3"/>
+    <path d="M62 72L72 62L78 69L69 78Z" fill="url(#brass)"/>
+    <!-- Winged crossguard -->
+    <path d="M26 50L36 48L42 41L48 35L50 25L60 23L55 29L57 38L49 50L38 57L29 55L23 60Z" fill="url(#brass)"/>
+    <path d="M27 52L35 51L42 45M52 27L51 35L46 41" fill="none" stroke="#fff6ae" stroke-width="2"/>
+    <path d="M36 40L42 36L55 41L56 52L52 56L41 55Z" fill="url(#brass)"/>
+    <path d="M41 42L45 40L52 44L51 51L44 52Z" fill="url(#gem)" stroke-width="2"/>
+    <path d="M42 43L46 41L45 46Z" stroke="none" fill="white"/>
+  </g>
+  <path fill="#fffdf3" d="M32 11L33 18L39 19L33 20L32 27L31 20L25 19L31 18Z"/>
+</svg>

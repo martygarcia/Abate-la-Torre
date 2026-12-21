@@ -1,6 +1,9 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { ToastController } from '@ionic/angular';
 
 interface CombatEntity {
+  img?: string;
   name: string;
   hp: number;
   maxHp: number;
@@ -44,6 +47,7 @@ interface EnemyIntent {
 }
 
 interface EnemyDef {
+  img: string;
   id: string;
   name: string;
   tier: string;
@@ -54,11 +58,6 @@ interface EnemyDef {
   critChance: number;
   critMultiplier: number;
   actions: EnemyActionDef[];
-}
-
-interface CombatLogEntry {
-  text: string;
-  type: 'system';
 }
 
 interface FloatingDamage {
@@ -72,19 +71,45 @@ interface FloatingDamage {
   isBlock: boolean;
 }
 
+interface FloatingMessage {
+  id: string;
+  text: string;
+  target: 'player' | 'enemy';
+  enemyIndex?: number;
+  x: number;
+  y: number;
+  kind: 'info' | 'block' | 'turn' | 'victory' | 'defeat';
+}
+
 type Turn = 'player' | 'enemy';
 type GameStatus = 'playing' | 'victory' | 'defeat';
 
 @Component({
   selector: 'app-game-page',
   templateUrl: './game-page.component.html',
-  styleUrls: ['./game-page.component.scss'],
+  styleUrls: ['./game-page.component.scss', './arena.scss', './hand.scss', './effects.scss'],
   standalone: true,
   imports: [],
 })
 export class GamePageComponent implements OnInit {
   nickname = '';
-  floor = 1;
+  readonly room = localStorage.getItem('map.current') ?? '';
+  floor = this.room === 'boss' ? 9 : /^[a-h][1-4]$/.test(this.room) ? this.room.charCodeAt(0) - 96 : 1;
+  readonly tier =
+    this.room === 'boss' ? 'boss' : localStorage.getItem('map.encounter') === 'elite' ? 'elite' : 'normal';
+  get danger() {
+    return Math.max(
+      0,
+      this.enemyIntents().reduce(
+        (sum, intent) => sum + (this.enemies()[intent.enemyIndex]?.hp > 0 ? intent.damage : 0),
+        0,
+      ) - this.player.block,
+    );
+  }
+  get targetName() {
+    const enemy = this.enemies()[this.selectedEnemyIndex ?? -1];
+    return enemy?.hp > 0 ? enemy.name : '';
+  }
   readonly MAX_ENERGY = 3;
   energy = signal(3);
 
@@ -116,14 +141,21 @@ export class GamePageComponent implements OnInit {
   loadError = signal(false);
 
   playedCardId: string | null = null;
+  resolvingCard = signal(false);
+  attackAnimation = signal<{ enemyIndex: number; incoming: boolean } | null>(null);
   selectedEnemyIndex: number | null = null;
+  private targetToastOpen = false;
+  private readonly toastController = inject(ToastController);
   private nextUid = 0;
 
   turn = signal<Turn>('player');
   gameStatus = signal<GameStatus>('playing');
-  combatLog = signal<CombatLogEntry[]>([]);
   floatingDamage = signal<FloatingDamage[]>([]);
+  floatingMessages = signal<FloatingMessage[]>([]);
   private floatId = 0;
+  private messageId = 0;
+
+  private readonly router = inject(Router);
 
   async ngOnInit(): Promise<void> {
     const playerData = localStorage.getItem('player_data');
@@ -139,26 +171,40 @@ export class GamePageComponent implements OnInit {
       this.player.name = 'Viajero';
     }
 
+    const bonus = localStorage.getItem('map.bonus');
+    if (bonus === 'rest') this.player.block = 10;
+    if (bonus === 'treasure') this.player.hp = this.player.maxHp = 115;
+    const fallback = {
+      name: 'Esbirro de la Torre',
+      img: 'assets/enemies/esbirro_torre.png',
+      hp: 40,
+      maxHp: 40,
+      block: 0,
+    };
     this.loadingEnemies.set(true);
     this.loadError.set(false);
     try {
       const res = await fetch('assets/data/enemies.json');
       const data = (await res.json()) as { enemies: EnemyDef[] };
       const validEnemies = data.enemies.filter(
-        (e) => e.tier === 'normal' && this.floor >= e.minFloor && this.floor <= e.maxFloor
+        (e) =>
+          e.tier === this.tier &&
+          (this.tier === 'elite' ? Math.max(this.floor, 3) : this.floor) >= e.minFloor &&
+          this.floor <= e.maxFloor,
       );
-      const picked = validEnemies.sort(() => 0.5 - Math.random()).slice(0, 2);
+      const picked = validEnemies.sort(() => 0.5 - Math.random()).slice(0, this.tier === 'normal' ? 2 : 1);
       this.enemyDefs.set(picked);
       const mapped = picked.map((e) => ({
         name: e.name,
+        img: e.img,
         hp: e.baseMaxHp,
         maxHp: e.baseMaxHp,
         block: e.initialBlock,
       }));
-      this.enemies.set(mapped.length > 0 ? mapped : [{ name: 'Esbirro de la Torre', hp: 40, maxHp: 40, block: 0 }]);
+      this.enemies.set(mapped.length > 0 ? mapped : [fallback]);
     } catch {
       this.loadError.set(true);
-      this.enemies.set([{ name: 'Esbirro de la Torre', hp: 40, maxHp: 40, block: 0 }]);
+      this.enemies.set([fallback]);
     } finally {
       this.loadingEnemies.set(false);
     }
@@ -170,7 +216,7 @@ export class GamePageComponent implements OnInit {
     // Aplicar el escudo que los enemigos van a usar, para que el jugador pueda verlo y restarlo de sus ataques
     this.applyEnemyIntentBlocks();
 
-    this.logCombat('¡Comienza el combate! Tú empiezas.');
+    this.announce('¡COMBATE!', 'player', 'info');
   }
 
   private toInstance(card: CardDef): CardInstance {
@@ -185,8 +231,7 @@ export class GamePageComponent implements OnInit {
       const data = (await res.json()) as { cards: CardDef[] };
       this.cards.set(data.cards);
 
-      const deck = this.STARTER_DECK_IDS
-        .map((id) => data.cards.find((c) => c.id === id))
+      const deck = this.STARTER_DECK_IDS.map((id) => data.cards.find((c) => c.id === id))
         .filter((c): c is CardDef => !!c)
         .map((c) => this.toInstance(c));
 
@@ -229,7 +274,23 @@ export class GamePageComponent implements OnInit {
     }
   }
 
+  /** Selecciona un enemigo haciendo clic sobre su tarjeta */
+  selectEnemy(index: number): void {
+    if (this.turn() !== 'player' || this.gameStatus() !== 'playing') return;
+    const enemy = this.enemies()[index];
+    if (!enemy || enemy.hp <= 0) return;
+    this.selectedEnemyIndex = index;
+  }
+
   canDraw(): boolean {
+    if (
+      this.turn() !== 'player' ||
+      this.gameStatus() !== 'playing' ||
+      this.resolvingCard() ||
+      this.loadingCards() ||
+      this.loadCardsError()
+    )
+      return false;
     return (
       this.energy() >= 1 &&
       this.hand().length < this.HAND_SIZE &&
@@ -245,11 +306,12 @@ export class GamePageComponent implements OnInit {
     if (!this.canDraw()) return;
     this.energy.update((e) => e - 1);
     this.drawCards(1);
+    if (this.energy() === 0) void this.endTurn();
   }
 
   /** Devuelve true si la carta se puede jugar ahora */
   canPlayCard(card: CardInstance): boolean {
-    if (this.turn() !== 'player' || this.gameStatus() !== 'playing') return false;
+    if (this.turn() !== 'player' || this.gameStatus() !== 'playing' || this.resolvingCard()) return false;
     if (this.energy() < card.cost) return false;
     const livingEnemies = this.enemies().filter((e) => e.hp > 0);
     if (card.target === 'enemy' && livingEnemies.length === 0) return false;
@@ -258,8 +320,15 @@ export class GamePageComponent implements OnInit {
 
   /** Jugar una carta: gasta energía, aplica efectos, descarta/agota */
   async playCard(card: CardInstance): Promise<void> {
-    if (!this.canPlayCard(card)) return;
+    if (!this.canPlayCard(card) || !this.hand().some((c) => c.uid === card.uid)) return;
 
+    const targetIndex = this.selectedEnemyIndex;
+    if (card.target === 'enemy' && (targetIndex === null || !(this.enemies()[targetIndex]?.hp > 0))) {
+      await this.showTargetWarning();
+      return;
+    }
+
+    this.resolvingCard.set(true);
     this.energy.update((e) => e - card.cost);
     this.playedCardId = card.uid;
 
@@ -267,7 +336,7 @@ export class GamePageComponent implements OnInit {
     this.hand.update((h) => h.filter((c) => c.uid !== card.uid));
 
     // Aplicar efectos de la carta
-    await this.applyCardEffects(card);
+    await this.applyCardEffects(card, targetIndex);
 
     // Agotar o descartar
     if (card.exhaust) {
@@ -277,6 +346,7 @@ export class GamePageComponent implements OnInit {
     }
 
     this.playedCardId = null;
+    this.resolvingCard.set(false);
 
     // Robar cartas que otorgue la carta
     if (card.draw > 0) {
@@ -285,10 +355,30 @@ export class GamePageComponent implements OnInit {
 
     if (!this.enemiesAlive()) {
       this.endCombat('victory');
+      return;
+    }
+    if (this.energy() === 0) await this.endTurn();
+  }
+
+  private async showTargetWarning(): Promise<void> {
+    if (this.targetToastOpen) return;
+    this.targetToastOpen = true;
+    try {
+      const toast = await this.toastController.create({
+        message: 'Debes seleccionar un enemigo para atacar.',
+        position: 'top',
+        duration: 4000,
+        cssClass: 'combat-target-toast',
+        buttons: [{ text: 'Entendido', role: 'cancel' }],
+      });
+      await toast.present();
+      await toast.onDidDismiss();
+    } finally {
+      this.targetToastOpen = false;
     }
   }
 
-  private async applyCardEffects(card: CardInstance): Promise<void> {
+  private async applyCardEffects(card: CardInstance, targetIndex: number | null): Promise<void> {
     const living = this.enemies()
       .map((e, i) => ({ entity: e, index: i }))
       .filter((x) => x.entity.hp > 0);
@@ -301,10 +391,9 @@ export class GamePageComponent implements OnInit {
       }
       if (card.block > 0) this.gainBlock(card.block);
     } else if (card.target === 'enemy') {
-      const targetIdx = this.selectTarget(living);
-      this.selectedEnemyIndex = targetIdx;
+      if (targetIndex === null) return;
       for (let h = 0; h < card.hits; h++) {
-        await this.dealDamageToEnemy(targetIdx, card.damage);
+        await this.dealDamageToEnemy(targetIndex, card.damage);
       }
       if (card.block > 0) this.gainBlock(card.block);
     } else if (card.target === 'self') {
@@ -312,14 +401,9 @@ export class GamePageComponent implements OnInit {
     }
   }
 
-  private selectTarget(living: { entity: CombatEntity; index: number }[]): number {
-    if (this.selectedEnemyIndex != null && living.some((x) => x.index === this.selectedEnemyIndex)) {
-      return this.selectedEnemyIndex;
-    }
-    return living[0]?.index ?? 0;
-  }
-
   private async dealDamageToEnemy(enemyIndex: number, damage: number): Promise<void> {
+    if (damage <= 0 || !this.enemies()[enemyIndex] || this.enemies()[enemyIndex].hp <= 0) return;
+    this.attackAnimation.set({ enemyIndex, incoming: false });
     this.enemies.update((ents) => {
       const updated = [...ents];
       const e = updated[enemyIndex];
@@ -341,7 +425,7 @@ export class GamePageComponent implements OnInit {
         amount: actualDamage,
         target: 'enemy',
         enemyIndex,
-        x: 50 + Math.random() * 40,
+        x: 45 + Math.random() * 10,
         y: 20 + Math.random() * 20,
         isCrit: false,
         isBlock: absorbed > 0,
@@ -350,12 +434,14 @@ export class GamePageComponent implements OnInit {
       return updated;
     });
 
-    await new Promise((r) => setTimeout(r, 200));
+    await new Promise((r) => setTimeout(r, 320));
+    this.attackAnimation.set(null);
+    await new Promise((r) => setTimeout(r, 40));
   }
 
   private gainBlock(amount: number): void {
     this.player.block += amount;
-    this.logCombat(`Ganaste ${amount} bloqueo.`);
+    this.announce(`🛡 +${amount}`, 'player', 'block');
   }
 
   enemiesAlive(): boolean {
@@ -368,15 +454,25 @@ export class GamePageComponent implements OnInit {
 
   /** Terminar turno del jugador -> turno de los enemigos */
   async endTurn(): Promise<void> {
-    if (this.turn() !== 'player' || this.gameStatus() !== 'playing') return;
+    if (
+      this.turn() !== 'player' ||
+      this.gameStatus() !== 'playing' ||
+      this.resolvingCard() ||
+      this.loadingCards() ||
+      this.loadCardsError()
+    )
+      return;
 
-    this.discardPile.update((d) => [...d, ...this.hand()]);
-    this.hand.set([]);
+    // La mano se conserva visible (desactivada) durante el turno enemigo;
+    // se descarta al empezar de nuevo el turno del jugador.
     // NO se resetea el bloqueo del jugador aquí: se mantiene para que el enemigo lo ataque primero
     this.selectedEnemyIndex = null;
 
     // Ejecutar las intenciones que YA se mostraron durante el turno del jugador
-    this.logCombat('Turno de los enemigos...');
+    const firstAlive = this.enemies().findIndex((e) => e.hp > 0);
+    if (firstAlive >= 0) {
+      this.announce('Turno enemigo', 'enemy', 'turn', firstAlive);
+    }
 
     this.turn.set('enemy');
     await this.enemyTurn();
@@ -385,7 +481,13 @@ export class GamePageComponent implements OnInit {
   private calculateEnemyIntents(): void {
     const intents: EnemyIntent[] = this.enemies().map((e, i) => {
       if (e.hp <= 0) {
-        return { enemyIndex: i, action: { id: 'none', name: 'Muerto', type: 'attack' as const }, damage: 0, block: 0, isCrit: false };
+        return {
+          enemyIndex: i,
+          action: { id: 'none', name: 'Muerto', type: 'attack' as const },
+          damage: 0,
+          block: 0,
+          isCrit: false,
+        };
       }
       const def = this.enemyDefs().find((d) => d.name === e.name);
       const actions = def?.actions ?? [{ id: 'default', name: 'Ataque', type: 'attack' as const, baseDamage: 5 }];
@@ -432,6 +534,8 @@ export class GamePageComponent implements OnInit {
     this.player.block = 0;
     this.turn.set('player');
     this.energy.set(this.MAX_ENERGY);
+    this.discardPile.update((d) => [...d, ...this.hand()]);
+    this.hand.set([]);
     this.drawCards(this.HAND_SIZE);
 
     // Calcular y mostrar las NUEVAS intenciones ANTES de que el jugador juegue, en todos los turnos
@@ -439,7 +543,7 @@ export class GamePageComponent implements OnInit {
     // Aplicar de antemano el escudo que los enemigos van a ganar, para que el jugador pueda verlo y restarlo de sus ataques
     this.applyEnemyIntentBlocks();
 
-    this.logCombat('¡Tu turno! Energía restaurada.');
+    this.announce('¡TU TURNO!', 'player', 'turn');
   }
 
   /** Aplicar a cada enemigo el bloqueo anunciado en su intención, antes de que el jugador ataque */
@@ -449,7 +553,7 @@ export class GamePageComponent implements OnInit {
         const intent = this.enemyIntents().find((x) => x.enemyIndex === i);
         const block = intent?.block ?? 0;
         return { ...e, block: block };
-      })
+      }),
     );
   }
 
@@ -458,12 +562,13 @@ export class GamePageComponent implements OnInit {
     action: EnemyActionDef,
     preDamage: number,
     preBlock: number,
-    preIsCrit: boolean
+    preIsCrit: boolean,
   ): Promise<void> {
     const enemy = this.enemies()[enemyIndex];
     if (!enemy || enemy.hp <= 0) return;
 
     if (action.type === 'attack' || action.type === 'attack_defend') {
+      this.attackAnimation.set({ enemyIndex, incoming: true });
       const finalDamage = preDamage;
       const isCrit = preIsCrit;
 
@@ -482,13 +587,15 @@ export class GamePageComponent implements OnInit {
         id: `float-${this.floatId++}`,
         amount: actualDamage,
         target: 'player',
-        x: 50 + Math.random() * 40,
+        x: 45 + Math.random() * 10,
         y: 40 + Math.random() * 20,
         isCrit,
         isBlock: absorbed > 0,
       });
 
       await new Promise((r) => setTimeout(r, 400));
+      this.attackAnimation.set(null);
+      await new Promise((r) => setTimeout(r, 40));
     }
 
     // El bloqueo ya se aplicó al inicio del turno del jugador (applyEnemyIntentBlocks),
@@ -499,13 +606,23 @@ export class GamePageComponent implements OnInit {
   }
 
   private endCombat(status: GameStatus): void {
+    for (const key of ['map.pending', 'map.bonus', 'map.encounter']) localStorage.removeItem(key);
+    if (status === 'defeat') localStorage.removeItem('map.rooms');
     this.gameStatus.set(status);
     this.turn.set('enemy');
     if (status === 'victory') {
-      this.logCombat('¡Victoria! Has derrotado a todos los enemigos.');
+      this.announce('¡VICTORIA!', 'player', 'victory');
     } else {
-      this.logCombat('Has sido derrotado...');
+      // Derrota: borrar TODO el progreso guardado para empezar de cero
+      this.clearSavedProgress();
+      this.announce('DERROTA', 'player', 'defeat');
     }
+  }
+
+  /** Elimina los datos de la partida guardada (jugador y posición en el mapa) */
+  private clearSavedProgress(): void {
+    localStorage.removeItem('player_data');
+    localStorage.removeItem('map.current');
   }
 
   private addFloatingDamage(dmg: FloatingDamage): void {
@@ -513,19 +630,40 @@ export class GamePageComponent implements OnInit {
     // Auto-eliminar el texto flotante tras la animación
     setTimeout(() => {
       this.floatingDamage.update((f) => f.filter((x) => x.id !== dmg.id));
-    }, 1200);
+    }, 2400);
   }
 
-  private logCombat(text: string): void {
-    this.combatLog.update((log) => [...log, { text, type: 'system' }]);
+  /** Mostrar un texto flotante junto al personaje al que le corresponde */
+  private announce(text: string, target: 'player' | 'enemy', kind: FloatingMessage['kind'], enemyIndex?: number): void {
+    const id = `msg-${this.messageId++}`;
+    this.floatingMessages.update((msgs) => [
+      ...msgs,
+      {
+        id,
+        text,
+        target,
+        enemyIndex,
+        x: 50 + Math.random() * 20,
+        y: 12 + Math.random() * 12,
+        kind,
+      },
+    ]);
+
+    // Auto-eliminar tras la animación
+    setTimeout(() => {
+      this.floatingMessages.update((msgs) => msgs.filter((m) => m.id !== id));
+    }, 3000);
   }
 
   hpPercent(entity: CombatEntity): number {
     return Math.max(0, Math.min(100, (entity.hp / entity.maxHp) * 100));
   }
 
-  restartGame(): void {
-    window.location.reload();
+  /** Al terminar el combate, navegar según el resultado */
+  navigateAfterCombat(): void {
+    // El progreso ya se borró en endCombat() al perder
+    const route = this.gameStatus() === 'victory' ? '/map' : '/home';
+    this.router.navigate([route]);
   }
 
   addCardToDeck(card: CardDef): boolean {
@@ -536,10 +674,14 @@ export class GamePageComponent implements OnInit {
 
   getIntentIcon(type: string): string {
     switch (type) {
-      case 'attack': return '⚔';
-      case 'defend': return '🛡';
-      case 'attack_defend': return '⚔🛡';
-      default: return '?';
+      case 'attack':
+        return '⚔';
+      case 'defend':
+        return '🛡';
+      case 'attack_defend':
+        return '⚔🛡';
+      default:
+        return '?';
     }
   }
 }

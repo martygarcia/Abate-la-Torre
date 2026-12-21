@@ -10,20 +10,20 @@
  */
 
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@import '@ionic/angular/css/core.css';
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
 
 /**
  * Ionic Dark Mode
@@ -35,3 +35,192 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Los overlays de Ionic se crean fuera del componente de combate. */
+ion-toast.combat-target-toast {
+  --background: #291f1b;
+  --color: #fff0d6;
+  --border-color: #d4b87a;
+  --border-style: solid;
+  --border-width: 1px;
+  --border-radius: 12px;
+  --box-shadow: 0 8px 28px #0009;
+  --button-color: #f0c983;
+  --width: calc(100% - 24px);
+  --max-width: 480px;
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+ion-toast.combat-target-toast::part(message) {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+ion-toast.combat-target-toast::part(button) {
+  font-weight: 700;
+  text-transform: none;
+}
+
+:root {
+  --gold: #ffda90;
+  --ivory: #fff5e0;
+  --ice: #7ee5ef;
+  --night: #0b1222;
+  --ion-font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+ion-modal.identity {
+  --width: min(94vw, 480px);
+  --height: min(92dvh, 520px);
+  --border-radius: 18px;
+  --border-width: 1px;
+  --border-color: #ad8956;
+  --border-style: solid;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.rune {
+  display: inline-block;
+  background: linear-gradient(#ffe7b0, #dca457);
+  color: #211528;
+  border: 1px solid #fff0bc;
+  border-radius: 8px;
+  min-height: 46px;
+  padding: 12px 24px;
+  font: bold 17px Georgia;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+.rune:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+button:enabled,
+a[href],
+ion-button:not([disabled]),
+.map-node[data-state='available'] a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:is(a, button, ion-button):focus-visible {
+  outline: 3px solid var(--ice);
+  outline-offset: 3px;
+}
+.rune:active {
+  transform: scale(0.97);
+}
+html.still *,
+html.still *::before,
+html.still *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}
+
+.sanctuary {
+  height: 100dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: 30px;
+  text-align: center;
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse at center, #56352888, #070e1dea),
+    url('/assets/icon/fondo-batalla.jpeg') center/cover;
+}
+.sanctuary img {
+  flex: none;
+  width: min(72vw, 40dvh, 350px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50% 50% 12px 12px;
+  border: 3px double var(--gold);
+  box-shadow: 0 0 65px #ff8c3666;
+  animation: arrive 0.5s;
+}
+.sanctuary h1 {
+  font: bold 36px Georgia;
+  color: var(--gold);
+}
+.sanctuary p {
+  max-width: 360px;
+  line-height: 1.55;
+  margin: 6px auto 26px;
+}
+.claimed img {
+  animation: reward 0.65s ease-out;
+}
+@keyframes reward {
+  40% {
+    filter: brightness(1.65);
+    transform: scale(1.05);
+    box-shadow: 0 0 90px #ffcb67;
+  }
+}
+
+ion-app > router-outlet + * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--night);
+}
+
+/* El punto activo coincide con la punta del guante, de la espada o de la flecha. */
+@media (any-pointer: fine) {
+  :root {
+    --gauntlet: url('/assets/cursors/gauntlet.svg') 2 2, default;
+    --enchanted: url('/assets/cursors/enchanted.svg') 2 2, pointer;
+    --blade: url('/assets/cursors/blade.svg') 2 2, crosshair;
+    --loot: url('/assets/cursors/loot.svg') 2 2, pointer;
+  }
+
+  body, ion-app, ion-content, ion-toolbar, ion-modal {
+    cursor: var(--gauntlet);
+  }
+
+  button:enabled,
+  a[href],
+  ion-button:not([disabled]),
+  ion-button:not([disabled])::part(native),
+  .map-node[data-state='available'] a,
+  ion-toast::part(button) {
+    cursor: var(--enchanted);
+  }
+
+  .map-node[data-state='available'][data-type='treasure'] a,
+  app-treasure-page button.rune:enabled {
+    cursor: var(--loot);
+  }
+
+  .map-node[data-state='available']:is([data-type='battle'], [data-type='elite'], [data-type='boss']) a,
+  .enemy-card:has(.target-btn) .target-btn {
+    cursor: var(--blade);
+  }
+
+  ion-input, input, textarea {
+    cursor: text;
+  }
+}
