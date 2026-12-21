@@ -6,6 +6,7 @@ import {
   ModalHomePageComponent,
   type NewGamePlayerData,
 } from '../components/modal-home-page/modal-home-page.component';
+import { RUN_KEY, savedCards } from '../game-page/cards';
 
 @Component({
   selector: 'app-home',
@@ -31,7 +32,7 @@ export class HomePage {
     //hace a la hora de q el usuario le de confirmar
     if (role === 'confirm' && data) {
       localStorage.setItem('player_data', JSON.stringify(data));
-      for (const key of ['map.current', 'map.rooms', 'map.pending', 'map.bonus', 'map.encounter'])
+      for (const key of [RUN_KEY, 'map.current', 'map.rooms', 'map.pending', 'map.bonus', 'map.encounter'])
         localStorage.removeItem(key);
       this.router.navigate(['/map']);
     }
@@ -39,17 +40,17 @@ export class HomePage {
 
   settings = false;
   reduced = localStorage.getItem('reduceMotion') === 'true';
-  get saved() {
+  get saved(): boolean {
     return !!localStorage.getItem('player_data');
   }
-  continueRun() {
-    const room = localStorage.getItem('map.pending');
+  continueRun(): void {
+    const room = savedCards()?.offers.length ? '/game' : localStorage.getItem('map.pending');
     void this.router.navigateByUrl(room === '/game' || room === '/rest' || room === '/treasure' ? room : '/map');
   }
-  openSettings() {
+  openSettings(): void {
     this.settings = !this.settings;
   }
-  toggleMotion() {
+  toggleMotion(): void {
     this.reduced = !this.reduced;
     document.documentElement.classList.toggle('still', this.reduced);
     localStorage.setItem('reduceMotion', String(this.reduced));

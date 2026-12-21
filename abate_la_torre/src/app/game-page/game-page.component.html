@@ -1,9 +1,9 @@
 <div class="game-screen">
   <header class="game-topbar">
     <span class="floor-label">Piso {{ floor }}</span>
-    <span class="deck-label">Mazo: {{ deckSize() }} / {{ MAX_DECK_SIZE }}</span>
+    <span class="deck-label">Mazo: {{ deckSize() }}</span>
     <span class="energy-label" [class.energy-low]="energy() === 0">
-      ⚡ Energía: {{ energy() }} / {{ MAX_ENERGY }}
+      ⚡ Energía: {{ energy() }} / {{ MAX_ENERGY + buffs.turnEnergy }}
     </span>
     <span
       class="turn-badge"
@@ -23,17 +23,57 @@
         [class.result-win]="gameStatus() === 'victory'"
         [class.result-lose]="gameStatus() === 'defeat'"
       >
-        <h2 class="result-title">{{ gameStatus() === 'victory' ? '¡VICTORIA!' : 'DERROTA' }}</h2>
-        <p class="result-sub">
-          {{
-            gameStatus() === 'victory'
-              ? 'Has derrotado a todos los enemigos del piso ' + floor
-              : 'Has sido derrotado en el piso ' + floor
-          }}
-        </p>
-        <button type="button" class="action-btn result-btn" (click)="navigateAfterCombat()">
-          {{ gameStatus() === 'victory' ? 'Ir al mapa' : 'Volver al inicio' }}
-        </button>
+        @if (gameStatus() === 'victory') {
+          <p class="reward-kicker">
+            Piso {{ floor }} · {{ tier === 'boss' ? 'Jefe' : tier === 'elite' ? 'Élite' : 'Combate' }} ·
+            {{ deckSize() }} cartas
+          </p>
+          <h2 class="result-title">¡Victoria!</h2>
+          <p class="result-sub">Elige una carta para tu mazo.</p>
+          <div class="rewards">
+            @for (card of rewards(); track card.id) {
+              <button
+                type="button"
+                class="card reward"
+                [attr.data-rarity]="card.rarity"
+                [class.card-attack]="card.type === 'attack'"
+                [class.card-skill]="card.type === 'skill'"
+                [class.card-power]="card.type === 'power'"
+                [attr.aria-pressed]="selectedReward() === card"
+                (click)="selectedReward.set(card)"
+              >
+                <span class="card-cost">{{ card.cost }}</span>
+                <span class="card-art" aria-hidden="true"></span>
+                <span class="rarity"
+                  >{{ rarityLabels[card.rarity] }} ·
+                  {{ card.type === 'attack' ? 'Ataque' : card.type === 'skill' ? 'Habilidad' : 'Poder' }}</span
+                >
+                <span class="card-name">{{ card.name }}</span>
+                <span class="card-desc">{{ card.desc }}</span>
+              </button>
+            }
+          </div>
+          <div class="reward-actions">
+            <button type="button" class="reward-add" [disabled]="!selectedReward()" (click)="chooseReward('add')">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 5 2 6l4 15 3-1" />
+                <rect x="8" y="3" width="13" height="18" rx="2" />
+                <path d="M11.5 12h6m-3-3v6" />
+              </svg>
+              Añadir al mazo
+            </button>
+            <button type="button" class="reward-skip" (click)="chooseReward('skip')">
+              Saltar recompensa
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m5 6 6 6-6 6m8-12 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        } @else {
+          <h2 class="result-title">DERROTA</h2>
+          <p class="result-sub">Has sido derrotado en el piso {{ floor }}</p>
+          <button type="button" class="action-btn result-btn" (click)="navigateAfterCombat()">Volver al inicio</button>
+        }
       </div>
     </div>
   }
@@ -206,6 +246,11 @@
                   <div class="bar-fill hp-fill enemy-fill" [style.width.%]="hpPercent(enemy)"></div>
                 </div>
                 <div class="stat-row block-row">
+                  @if (enemy.poison && enemy.hp > 0) {
+                    <span class="poison" title="Ignora el bloqueo al inicio del turno enemigo y pierde una carga"
+                      >☠ Veneno {{ enemy.poison }}</span
+                    >
+                  }
                   @if (enemy.block > 0) {
                     <span class="block-badge">🛡 {{ enemy.block }}</span>
                   } @else {
@@ -238,6 +283,13 @@
         <p class="hand-label">Tu mano ({{ hand().length }} / {{ HAND_SIZE }})</p>
         <p class="pile-info">Mazo: {{ drawPile().length }} · Descarte: {{ discardPile().length }}</p>
       </div>
+      @if (buffs.labels.length) {
+        <div class="buffs" aria-live="polite">
+          @for (label of buffs.labels; track label) {
+            <span>{{ label }}</span>
+          }
+        </div>
+      }
       <p class="hand-scroll-hint">Desliza para ver todas tus cartas</p>
 
       @if (loadingCards()) {
@@ -265,7 +317,7 @@
               [disabled]="!canPlayCard(card)"
               (click)="playCard(card)"
             >
-              <span class="card-cost">{{ card.cost }}</span>
+              <span class="card-cost" [class.discounted]="buffs.cost(card) < card.cost">{{ buffs.cost(card) }}</span>
               <div class="card-art" aria-hidden="true"></div>
               <span class="card-name">{{ card.name }}</span>
               <span class="card-desc">{{ card.desc }}</span>
@@ -288,16 +340,20 @@
       <button type="button" class="action-btn draw-btn" [disabled]="!canDraw()" (click)="drawOne()">
         ⚡1 Robar carta
       </button>
-      <button
-        type="button"
-        class="action-btn end-turn-btn"
-        [disabled]="
-          turn() !== 'player' || gameStatus() !== 'playing' || resolvingCard() || loadingCards() || loadCardsError()
-        "
-        (click)="endTurn()"
-      >
+      <button type="button" class="action-btn end-turn-btn" [disabled]="!canEndTurn()" (click)="endTurn()">
         Terminar turno
       </button>
+      @if (showTestControls && gameStatus() === 'playing') {
+        <button
+          type="button"
+          class="action-btn test-win"
+          title="Victoria de prueba"
+          [disabled]="!canEndTurn()"
+          (click)="winForTesting()"
+        >
+          Ganar
+        </button>
+      }
     </div>
   </section>
 </div>

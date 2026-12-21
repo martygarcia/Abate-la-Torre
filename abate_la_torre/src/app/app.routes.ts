@@ -1,4 +1,8 @@
-import type { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import type { Routes, UrlTree } from '@angular/router';
+
+import { savedCards } from './game-page/cards';
 
 export const routes: Routes = [
   {
@@ -7,10 +11,19 @@ export const routes: Routes = [
   },
   {
     path: 'game',
+    canActivate: [
+      (): boolean | UrlTree => {
+        const saved = savedCards();
+        return saved && !saved.offers.length && saved.room === localStorage.getItem('map.current')
+          ? inject(Router).parseUrl('/map')
+          : true;
+      },
+    ],
     loadComponent: () => import('./game-page/game-page.component').then((m) => m.GamePageComponent),
   },
   {
     path: 'map',
+    canActivate: [(): boolean | UrlTree => (savedCards()?.offers.length ? inject(Router).parseUrl('/game') : true)],
     loadComponent: () => import('./map-page/map-page.component').then((m) => m.MapPageComponent),
   },
   {

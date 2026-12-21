@@ -1,4 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import type { ComponentFixture } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 
 import { GamePageComponent } from './game-page.component';
@@ -50,11 +51,26 @@ describe('GamePageComponent', () => {
     component.loadCardsError.set(false);
     component.energy.set(1);
     component.hand.set([]);
-    component.drawPile.set([{
-      uid: 'test-1', id: 1, name: 'Carta', cost: 0, desc: '', type: 'skill',
-      rarity: 'starter', target: 'self', damage: 0, block: 0, draw: 0,
-      hits: 1, exhaust: false, upgraded: false,
-    }]);
+    component.drawPile.set([
+      {
+        uid: 'test-1',
+        id: 1,
+        name: 'Carta',
+        pool: 'starter',
+        effects: [],
+        cost: 1,
+        desc: '',
+        type: 'skill',
+        rarity: 'starter',
+        target: 'self',
+        damage: 0,
+        block: 0,
+        draw: 0,
+        hits: 1,
+        exhaust: false,
+        upgraded: false,
+      },
+    ]);
 
     component.drawOne();
 

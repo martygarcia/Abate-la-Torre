@@ -1,34 +1,21 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { Component, inject, isDevMode, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 
+import { type CardDef, type CardInstance, RUN_KEY, effect, restoreCards, rollRewards, saveCards } from './cards';
+import { CombatEffects } from './combat-effects';
+
+export type { CardDef, CardInstance } from './cards';
+
 interface CombatEntity {
+  poison?: number;
   img?: string;
   tier?: EnemyDef['tier'];
   name: string;
   hp: number;
   maxHp: number;
   block: number;
-}
-
-export interface CardDef {
-  id: number;
-  name: string;
-  cost: number;
-  desc: string;
-  type: 'attack' | 'skill' | 'power';
-  rarity: 'starter' | 'common' | 'uncommon' | 'rare';
-  target: 'enemy' | 'self' | 'all_enemies';
-  damage: number;
-  block: number;
-  draw: number;
-  hits: number;
-  exhaust: boolean;
-  upgraded: boolean;
-}
-
-export interface CardInstance extends CardDef {
-  uid: string;
 }
 
 interface EnemyActionDef {
@@ -88,7 +75,15 @@ type GameStatus = 'playing' | 'victory' | 'defeat';
 @Component({
   selector: 'app-game-page',
   templateUrl: './game-page.component.html',
-  styleUrls: ['./game-page.component.scss', './arena.scss', './hand.scss', './effects.scss', './aura.scss'],
+  styleUrls: [
+    './game-page.component.scss',
+    './arena.scss',
+    './hand.scss',
+    './effects.scss',
+    './aura.scss',
+    './rewards.scss',
+    './reward-actions.scss',
+  ],
   standalone: true,
   imports: [],
 })
@@ -98,16 +93,20 @@ export class GamePageComponent implements OnInit {
   floor = this.room === 'boss' ? 9 : /^[a-h][1-4]$/.test(this.room) ? this.room.charCodeAt(0) - 96 : 1;
   readonly tier =
     this.room === 'boss' ? 'boss' : localStorage.getItem('map.encounter') === 'elite' ? 'elite' : 'normal';
-  get danger() {
+  get danger(): number {
     return Math.max(
       0,
       this.enemyIntents().reduce(
-        (sum, intent) => sum + (this.enemies()[intent.enemyIndex]?.hp > 0 ? intent.damage : 0),
+        (sum, intent) =>
+          sum +
+          (this.enemies()[intent.enemyIndex]?.hp > (this.enemies()[intent.enemyIndex]?.poison ?? 0)
+            ? intent.damage
+            : 0),
         0,
       ) - this.player.block,
     );
   }
-  get targetName() {
+  get targetName(): string {
     const enemy = this.enemies()[this.selectedEnemyIndex ?? -1];
     return enemy?.hp > 0 ? enemy.name : '';
   }
@@ -121,9 +120,8 @@ export class GamePageComponent implements OnInit {
     block: 0,
   };
 
-  private readonly STARTER_DECK_IDS = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3];
+  readonly buffs = new CombatEffects();
   readonly HAND_SIZE = 5;
-  readonly MAX_DECK_SIZE = 10;
 
   drawPile = signal<CardInstance[]>([]);
   hand = signal<CardInstance[]>([]);
@@ -212,6 +210,7 @@ export class GamePageComponent implements OnInit {
     }
 
     await this.loadCards();
+    if (this.gameStatus() !== 'playing') return;
 
     // Calcular intenciones de los enemigos ANTES de que empiece el turno del jugador
     this.calculateEnemyIntents();
@@ -233,9 +232,15 @@ export class GamePageComponent implements OnInit {
       const data = (await res.json()) as { cards: CardDef[] };
       this.cards.set(data.cards);
 
-      const deck = this.STARTER_DECK_IDS.map((id) => data.cards.find((c) => c.id === id))
-        .filter((c): c is CardDef => !!c)
-        .map((c) => this.toInstance(c));
+      const restored = restoreCards(data.cards, this.room);
+      const deck = restored.deck.map((c) => this.toInstance(c));
+      this.deck.set(deck);
+      if (restored.offers.length) {
+        this.rewards.set(restored.offers);
+        this.gameStatus.set('victory');
+        this.turn.set('enemy');
+        return;
+      }
 
       this.drawPile.set(this.shuffle(deck));
       this.hand.set([]);
@@ -301,20 +306,26 @@ export class GamePageComponent implements OnInit {
   }
 
   deckSize(): number {
-    return this.drawPile().length + this.hand().length + this.discardPile().length;
+    return this.deck().length;
   }
 
   drawOne(): void {
     if (!this.canDraw()) return;
     this.energy.update((e) => e - 1);
     this.drawCards(1);
-    if (this.energy() === 0) void this.endTurn();
+    if (this.shouldEndTurn()) void this.endTurn();
+  }
+
+  private shouldEndTurn(): boolean {
+    return this.energy() === 0 && !this.hand().some((c) => this.canPlayCard(c));
   }
 
   /** Devuelve true si la carta se puede jugar ahora */
   canPlayCard(card: CardInstance): boolean {
     if (this.turn() !== 'player' || this.gameStatus() !== 'playing' || this.resolvingCard()) return false;
-    if (this.energy() < card.cost) return false;
+    if (this.energy() < this.buffs.cost(card)) return false;
+    const threshold = effect(card, 'requires_hp_below');
+    if (threshold && this.player.hp * 100 >= this.player.maxHp * threshold) return false;
     const livingEnemies = this.enemies().filter((e) => e.hp > 0);
     if (card.target === 'enemy' && livingEnemies.length === 0) return false;
     return true;
@@ -331,7 +342,8 @@ export class GamePageComponent implements OnInit {
     }
 
     this.resolvingCard.set(true);
-    this.energy.update((e) => e - card.cost);
+    const cost = this.buffs.spend(card);
+    this.energy.update((e) => e - cost);
     this.playedCardId = card.uid;
 
     // Quitar de la mano al instante
@@ -339,6 +351,9 @@ export class GamePageComponent implements OnInit {
 
     // Aplicar efectos de la carta
     await this.applyCardEffects(card, targetIndex);
+
+    // Robar antes de descartar evita que una carta gratis se robe a sí misma.
+    if (card.draw > 0) this.drawCards(card.draw);
 
     // Agotar o descartar
     if (card.exhaust) {
@@ -350,16 +365,9 @@ export class GamePageComponent implements OnInit {
     this.playedCardId = null;
     this.resolvingCard.set(false);
 
-    // Robar cartas que otorgue la carta
-    if (card.draw > 0) {
-      this.drawCards(card.draw);
-    }
-
-    if (!this.enemiesAlive()) {
-      this.endCombat('victory');
-      return;
-    }
-    if (this.energy() === 0) await this.endTurn();
+    if (!this.playerAlive()) this.endCombat('defeat');
+    else if (!this.enemiesAlive()) this.endCombat('victory');
+    else if (this.shouldEndTurn()) await this.endTurn();
   }
 
   private async showTargetWarning(): Promise<void> {
@@ -380,30 +388,59 @@ export class GamePageComponent implements OnInit {
     }
   }
 
-  private async applyCardEffects(card: CardInstance, targetIndex: number | null): Promise<void> {
-    const living = this.enemies()
-      .map((e, i) => ({ entity: e, index: i }))
-      .filter((x) => x.entity.hp > 0);
-
-    if (card.target === 'all_enemies') {
-      for (const { index } of living) {
-        for (let h = 0; h < card.hits; h++) {
-          await this.dealDamageToEnemy(index, card.damage);
-        }
+  private async applyCardEffects(card: CardInstance, target: number | null): Promise<void> {
+    const living = this.enemies().flatMap((enemy, i) => (enemy.hp > 0 ? [i] : []));
+    const selected = target === null ? undefined : this.enemies()[target];
+    const detonate = effect(card, 'detonate_poison');
+    const blast = (selected?.poison ?? 0) * detonate;
+    if (selected && detonate) selected.poison = 0;
+    const targets =
+      card.target === 'all_enemies' || detonate ? living : card.target === 'enemy' && target !== null ? [target] : [];
+    const step = effect(card, 'missing_hp_step');
+    const damage =
+      card.damage +
+      blast +
+      this.player.block * effect(card, 'block_damage') +
+      (step ? Math.floor((this.player.maxHp - this.player.hp) / step) : 0);
+    const multiplier = this.buffs.attacked || card.type !== 'attack' ? 1 : this.buffs.firstAttack;
+    for (const i of targets) {
+      const enemy = this.enemies()[i];
+      if (effect(card, 'break_block')) enemy.block = 0;
+      const execute = enemy.hp * 100 < enemy.maxHp * effect(card, 'execute_below');
+      const hit = damage > 0 ? (damage + this.buffs.strength) * multiplier * (execute ? 2 : 1) : 0;
+      for (let h = 0; h < card.hits && enemy.hp > 0; h++) {
+        if (hit) await this.dealDamageToEnemy(i, hit);
+        if (enemy.hp > 0)
+          enemy.poison =
+            (enemy.poison ?? 0) * (effect(card, 'multiply_poison') || 1) +
+            effect(card, 'poison') +
+            (hit ? this.buffs.venom : 0);
       }
-      if (card.block > 0) this.gainBlock(card.block);
-    } else if (card.target === 'enemy') {
-      if (targetIndex === null) return;
-      for (let h = 0; h < card.hits; h++) {
-        await this.dealDamageToEnemy(targetIndex, card.damage);
-      }
-      if (card.block > 0) this.gainBlock(card.block);
-    } else if (card.target === 'self') {
-      if (card.block > 0) this.gainBlock(card.block);
+    }
+    if (targets.length) this.enemies.update((list) => [...list]);
+    if (selected && selected.hp <= 0) this.selectedEnemyIndex = null;
+    const percent = effect(card, 'block_percent');
+    if (card.block || percent)
+      this.gainBlock(card.block + Math.floor((this.player.block * percent) / 100) + this.buffs.armor);
+    const killed = living.some((i) => this.enemies()[i].hp === 0);
+    const bonus = this.buffs.resolve(card) + (killed ? effect(card, 'energy_on_kill') : 0);
+    this.energy.update((e) => e + bonus);
+    const loss = effect(card, 'lose_hp');
+    if (loss) {
+      this.player.hp = Math.max(0, this.player.hp - loss);
+      this.announce('−' + loss + ' vida', 'player', 'info');
     }
   }
 
-  private async dealDamageToEnemy(enemyIndex: number, damage: number): Promise<void> {
+  private async tickPoison(): Promise<void> {
+    for (const [i, enemy] of this.enemies().entries()) {
+      if (enemy.hp <= 0 || !enemy.poison) continue;
+      const amount = enemy.poison--;
+      await this.dealDamageToEnemy(i, amount, true);
+    }
+  }
+
+  private async dealDamageToEnemy(enemyIndex: number, damage: number, bypassBlock = false): Promise<void> {
     if (damage <= 0 || !this.enemies()[enemyIndex] || this.enemies()[enemyIndex].hp <= 0) return;
     this.attackAnimation.set({ enemyIndex, incoming: false });
     this.enemies.update((ents) => {
@@ -413,12 +450,14 @@ export class GamePageComponent implements OnInit {
 
       let remaining = damage;
       let absorbed = 0;
-      if (e.block > 0) {
+      if (!bypassBlock && e.block > 0) {
         absorbed = Math.min(e.block, remaining);
         e.block -= absorbed;
         remaining -= absorbed;
       }
       e.hp = Math.max(0, e.hp - remaining);
+      if (e.hp === 0 && this.buffs.lifesteal)
+        this.player.hp = Math.min(this.player.maxHp, this.player.hp + this.buffs.lifesteal);
 
       // Texto flotante del daño real que llega a vida
       const actualDamage = remaining > 0 ? remaining : 0;
@@ -454,16 +493,27 @@ export class GamePageComponent implements OnInit {
     return this.player.hp > 0;
   }
 
+  readonly showTestControls = isDevMode();
+
+  canEndTurn(): boolean {
+    return (
+      this.turn() === 'player' &&
+      this.gameStatus() === 'playing' &&
+      !this.resolvingCard() &&
+      !this.loadingCards() &&
+      !this.loadCardsError()
+    );
+  }
+
+  winForTesting(): void {
+    if (!this.showTestControls || !this.canEndTurn()) return;
+    this.enemies.update((enemies) => enemies.map((enemy) => ({ ...enemy, hp: 0 })));
+    this.endCombat('victory');
+  }
+
   /** Terminar turno del jugador -> turno de los enemigos */
   async endTurn(): Promise<void> {
-    if (
-      this.turn() !== 'player' ||
-      this.gameStatus() !== 'playing' ||
-      this.resolvingCard() ||
-      this.loadingCards() ||
-      this.loadCardsError()
-    )
-      return;
+    if (!this.canEndTurn()) return;
 
     // La mano se conserva visible (desactivada) durante el turno enemigo;
     // se descarta al empezar de nuevo el turno del jugador.
@@ -518,8 +568,11 @@ export class GamePageComponent implements OnInit {
   private async enemyTurn(): Promise<void> {
     if (this.gameStatus() !== 'playing') return;
 
+    await this.tickPoison();
     // Ejecutar las intenciones que ya se mostraron durante el turno del jugador
     for (const intent of this.enemyIntents()) {
+      if (!this.playerAlive()) break;
+      if (this.enemies()[intent.enemyIndex].hp <= 0) continue;
       await new Promise((r) => setTimeout(r, 700));
       await this.executeEnemyAction(intent.enemyIndex, intent.action, intent.damage, intent.block, intent.isCrit);
     }
@@ -532,10 +585,14 @@ export class GamePageComponent implements OnInit {
       return;
     }
 
-    // Preparar el siguiente turno del jugador:
-    this.player.block = 0;
+    if (!this.enemiesAlive()) {
+      this.endCombat('victory');
+      return;
+    }
+    const next = this.buffs.nextTurn(this.player.block);
+    this.player.block = next.block;
     this.turn.set('player');
-    this.energy.set(this.MAX_ENERGY);
+    this.energy.set(this.MAX_ENERGY + next.bonus);
     this.discardPile.update((d) => [...d, ...this.hand()]);
     this.hand.set([]);
     this.drawCards(this.HAND_SIZE);
@@ -600,6 +657,10 @@ export class GamePageComponent implements OnInit {
       await new Promise((r) => setTimeout(r, 40));
     }
 
+    if (this.playerAlive() && this.buffs.thorns && action.type !== 'defend') {
+      await this.dealDamageToEnemy(enemyIndex, this.buffs.thorns);
+    }
+
     // El bloqueo ya se aplicó al inicio del turno del jugador (applyEnemyIntentBlocks),
     // aquí solo se ejecuta el daño de la intención anunciada.
     if (action.type === 'defend' || action.type === 'attack_defend') {
@@ -608,11 +669,12 @@ export class GamePageComponent implements OnInit {
   }
 
   private endCombat(status: GameStatus): void {
-    for (const key of ['map.pending', 'map.bonus', 'map.encounter']) localStorage.removeItem(key);
-    if (status === 'defeat') localStorage.removeItem('map.rooms');
+    localStorage.removeItem('map.bonus');
     this.gameStatus.set(status);
     this.turn.set('enemy');
     if (status === 'victory') {
+      this.rewards.set(rollRewards(this.cards(), this.tier));
+      saveCards(this.room, this.deck(), this.rewards());
       this.announce('¡VICTORIA!', 'player', 'victory');
     } else {
       // Derrota: borrar TODO el progreso guardado para empezar de cero
@@ -623,6 +685,7 @@ export class GamePageComponent implements OnInit {
 
   /** Elimina los datos de la partida guardada (jugador y posición en el mapa) */
   private clearSavedProgress(): void {
+    for (const key of ['map.pending', 'map.encounter', 'map.rooms', RUN_KEY]) localStorage.removeItem(key);
     localStorage.removeItem('player_data');
     localStorage.removeItem('map.current');
   }
@@ -661,17 +724,31 @@ export class GamePageComponent implements OnInit {
     return Math.max(0, Math.min(100, (entity.hp / entity.maxHp) * 100));
   }
 
-  /** Al terminar el combate, navegar según el resultado */
-  navigateAfterCombat(): void {
-    // El progreso ya se borró en endCombat() al perder
-    const route = this.gameStatus() === 'victory' ? '/map' : '/home';
-    this.router.navigate([route]);
+  rewards = signal<CardDef[]>([]);
+  selectedReward = signal<CardDef | null>(null);
+  readonly rarityLabels = { starter: 'Inicial', common: 'Común', uncommon: 'Poco común', rare: 'Rara' };
+  private claimed = false;
+
+  chooseReward(action: 'add' | 'skip'): void {
+    if (this.gameStatus() !== 'victory' || this.claimed) return;
+    const deck = [...this.deck()];
+    if (action === 'add') {
+      const card = this.selectedReward();
+      if (!card || !this.rewards().includes(card)) return;
+      deck.push(this.toInstance(card));
+    }
+    saveCards(this.room, deck);
+    localStorage.removeItem('map.pending');
+    localStorage.removeItem('map.encounter');
+    this.claimed = true;
+    this.deck.set(deck);
+    this.rewards.set([]);
+    this.navigateAfterCombat();
   }
 
-  addCardToDeck(card: CardDef): boolean {
-    if (this.deckSize() >= this.MAX_DECK_SIZE) return false;
-    this.discardPile.update((d) => [...d, this.toInstance(card)]);
-    return true;
+  navigateAfterCombat(): void {
+    const route = this.gameStatus() === 'victory' ? '/map' : '/home';
+    void this.router.navigate([route], { replaceUrl: true });
   }
 
   getIntentIcon(type: string): string {
