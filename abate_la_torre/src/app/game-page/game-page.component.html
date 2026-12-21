@@ -31,6 +31,17 @@
               : 'Has sido derrotado en el piso ' + floor
           }}
         </p>
+        @if (gameStatus() === 'victory' && gold) {
+          <p>Oro acumulado · {{ gold }}</p>
+        }
+        @if (choices.length) {
+          <p>Mapa Arrugado · Añade una carta al mazo</p>
+          @for (card of choices; track card.id) {
+            <button type="button" class="reward-card" (click)="takeReward(card)">
+              {{ card.name }} · {{ card.cost }} ⚡ <br />{{ card.desc }}
+            </button>
+          }
+        }
         <button type="button" class="action-btn result-btn" (click)="navigateAfterCombat()">
           {{ gameStatus() === 'victory' ? 'Ir al mapa' : 'Volver al inicio' }}
         </button>

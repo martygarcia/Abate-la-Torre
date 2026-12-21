@@ -82,6 +82,23 @@
   transform: translateY(-2px);
   filter: brightness(1.15);
 }
+.test-chests {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--gold);
+  text-decoration: none;
+  font: bold 16px Georgia;
+}
+.test-chests::before {
+  content: '';
+  width: 36px;
+  height: 36px;
+  border: 1px solid #956636;
+  border-radius: 50%;
+  background: url('/assets/icon/cofre-mapa.jpeg') center / 150%;
+}
 @media (max-width: 760px) {
   .home-wrap {
     width: 100%;

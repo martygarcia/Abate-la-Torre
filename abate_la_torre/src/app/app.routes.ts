@@ -1,5 +1,12 @@
 import type { Routes } from '@angular/router';
 
+import { environment } from '../environments/environment';
+
+import type { TreasurePageComponent } from './treasure-page/treasure-page.component';
+
+const treasure = (): Promise<typeof TreasurePageComponent> =>
+  import('./treasure-page/treasure-page.component').then((m) => m.TreasurePageComponent);
+
 export const routes: Routes = [
   {
     path: 'home',
@@ -19,8 +26,9 @@ export const routes: Routes = [
   },
   {
     path: 'treasure',
-    loadComponent: () => import('./treasure-page/treasure-page.component').then((m) => m.TreasurePageComponent),
+    loadComponent: treasure,
   },
+  ...(environment.chestPreview ? [{ path: 'test-cofres', loadComponent: treasure, data: { preview: true } }] : []),
   {
     path: '',
     redirectTo: 'home',

@@ -76,6 +76,8 @@ button:disabled {
   backdrop-filter: blur(5px);
 }
 .result-card {
+  max-height: 94dvh;
+  overflow: auto;
   background: #10182a;
   border: 2px solid currentColor;
   border-radius: 16px;
@@ -87,6 +89,15 @@ button:disabled {
 }
 .result-lose {
   color: #ff998b;
+}
+.reward-card {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  background: #232e46;
+  border: 1px solid var(--gold);
+  color: white;
+  border-radius: 8px;
 }
 .result-title {
   font: bold 32px Georgia;
