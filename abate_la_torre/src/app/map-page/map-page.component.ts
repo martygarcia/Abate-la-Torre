@@ -1,13 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, afterNextRender } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-export type MapNodeType =
-  | 'start'
-  | 'battle'
-  | 'rest'
-  | 'treasure'
-  | 'elite'
-  | 'boss';
+export type MapNodeType = 'start' | 'battle' | 'rest' | 'treasure' | 'elite' | 'boss';
 
 export interface MapNode {
   id: string;
@@ -33,7 +27,7 @@ interface MapLine {
   y2: number;
 }
 
-  // Probabilidad de sala intermedia: battle 4/10, rest 2/10, treasure 2/10, elite 2/10
+// Probabilidad de sala intermedia: battle 4/10, rest 2/10, treasure 2/10, elite 2/10
 function rollType(): MapNodeType {
   const roll = Math.random() * 10;
   if (roll < 4) return 'battle';
@@ -48,11 +42,11 @@ function rollType(): MapNodeType {
   styleUrls: ['./map-page.component.scss'],
   imports: [RouterLink],
 })
-export class MapPageComponent  {
+export class MapPageComponent {
   // Mapa de abajo (inicio) arriba (jefe), con bifurcaciones y re-encuentros
-  
+
   // 1 node, tienen que hacerse random más adelante
-    readonly nodes: MapNode[] = [
+  readonly nodes: MapNode[] = [
     { id: 'start', x: 46, y: 7, type: 'start' },
 
     { id: 'a1', x: 20, y: 17, type: rollType() },
@@ -154,9 +148,7 @@ export class MapPageComponent  {
     if (!from || !to) {
       return [];
     }
-    return [
-      { id: `${e.from}-${e.to}`, from: e.from, x1: from.x, y1: from.y, x2: to.x, y2: to.y },
-    ];
+    return [{ id: `${e.from}-${e.to}`, from: e.from, x1: from.x, y1: from.y, x2: to.x, y2: to.y }];
   });
 
   private static readonly STORE_KEY = 'map.current';
@@ -170,7 +162,25 @@ export class MapPageComponent  {
   /** Sala en la que está el jugador ahora mismo. */
   currentId: string;
 
+  readonly labels = {
+    start: 'Inicio',
+    rest: 'Hoguera',
+    treasure: 'Tesoro',
+    battle: 'Batalla',
+    elite: 'Élite',
+    boss: 'Jefe',
+  };
   constructor() {
+    afterNextRender(() => this.centerRoom());
+    const rooms = localStorage.getItem('map.rooms')?.split(',');
+    if (rooms?.length === this.nodes.length) {
+      this.nodes.forEach((node, i) => {
+        if (['battle', 'elite', 'rest', 'treasure'].includes(rooms[i]) && node.type !== 'start' && node.type !== 'boss')
+          node.type = rooms[i] as MapNodeType;
+      });
+    }
+    localStorage.setItem('map.rooms', this.nodes.map((n) => n.type).join(','));
+
     // Guardamos en currentId para volver y estar en el mismo piso
     // arrancamos "apagados": sólo el start será clicable.
     const saved = localStorage.getItem(MapPageComponent.STORE_KEY);
@@ -219,12 +229,17 @@ export class MapPageComponent  {
    */
   linkFor(node: MapNode): string | null {
     if (this.stateOf(node.id) !== 'available') return null;
-    return node.type === 'battle' || node.type === 'elite' ? '/game' : null;
+    if (node.type === 'start') return null;
+    return node.type === 'rest' || node.type === 'treasure' ? '/' + node.type : '/game';
   }
 
   /** Mueve al jugador. Si la sala no está conectada con una línea, no hace nada. */
   moveTo(id: string): void {
     if (!this.available.has(id)) return;
+    const node = this.positions.get(id)!;
+    const route = this.linkFor(node);
+    if (route === '/game') localStorage.setItem('map.encounter', node.type);
+    if (route) localStorage.setItem('map.pending', route);
     this.currentId = id;
     localStorage.setItem(MapPageComponent.STORE_KEY, id);
   }
@@ -234,6 +249,10 @@ export class MapPageComponent  {
    * el click por su cuenta: mover aquí borraría el href antes de que el
    * navegador lo siga y se perdería la navegación.
    */
+  centerRoom() {
+    document.querySelector('.map-screen .map-node[data-state="current"]')?.scrollIntoView({ block: 'center' });
+  }
+
   onEnter(node: MapNode): void {
     if (this.linkFor(node) === null) {
       this.moveTo(node.id);

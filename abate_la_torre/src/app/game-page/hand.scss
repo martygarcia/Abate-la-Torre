@@ -1,0 +1,165 @@
+.hand-zone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 154px;
+  gap: 12px;
+  max-height: 46dvh;
+  overflow: auto;
+}
+.hand-content {
+  overflow: auto;
+}
+.hand-cards {
+  display: flex;
+  justify-content: safe center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 14px 6px 9px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: #bb965e #0b1425;
+}
+.card {
+  --edge: #ff9173;
+  --ink: #562131;
+  position: relative;
+  flex: 0 0 clamp(122px, 12vw, 162px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(var(--ink), #121423);
+  border: 2px solid var(--edge);
+  border-radius: 11px;
+  padding: 5px 5px 12px;
+  scroll-snap-align: center;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.card-skill {
+  --edge: #7ddafc;
+  --ink: #183f67;
+}
+.card-power {
+  --edge: #e5a5ff;
+  --ink: #51256e;
+}
+.card-art {
+  width: 100%;
+  height: clamp(58px, 10dvh, 106px);
+  background: url('/assets/icon/batalla-normal-mapa.jpeg') center/cover;
+  border-radius: 6px;
+  border-bottom: 1px solid var(--edge);
+}
+.card-skill .card-art {
+  background-image: url('/assets/icon/LunaAngelical.jpeg');
+  background-position: center 30%;
+}
+.heavy .card-art {
+  background-image: url('/assets/icon/batalla-elite-mapa.jpeg');
+}
+.card-cost {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  background: #0b1222;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  font: bold 17px/27px Georgia;
+  width: 31px;
+  color: var(--gold);
+}
+.card-name {
+  font: bold 17px Georgia;
+  color: var(--edge);
+}
+.card-desc,
+.pile-info,
+.hand-hint,
+.hand-scroll-hint {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.hand-hint,
+.hand-scroll-hint {
+  text-align: center;
+  color: #e3d6c3;
+}
+.hand-scroll-hint {
+  display: none;
+}
+.card:enabled:is(:hover, :focus-visible) {
+  transform: translateY(-8px);
+  box-shadow: 0 3px 12px var(--edge);
+}
+.card:enabled:active {
+  transform: scale(0.96);
+}
+.hand-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.action-btn,
+.retry-btn {
+  padding: 10px;
+  min-height: 46px;
+  background: #162f48;
+  border: 1px solid var(--ice);
+  border-radius: 7px;
+  font-weight: bold;
+  transition:
+    filter 0.2s,
+    transform 0.2s;
+}
+.end-turn-btn,
+.result-btn {
+  background: linear-gradient(#ffe5ad, #dda659);
+  border-color: var(--gold);
+  color: #261729;
+}
+.action-btn:enabled:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+@media (max-width: 700px) {
+  .hand-zone {
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 8px;
+    gap: 6px;
+    max-height: 50dvh;
+  }
+  .hand-actions {
+    flex-direction: row;
+  }
+  .action-btn {
+    flex: 1;
+    font-size: 14px;
+    padding: 6px;
+  }
+  .hand-scroll-hint {
+    display: block;
+  }
+  .hand-header,
+  .pile-info,
+  .hand-scroll-hint,
+  .hand-hint {
+    font-size: 12px;
+  }
+  .hand-cards {
+    gap: 8px;
+  }
+}
+@media (max-height: 520px) {
+  .game-screen {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .combat-area,
+  .hand-zone {
+    flex: none;
+    max-height: none;
+  }
+}

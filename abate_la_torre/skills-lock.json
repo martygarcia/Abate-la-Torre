@@ -1,75 +1,138 @@
 {
-  "version": 1,
   "skills": {
     "accessibility": {
+      "computedHash": "",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "2174f783a038a7ca4869c4c18e14726ec13b9c6b705d59253f647d0ca37cb78d"
+      "sourceType": "autoskills-registry"
     },
     "adev-writing-guide": {
+      "computedHash": "",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c7ab4fc48e0edcefb0b8a2ec19ce724fe02c0f068f384fe5c0b9de6b39f6f197"
+      "sourceType": "autoskills-registry"
     },
     "angular-developer": {
+      "computedHash": "",
       "source": "angular/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "959729aa281538edc7fdfed3e71250d4eae2b863a08cb89e32fc932ea94ae9cf"
+      "sourceType": "autoskills-registry"
     },
     "frontend-design": {
+      "computedHash": "",
       "source": "anthropics/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "a4e6516a601f72ffd8bcd0d64609e8ba724d2ce92569a059a6890a5caadf072b"
+      "sourceType": "autoskills-registry"
+    },
+    "grill-me": {
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "gsap-core": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "dfc8ba849fa8b81c8cc60964ee2a5fa8db4b2a2611801cf549a5b267b8284fa5",
+      "skillPath": "skills/gsap-core/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-frameworks": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "25f2f1f85c3d7a6431623c50e894af58213cc96d4e6660564be80ca011b883f6",
+      "skillPath": "skills/gsap-frameworks/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-performance": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "4dd4382cad329927a248fbe55c426901f2bf4f5c598db6ef5ec38c19861b829f",
+      "skillPath": "skills/gsap-performance/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-plugins": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "328b52a98e9704c0349ba2cee23a6a92376c06b6b1fd3e60e5c20395b55e25e8",
+      "skillPath": "skills/gsap-plugins/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-react": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "35fd08f2cbfc945f1a8cdd39e232882a19e27781a4043ee1bc71f65432f03389",
+      "skillPath": "skills/gsap-react/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-scrolltrigger": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "c29c5a0fb1506a7f577fe68282eafc6df14b8d2b8ecd24f1f05836f5a0957b67",
+      "skillPath": "skills/gsap-scrolltrigger/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-timeline": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "622140f48b7aa6bcf2f4d4c050b8fa20effa533688a1650854f5ffc1be169a0b",
+      "skillPath": "skills/gsap-timeline/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
+    },
+    "gsap-utils": {
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "computedHash": "d05b56284eea0118d481b8c673aff27cae66199282995bfe78315785f561002d",
+      "skillPath": "skills/gsap-utils/SKILL.md",
+      "source": "greensock/gsap-skills",
+      "sourceType": "github"
     },
     "nodejs-backend-patterns": {
+      "computedHash": "",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "ec099fc7d7ece12e8a89c24b12eff36f27dd243db15c5a70f3df8406ec9c738e"
+      "sourceType": "autoskills-registry"
     },
     "nodejs-best-practices": {
+      "computedHash": "",
       "source": "sickn33/antigravity-awesome-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "2c543ab51c9c4093c8a94aa615f39ca55d93835816aeeaa5bbd89261d85c584c"
+      "sourceType": "autoskills-registry"
     },
     "playwright-best-practices": {
+      "computedHash": "",
       "source": "currents-dev/playwright-best-practices-skill",
-      "sourceType": "autoskills-registry",
-      "computedHash": "e561c4afbeb78350e32621b505a1e5f42194e8df33d8d03ed77b16bf06651862"
+      "sourceType": "autoskills-registry"
     },
     "pr_review": {
+      "computedHash": "",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "f53bb16d1a293a3440f04a607a78a7c0c908739e712592e39c484259354c889b"
+      "sourceType": "autoskills-registry"
     },
     "reference-compiler-cli": {
+      "computedHash": "",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "03610c5196684d4ba6b6079bc3b2c8d28645ce1bc4443dc62dbc78b444684dad"
+      "sourceType": "autoskills-registry"
     },
     "reference-core": {
+      "computedHash": "",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c198e0de139cef99e8dd330132a27981a5e1d298be2ecf485f8af81162ad474a"
+      "sourceType": "autoskills-registry"
     },
     "reference-signal-forms": {
+      "computedHash": "",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "96b33fe80f33529bb3050a6c0a81c69cf7f91b80b886e27a3571399fecb2722d"
+      "sourceType": "autoskills-registry"
     },
     "seo": {
+      "computedHash": "",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "7495da57766c99f787a729d4a21234ecb5d29d90f304a0d9a5996dcdc1eec048"
+      "sourceType": "autoskills-registry"
     },
     "typescript-advanced-types": {
+      "computedHash": "",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "cb5d18bc19191b388cc49c15ff98dcbc714fa343373d078be00833e8a18ef291"
+      "sourceType": "autoskills-registry"
     },
     "vitest": {
+      "computedHash": "",
       "source": "antfu/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "bbb3d22f611fb721b9b475f014b323882732dc3f724e0f3de229c38795d77e8f"
+      "sourceType": "autoskills-registry"
     }
-  }
+  },
+  "version": 2
 }

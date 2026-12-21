@@ -23,22 +23,12 @@ export interface NewGamePlayerData {
   templateUrl: './modal-home-page.component.html',
   styleUrls: ['./modal-home-page.component.scss'],
   standalone: true,
-  imports: [
-    FormsModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonButtons,
-    IonButton,
-    IonContent,
-    IonItem,
-    IonInput,
-  ],
+  imports: [FormsModule, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent, IonItem, IonInput],
 })
 export class ModalHomePageComponent {
-  nombre:string = '';
-  nickname:string = '';
-  correo:string = '';
+  nombre: string = '';
+  nickname: string = '';
+  correo: string = '';
 
   constructor(private readonly modalCtrl: ModalController) {}
 

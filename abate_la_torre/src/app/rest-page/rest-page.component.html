@@ -1,1 +1,11 @@
-<p>rest-page works!</p>
+<main class="sanctuary" [class.claimed]="claimed">
+  <img src="assets/icon/hoguera-mapa.jpeg" alt="" />
+  <h1>Hoguera</h1>
+  @if (!claimed) {
+    <p>Consigue 10 de bloqueo para el próximo combate. Sustituye la bonificación anterior.</p>
+    <button type="button" class="rune" (click)="claim()">Descansar</button>
+  } @else {
+    <p role="status">Sala completada</p>
+    <a class="rune" routerLink="/map">Volver al mapa</a>
+  }
+</main>

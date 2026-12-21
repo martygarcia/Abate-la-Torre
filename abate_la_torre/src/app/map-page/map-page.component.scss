@@ -1,173 +1,122 @@
-/* Solo estructura por ahora: posiciones y líneas. El estilo visual va después. */
-
-:host {
-  display: block;
-  min-height: 100vh;
-  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
-  color: #e8e0d4;
-}
-
 .map-screen {
-  height: 100vh;
+  display: flex;
+  flex-direction: column;
   height: 100dvh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  background: #0b0908;
+  color: var(--ivory);
+  background:
+    linear-gradient(#071225c9, #0c1020ed),
+    url('/assets/icon/fondo-inicio.jpeg') center/cover;
 }
-
 .map-topbar {
-  padding: 14px 16px;
-  border-bottom: 1px solid #4a4032;
+  position: relative;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  padding: 16px 0;
+  background: #0a1021e8;
+  border-bottom: 1px solid #816441;
 }
-
 .map-title {
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #b89b6a;
+  display: block;
+  color: var(--gold);
+  font: bold clamp(18px, 4vw, 27px) Georgia;
+  margin-bottom: 5px;
 }
-
 .map-subtitle {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: #7a6a52;
+  font-size: 14px;
 }
-
+.map-topbar a {
+  position: absolute;
+  right: 2%;
+  top: 16px;
+  color: var(--ice);
+  padding: 10px;
+}
 .map-scroll {
+  overflow: auto;
   flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 24px 16px 48px;
+  padding: 12px 10px 60px;
+  scrollbar-color: #ad8d58 #10182a;
 }
-
-/* Scrollbar sencilla */
-.map-scroll::-webkit-scrollbar {
-  width: 8px;
-}
-
-.map-scroll::-webkit-scrollbar-track {
-  background: #16120f;
-}
-
-.map-scroll::-webkit-scrollbar-thumb {
-  background: #4a4032;
-  border-radius: 4px;
-}
-
-.map-scroll::-webkit-scrollbar-thumb:hover {
-  background: #b89b6a;
-}
-
-.map-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #4a4032 #16120f;
-}
-
 .map-canvas {
   position: relative;
-  width: min(100%, 520px);
-  margin: 0 auto;
-  aspect-ratio: 1 / 2.5;
+  margin: auto;
+  width: min(100%, 690px);
+  height: clamp(1040px, 145vw, 1340px);
 }
-
-/* Capa de líneas: ocupa todo el lienzo, coordenadas en % (viewBox 0-100) */
 .map-paths {
   position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  z-index: 1;
 }
-
-.map-paths line {
-  stroke: #b89b6a;
+line {
+  stroke: #baa98b;
   stroke-width: 2;
-  stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  opacity: 0.35;
-  transition: opacity 0.2s ease;
+  opacity: 0.5;
 }
-
-/* Sólo las líneas por las que puedes moverte ahora mismo */
-.map-paths line.is-active {
+line.is-active {
+  stroke: var(--gold);
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
   opacity: 1;
-  stroke-width: 3;
+  animation: path 1s linear 3;
 }
-
-/* Nodo = caja en blanco (placeholder de la imagen de la sala) */
+@keyframes path {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
 .map-node {
   position: absolute;
   transform: translate(-50%, -50%);
-  z-index: 2;
-  /* % del ancho del lienzo: el nodo escala junto al mapa y nunca se pisa */
-  width: 11%;
+  width: clamp(46px, 12vw, 76px);
+  text-align: center;
 }
-
+.map-node a,
 .node-art {
   display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  background: #ffffff;
-  border: 2px solid #4a4032;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    opacity 0.2s ease,
-    filter 0.2s ease;
-}
-
-.map-node[data-type='start'] {
-  width: 27%;
-}
-
-.map-node[data-type='start'] .node-art {
-  aspect-ratio: 1 / 1.3;
   border-radius: 50%;
 }
-
-.map-node[data-type='boss'] {
-  width: 15%;
+.node-art {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid #827764;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
 }
-
-/* ── Capado de movimientos ─────────────────────────────────────────────
-   current  = dónde estás ahora
-   available= los únicos siguientes pasos posibles (líneas que salen de ahí)
-   locked   = todo lo demás: ni hacia atrás, ni saltos de fila*/
-.map-node[data-state='locked'] .node-art {
-  opacity: 0.28;
-  filter: grayscale(0.9) brightness(0.65);
-  // cursor: not-allowed;
+b {
+  position: absolute;
+  top: 98%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #121729;
+  color: var(--gold);
+  font: bold 14px Georgia;
+  padding: 3px 6px;
+  border-radius: 5px;
 }
-
-.map-node[data-state='current'] .node-art {
-  cursor: default;
-  border-color: #e8e0d4;
+[data-state='locked'] img {
+  filter: saturate(0.45) brightness(0.66);
+}
+[data-state='current'] img {
+  border-color: var(--ice);
+  box-shadow: 0 0 22px #55ece89c;
+}
+[data-state='current'] b {
+  color: var(--ice);
+}
+[data-state='available'] img {
+  border-color: var(--gold);
   box-shadow:
-    0 0 0 3px rgba(232, 224, 212, 0.35),
-    0 2px 6px rgba(0, 0, 0, 0.5);
+    0 0 0 4px #dca35a55,
+    0 0 25px #f4b14088;
 }
-
-.map-node[data-state='available'] .node-art {
-  cursor: pointer;
-  border-color: #b89b6a;
-  box-shadow:
-    0 0 0 3px rgba(184, 155, 106, 0.4),
-    0 2px 6px rgba(0, 0, 0, 0.5);
+[data-state='available']:is(:hover, :focus-within) img {
+  transform: translateY(-5px) scale(1.09);
+  box-shadow: 0 0 30px #ffc060;
 }
-
-.map-node[data-state='available']:hover .node-art,
-.map-node[data-state='available']:focus-within .node-art {
-  transform: scale(1.08);
-  box-shadow:
-    0 0 0 5px rgba(184, 155, 106, 0.55),
-    0 4px 10px rgba(0, 0, 0, 0.6);
+[data-type='boss'] img {
+  border-color: #ff765c;
+  border-radius: 24%;
 }

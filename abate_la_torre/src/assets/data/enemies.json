@@ -2,6 +2,7 @@
   "enemies": [
     {
       "id": "esbirro_torre",
+      "img": "assets/enemies/esbirro_torre.png",
       "name": "Esbirro de la Torre",
       "tier": "normal",
       "minFloor": 1,
@@ -17,6 +18,7 @@
     },
     {
       "id": "guardian_roto",
+      "img": "assets/enemies/guardian_roto.png",
       "name": "Guardían Roto",
       "tier": "normal",
       "minFloor": 1,
@@ -32,6 +34,7 @@
     },
     {
       "id": "rata_carroñera",
+      "img": "assets/enemies/rata_carronera.png",
       "name": "Rata Carroñera",
       "tier": "normal",
       "minFloor": 1,
@@ -47,6 +50,7 @@
     },
     {
       "id": "limo_acido",
+      "img": "assets/enemies/limo_acido.png",
       "name": "Limo Ácido",
       "tier": "normal",
       "minFloor": 1,
@@ -62,6 +66,7 @@
     },
     {
       "id": "cultista_menor",
+      "img": "assets/enemies/cultista_menor.png",
       "name": "Cultista Menor",
       "tier": "normal",
       "minFloor": 2,
@@ -77,6 +82,7 @@
     },
     {
       "id": "esqueleto_arquero",
+      "img": "assets/enemies/esqueleto_arquero.png",
       "name": "Esqueleto Arquero",
       "tier": "normal",
       "minFloor": 2,
@@ -92,6 +98,7 @@
     },
     {
       "id": "acechador_cripta",
+      "img": "assets/enemies/acechador_cripta.png",
       "name": "Acechador de la Cripta",
       "tier": "normal",
       "minFloor": 6,
@@ -107,6 +114,7 @@
     },
     {
       "id": "golem_runico",
+      "img": "assets/enemies/golem_runico.png",
       "name": "Gólem Rúnico",
       "tier": "normal",
       "minFloor": 7,
@@ -122,6 +130,7 @@
     },
     {
       "id": "acólito_sangre",
+      "img": "assets/enemies/acolito_sangre.png",
       "name": "Acólito de Sangre",
       "tier": "normal",
       "minFloor": 6,
@@ -137,6 +146,7 @@
     },
     {
       "id": "gargola_vigia",
+      "img": "assets/enemies/gargola_vigia.png",
       "name": "Gárgola Vigía",
       "tier": "normal",
       "minFloor": 7,
@@ -152,6 +162,7 @@
     },
     {
       "id": "espectro_ceniciento",
+      "img": "assets/enemies/espectro_ceniciento.png",
       "name": "Espectro Ceniciento",
       "tier": "normal",
       "minFloor": 11,
@@ -167,6 +178,7 @@
     },
     {
       "id": "coloso_hierro",
+      "img": "assets/enemies/coloso_hierro.png",
       "name": "Coloso de Hierro",
       "tier": "normal",
       "minFloor": 12,
@@ -182,6 +194,7 @@
     },
     {
       "id": "asesino_sombras",
+      "img": "assets/enemies/asesino_sombras.png",
       "name": "Asesino de las Sombras",
       "tier": "normal",
       "minFloor": 12,
@@ -197,6 +210,7 @@
     },
     {
       "id": "mago_abismo",
+      "img": "assets/enemies/mago_abismo.png",
       "name": "Mago del Abismo",
       "tier": "normal",
       "minFloor": 13,
@@ -213,6 +227,7 @@
 
     {
       "id": "verdugo_ceniza",
+      "img": "assets/enemies/verdugo_ceniza.png",
       "name": "Verdugo de Ceniza",
       "tier": "elite",
       "minFloor": 3,
@@ -228,6 +243,7 @@
     },
     {
       "id": "bestia_colmillos",
+      "img": "assets/enemies/bestia_colmillos.png",
       "name": "Bestia de Colmillos",
       "tier": "elite",
       "minFloor": 4,
@@ -243,6 +259,7 @@
     },
     {
       "id": "centinela_abismal",
+      "img": "assets/enemies/centinela_abismal.png",
       "name": "Centinela Abismal",
       "tier": "elite",
       "minFloor": 8,
@@ -258,6 +275,7 @@
     },
     {
       "id": "bruja_maldiciones",
+      "img": "assets/enemies/bruja_maldiciones.png",
       "name": "Bruja de Maldiciones",
       "tier": "elite",
       "minFloor": 9,
@@ -273,6 +291,7 @@
     },
     {
       "id": "titan_obsidiana",
+      "img": "assets/enemies/titan_obsidiana.png",
       "name": "Titán de Obsidiana",
       "tier": "elite",
       "minFloor": 13,
@@ -288,6 +307,7 @@
     },
     {
       "id": "segador_almas",
+      "img": "assets/enemies/segador_almas.png",
       "name": "Segador de Almas",
       "tier": "elite",
       "minFloor": 14,
@@ -304,6 +324,7 @@
 
     {
       "id": "senor_forja",
+      "img": "assets/enemies/senor_forja.png",
       "name": "Señor de la Forja",
       "tier": "boss",
       "minFloor": 5,
@@ -320,6 +341,7 @@
     },
     {
       "id": "archiliche_cripta",
+      "img": "assets/enemies/archiliche_cripta.png",
       "name": "Archiliche de la Cripta",
       "tier": "boss",
       "minFloor": 8,
@@ -336,6 +358,7 @@
     },
     {
       "id": "soberano_aguja",
+      "img": "assets/enemies/soberano_aguja.png",
       "name": "Soberano de la Aguja",
       "tier": "boss",
       "minFloor": 14,
@@ -352,6 +375,7 @@
     },
     {
       "id": "emperador_vacio",
+      "img": "assets/enemies/emperador_vacio.png",
       "name": "Emperador del Vacío",
       "tier": "boss",
       "minFloor": 18,
