@@ -60,13 +60,13 @@ const weights = {
   boss: [0, 30, 70],
 };
 
-export function rollRewards(cards: CardDef[], tier: keyof typeof weights, random = Math.random): CardDef[] {
+export function rollRewards(cards: CardDef[], tier: keyof typeof weights, random = Math.random, extra = 0): CardDef[] {
   const pools = (['common', 'uncommon', 'rare'] as const).map((rarity, i) => ({
     weight: weights[tier][i],
     cards: cards.filter((c) => c.pool !== 'starter' && c.rarity === rarity),
   }));
   const rewards: CardDef[] = [];
-  while (rewards.length < 3) {
+  while (rewards.length < 3 + extra) {
     const available = pools.filter((p) => p.cards.length && p.weight);
     if (!available.length) break;
     let roll = random() * available.reduce((sum, p) => sum + p.weight, 0);
@@ -94,7 +94,7 @@ export function savedCards(): RunCards | null {
       typeof data.room === 'string' &&
       Array.isArray(data.offers) &&
       data.offers.every(Number.isInteger) &&
-      [0, 3].includes(data.offers.length)
+      [0, 3, 4].includes(data.offers.length)
     )
       return data;
   } catch {
@@ -118,6 +118,13 @@ export function restoreCards(cards: CardDef[], room: string): { deck: CardDef[];
     if (!card || (!valid && card.pool === 'reward')) throw new Error('Carta inicial inválida');
     return card;
   });
+  // Las partidas anteriores al mazo unificado guardaban las cartas del Mapa Arrugado aparte.
+  if (!saved) {
+    for (const id of (localStorage.getItem('map.rewardCards') ?? '').split(',')) {
+      const reward = byId.get(Number(id));
+      if (reward && reward.pool !== 'starter') deck.push(reward);
+    }
+  }
   const offers =
     valid && saved.room === room
       ? saved.offers.map((id) => byId.get(id)).filter((c): c is CardDef => !!c && c.pool !== 'starter')

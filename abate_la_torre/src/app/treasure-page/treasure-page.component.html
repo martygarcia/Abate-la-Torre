@@ -1,11 +1,120 @@
-<main class="sanctuary" [class.claimed]="claimed">
-  <img src="assets/icon/cofre-mapa.jpeg" alt="" />
-  <h1>Cofre de la torre</h1>
-  @if (!claimed) {
-    <p>Consigue 15 de vida máxima para el próximo combate. Sustituye la bonificación anterior.</p>
-    <button type="button" class="rune" (click)="claim()">Abrir cofre</button>
-  } @else {
-    <p role="status">Sala completada</p>
-    <a class="rune" routerLink="/map">Volver al mapa</a>
+<main
+  [style.--glow]="tier().color"
+  [attr.data-level]="level()"
+  [attr.data-phase]="phase()"
+  [attr.data-finale]="finale()"
+  [class.preview]="preview"
+>
+  @if (preview) {
+    <a class="test-link" [routerLink]="exitPath">‹ Salir</a>
+  } @else if (chestPreview && phase() === 'done') {
+    <a class="test-link" routerLink="/test-cofres" [queryParams]="{ desde: 'tesoro' }">Probar cofres</a>
   }
+  <button
+    type="button"
+    class="sound"
+    (click)="toggleSound()"
+    [attr.aria-label]="muted() ? 'Activar sonido' : 'Silenciar sonido'"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 9h4l5-5v16l-5-5H3z" />
+      @if (muted()) {
+        <path d="M16 9l6 6m0-6-6 6" />
+      } @else {
+        <path d="M16 8q4 4 0 8M19 5q7 7 0 14" />
+      }
+    </svg>
+  </button>
+  <header>
+    <div class="overline">{{ preview ? 'Modo de prueba' : 'Sala del tesoro' }}</div>
+    <h1>Cofre de la torre</h1>
+  </header>
+
+  <div class="scene">
+    <div class="sigil" aria-hidden="true"></div>
+    <canvas #stage width="1200" height="840" aria-hidden="true"></canvas>
+    <div class="embers" aria-hidden="true">
+      @for (i of embers; track i) {
+        <i
+          [style.left.%]="(i * 37) % 99"
+          [style.animation-delay.s]="-i * 0.41"
+          [style.animation-duration.s]="3 + (i % 6) * 0.46"
+        ></i>
+      }
+    </div>
+  </div>
+
+  <section [attr.inert]="finale() ? '' : null">
+    @if (phase() === 'done') {
+      <div>
+        @if (reward(); as relic) {
+          <div class="overline">{{ tier().name }}</div>
+          <h2 [attr.aria-label]="relic.name">
+            @if (animatedName()) {
+              @for (letter of relic.name.split(''); track $index) {
+                <span aria-hidden="true" [style.animation-delay.ms]="$index * 28">{{ letter }}</span>
+              }
+            } @else {
+              {{ relic.name }}
+            }
+          </h2>
+          <p>{{ relic.description }}</p>
+        } @else {
+          <p>Sala completada</p>
+        }
+      </div>
+      @if (preview) {
+        <button class="action" type="button" (click)="repeatPreview()">Repetir prueba</button>
+      } @else {
+        <a class="action" routerLink="/map">Volver al mapa</a>
+      }
+    } @else if (phase() === 'busy') {
+      <div class="overline stage-label" aria-hidden="true">{{ tier().name }}</div>
+    } @else {
+      <div class="overline">Elige una rareza</div>
+    }
+    @if (preview) {
+      <div class="picker" role="group" aria-label="Rareza final de la prueba">
+        @for (t of tiers; track t.id) {
+          <button
+            type="button"
+            [style.color]="t.color"
+            [attr.aria-pressed]="target() === t"
+            [disabled]="phase() === 'busy'"
+            (click)="selectPreview(t)"
+          >
+            {{ t.name }}
+          </button>
+        }
+      </div>
+      <small>La prueba no afecta a tu partida.</small>
+    } @else if (phase() !== 'done') {
+      <ul aria-label="Probabilidades por rareza">
+        @for (t of odds; track t.id) {
+          <li [style.color]="t.color" [class.lit]="level() > 0 && t.id === tier().id">
+            <svg viewBox="0 0 22 26" aria-hidden="true">
+              <path d="M11 1 21 10 11 25 1 10Z" fill="currentColor" />
+              <path d="M1 10H21L11 25Z" fill="#060525" opacity=".45" />
+              <path d="M11 1 7 10 11 25 15 10Z" fill="currentColor" />
+              <path d="M11 1 1 10H7Z" fill="#fff" opacity=".85" />
+            </svg>
+            <b>{{ +((t.weight * 100) / total).toFixed(1) }} %</b>{{ t.name }}
+          </li>
+        }
+      </ul>
+    }
+  </section>
+  <div class="sr-only" aria-live="polite" aria-atomic="true">
+    @if (reward(); as item) {
+      {{ tier().name }}. {{ item.name }}. {{ item.description }}
+    }
+  </div>
 </main>

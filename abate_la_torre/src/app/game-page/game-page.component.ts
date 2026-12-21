@@ -3,6 +3,8 @@ import { Component, inject, isDevMode, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 
+import { relicEffects, resetRelics } from '../relics';
+
 import { type CardDef, type CardInstance, RUN_KEY, effect, restoreCards, rollRewards, saveCards } from './cards';
 import { CombatEffects } from './combat-effects';
 
@@ -110,8 +112,13 @@ export class GamePageComponent implements OnInit {
     const enemy = this.enemies()[this.selectedEnemyIndex ?? -1];
     return enemy?.hp > 0 ? enemy.name : '';
   }
-  readonly MAX_ENERGY = 3;
-  energy = signal(3);
+  private readonly effect = relicEffects();
+  private round = 1;
+  private played = 0;
+  private firstAttack = true;
+  gold = Number(localStorage.getItem('map.gold')) || 0;
+  readonly MAX_ENERGY = 3 + this.effect('cristal_de_energia') + this.effect('corona_dorada');
+  energy = signal(this.MAX_ENERGY);
 
   player: CombatEntity = {
     name: 'Viajero',
@@ -121,7 +128,8 @@ export class GamePageComponent implements OnInit {
   };
 
   readonly buffs = new CombatEffects();
-  readonly HAND_SIZE = 5;
+  readonly HAND_SIZE = 5 + this.effect('mochila_vieja');
+  private readonly openingDraw = this.HAND_SIZE + this.effect('corona_dorada', 1);
 
   drawPile = signal<CardInstance[]>([]);
   hand = signal<CardInstance[]>([]);
@@ -172,7 +180,18 @@ export class GamePageComponent implements OnInit {
 
     const bonus = localStorage.getItem('map.bonus');
     if (bonus === 'rest') this.player.block = 10;
-    if (bonus === 'treasure') this.player.hp = this.player.maxHp = 115;
+    this.player.block += this.effect('pluma_de_hierro');
+    this.player.maxHp += this.effect('corazon_de_piedra') + (Number(localStorage.getItem('map.vitality')) || 0);
+    this.player.hp = this.player.maxHp;
+    if (this.effect('pocion_eterna')) {
+      const shield = Math.random() < 0.5;
+      if (shield) this.player.block += 8;
+      else {
+        this.player.maxHp += 8;
+        this.player.hp = this.player.maxHp;
+      }
+      this.announce(shield ? 'Poción · +8 bloqueo' : 'Poción · +8 vida', 'player', 'info');
+    }
     const fallback = {
       name: 'Esbirro de la Torre',
       img: 'assets/enemies/esbirro_torre.png',
@@ -246,8 +265,7 @@ export class GamePageComponent implements OnInit {
       this.hand.set([]);
       this.discardPile.set([]);
       this.exhaustedPile.set([]);
-      this.energy.set(this.MAX_ENERGY);
-      this.drawCards(this.HAND_SIZE);
+      this.beginRound();
     } catch (e) {
       console.error('Error cargando cartas:', e);
       this.loadCardsError.set(true);
@@ -256,6 +274,13 @@ export class GamePageComponent implements OnInit {
     } finally {
       this.loadingCards.set(false);
     }
+  }
+
+  private beginRound(bonusEnergy = 0): void {
+    this.played = 0;
+    if (!this.player.block) this.player.block = this.effect('campana_de_alarma');
+    this.energy.set(this.MAX_ENERGY + bonusEnergy + (this.round % 3 === 0 ? this.effect('reloj_de_arena') : 0));
+    this.drawCards(this.openingDraw);
   }
 
   private shuffle<T>(arr: T[]): T[] {
@@ -351,6 +376,8 @@ export class GamePageComponent implements OnInit {
 
     // Aplicar efectos de la carta
     await this.applyCardEffects(card, targetIndex);
+    if (cost === 0 && this.effect('botas_ligeras')) this.gainBlock(this.effect('botas_ligeras'));
+    if (++this.played === 3) this.drawCards(this.effect('tarro_de_cristal'));
 
     // Robar antes de descartar evita que una carta gratis se robe a sí misma.
     if (card.draw > 0) this.drawCards(card.draw);
@@ -402,13 +429,17 @@ export class GamePageComponent implements OnInit {
       blast +
       this.player.block * effect(card, 'block_damage') +
       (step ? Math.floor((this.player.maxHp - this.player.hp) / step) : 0);
+    const relicDamage = this.effect('gema_roja') + this.effect('espada_oxidada');
+    const firstHit = this.firstAttack ? this.effect('daga_afilada') : 0;
+    if (damage > 0) this.firstAttack = false;
     const multiplier = this.buffs.attacked || card.type !== 'attack' ? 1 : this.buffs.firstAttack;
     for (const i of targets) {
       const enemy = this.enemies()[i];
       if (effect(card, 'break_block')) enemy.block = 0;
       const execute = enemy.hp * 100 < enemy.maxHp * effect(card, 'execute_below');
-      const hit = damage > 0 ? (damage + this.buffs.strength) * multiplier * (execute ? 2 : 1) : 0;
+      const base = damage + this.buffs.strength + relicDamage;
       for (let h = 0; h < card.hits && enemy.hp > 0; h++) {
+        const hit = damage > 0 ? (base + (h === 0 ? firstHit : 0)) * multiplier * (execute ? 2 : 1) : 0;
         if (hit) await this.dealDamageToEnemy(i, hit);
         if (enemy.hp > 0)
           enemy.poison =
@@ -456,8 +487,7 @@ export class GamePageComponent implements OnInit {
         remaining -= absorbed;
       }
       e.hp = Math.max(0, e.hp - remaining);
-      if (e.hp === 0 && this.buffs.lifesteal)
-        this.player.hp = Math.min(this.player.maxHp, this.player.hp + this.buffs.lifesteal);
+      if (!e.hp) this.healOnKill();
 
       // Texto flotante del daño real que llega a vida
       const actualDamage = remaining > 0 ? remaining : 0;
@@ -478,6 +508,13 @@ export class GamePageComponent implements OnInit {
     await new Promise((r) => setTimeout(r, 320));
     this.attackAnimation.set(null);
     await new Promise((r) => setTimeout(r, 40));
+  }
+
+  private healOnKill(): void {
+    this.player.hp = Math.min(
+      this.player.maxHp,
+      this.player.hp + this.buffs.lifesteal + this.effect('calavera_sonriente'),
+    );
   }
 
   private gainBlock(amount: number): void {
@@ -526,6 +563,7 @@ export class GamePageComponent implements OnInit {
       this.announce('Turno enemigo', 'enemy', 'turn', firstAlive);
     }
 
+    this.player.block += this.effect('escudo_de_madera');
     this.turn.set('enemy');
     await this.enemyTurn();
   }
@@ -592,10 +630,10 @@ export class GamePageComponent implements OnInit {
     const next = this.buffs.nextTurn(this.player.block);
     this.player.block = next.block;
     this.turn.set('player');
-    this.energy.set(this.MAX_ENERGY + next.bonus);
+    this.round++;
     this.discardPile.update((d) => [...d, ...this.hand()]);
     this.hand.set([]);
-    this.drawCards(this.HAND_SIZE);
+    this.beginRound(next.bonus);
 
     // Calcular y mostrar las NUEVAS intenciones ANTES de que el jugador juegue, en todos los turnos
     this.calculateEnemyIntents();
@@ -639,6 +677,14 @@ export class GamePageComponent implements OnInit {
         remaining -= absorbed;
       }
       this.player.hp = Math.max(0, this.player.hp - remaining);
+      const reflected = this.effect('amuleto_de_espinas');
+      if (remaining > 0 && reflected && this.playerAlive()) {
+        this.enemies.update((list) =>
+          list.map((e, i) => (i === enemyIndex ? { ...e, hp: Math.max(0, e.hp - reflected) } : e)),
+        );
+        if (!this.enemies()[enemyIndex].hp) this.healOnKill();
+        this.announce('Espinas · -' + reflected, 'enemy', 'info', enemyIndex);
+      }
 
       // Texto flotante de daño al jugador
       const actualDamage = remaining > 0 ? remaining : 0;
@@ -673,7 +719,14 @@ export class GamePageComponent implements OnInit {
     this.gameStatus.set(status);
     this.turn.set('enemy');
     if (status === 'victory') {
-      this.rewards.set(rollRewards(this.cards(), this.tier));
+      const healing = this.effect('anillo_de_sangre');
+      this.player.hp = Math.min(this.player.maxHp, this.player.hp + healing);
+      // El siguiente combate ya empieza a vida completa. Conserva el valor de la cura como vida temporal.
+      localStorage.setItem('map.vitality', String(healing));
+      this.gold += this.effect('bolsa_de_monedas');
+      localStorage.setItem('map.gold', String(this.gold));
+      const extra = this.room === 'boss' ? 0 : this.effect('mapa_arrugado');
+      this.rewards.set(rollRewards(this.cards(), this.tier, Math.random, extra));
       saveCards(this.room, this.deck(), this.rewards());
       this.announce('¡VICTORIA!', 'player', 'victory');
     } else {
@@ -686,6 +739,7 @@ export class GamePageComponent implements OnInit {
   /** Elimina los datos de la partida guardada (jugador y posición en el mapa) */
   private clearSavedProgress(): void {
     for (const key of ['map.pending', 'map.encounter', 'map.rooms', RUN_KEY]) localStorage.removeItem(key);
+    resetRelics();
     localStorage.removeItem('player_data');
     localStorage.removeItem('map.current');
   }

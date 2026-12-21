@@ -76,6 +76,8 @@ button:disabled {
   backdrop-filter: blur(5px);
 }
 .result-card {
+  max-height: 94dvh;
+  overflow: auto;
   background: #10182a;
   border: 2px solid currentColor;
   border-radius: 16px;

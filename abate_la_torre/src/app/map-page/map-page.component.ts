@@ -1,5 +1,7 @@
-import { Component, afterNextRender } from '@angular/core';
+import { Component, afterNextRender, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
+import { ChestAudio } from '../treasure-page/chest-audio';
 
 export type MapNodeType = 'start' | 'battle' | 'rest' | 'treasure' | 'elite' | 'boss';
 
@@ -50,6 +52,7 @@ function rollTypeFirst(): MapNodeType {
   imports: [RouterLink],
 })
 export class MapPageComponent {
+  private readonly chestAudio = inject(ChestAudio);
   // Mapa de abajo (inicio) arriba (jefe), con bifurcaciones y re-encuentros
 
   // 1 node, tienen que hacerse random más adelante
@@ -245,6 +248,7 @@ export class MapPageComponent {
     if (!this.available.has(id)) return;
     const node = this.positions.get(id)!;
     const route = this.linkFor(node);
+    if (route === '/treasure') this.chestAudio.prepare();
     if (route === '/game') localStorage.setItem('map.encounter', node.type);
     if (route) localStorage.setItem('map.pending', route);
     this.currentId = id;

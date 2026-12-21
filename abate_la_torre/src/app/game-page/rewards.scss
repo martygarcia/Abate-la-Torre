@@ -66,6 +66,23 @@
 [data-rarity='rare'] .rarity {
   color: #ffda84;
 }
+.result-win .result-sub span {
+  display: block;
+  color: var(--gold);
+}
+@media (min-width: 661px) {
+  .rewards.extra-choice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .result-win:has(.extra-choice) {
+    width: min(1060px, 96vw);
+  }
+  .rewards.extra-choice {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 @media (max-width: 660px) {
   .rewards {
     grid-template-columns: 1fr;

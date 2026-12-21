@@ -29,8 +29,16 @@
             {{ deckSize() }} cartas
           </p>
           <h2 class="result-title">¡Victoria!</h2>
-          <p class="result-sub">Elige una carta para tu mazo.</p>
-          <div class="rewards">
+          @if (gold) {
+            <p>Oro acumulado · {{ gold }}</p>
+          }
+          <p class="result-sub">
+            Elige una carta para tu mazo.
+            @if (rewards().length > 3) {
+              <span>Mapa Arrugado · Una opción extra</span>
+            }
+          </p>
+          <div class="rewards" [class.extra-choice]="rewards().length > 3">
             @for (card of rewards(); track card.id) {
               <button
                 type="button"

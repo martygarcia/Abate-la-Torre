@@ -2,7 +2,12 @@
   <img src="assets/icon/hoguera-mapa.jpeg" alt="" />
   <h1>Hoguera</h1>
   @if (!claimed) {
-    <p>Consigue 10 de bloqueo para el próximo combate. Sustituye la bonificación anterior.</p>
+    <p>
+      Consigue 10 de bloqueo para el próximo combate.
+      @if (healing) {
+        La Vela Encendida añade {{ healing }} de vida temporal.
+      }
+    </p>
     <button type="button" class="rune" (click)="claim()">Descansar</button>
   } @else {
     <p role="status">Sala completada</p>

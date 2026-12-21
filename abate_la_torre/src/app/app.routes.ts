@@ -2,7 +2,13 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import type { Routes, UrlTree } from '@angular/router';
 
+import { environment } from '../environments/environment';
+
 import { savedCards } from './game-page/cards';
+import type { TreasurePageComponent } from './treasure-page/treasure-page.component';
+
+const treasure = (): Promise<typeof TreasurePageComponent> =>
+  import('./treasure-page/treasure-page.component').then((m) => m.TreasurePageComponent);
 
 export const routes: Routes = [
   {
@@ -32,8 +38,9 @@ export const routes: Routes = [
   },
   {
     path: 'treasure',
-    loadComponent: () => import('./treasure-page/treasure-page.component').then((m) => m.TreasurePageComponent),
+    loadComponent: treasure,
   },
+  ...(environment.chestPreview ? [{ path: 'test-cofres', loadComponent: treasure, data: { preview: true } }] : []),
   {
     path: '',
     redirectTo: 'home',
