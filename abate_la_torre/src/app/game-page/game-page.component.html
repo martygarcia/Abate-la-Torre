@@ -190,6 +190,7 @@
               <p class="entity-name">{{ enemy.name }}</p>
               <div
                 class="avatar enemy-avatar"
+                [attr.data-aura]="enemy.hp > 0 && enemy.tier !== 'normal' ? enemy.tier : null"
                 aria-hidden="true"
                 [class.attack-backward]="attackAnimation()?.enemyIndex === i && attackAnimation()?.incoming"
                 [class.hit-impact]="attackAnimation()?.enemyIndex === i && !attackAnimation()?.incoming"

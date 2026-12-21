@@ -28,6 +28,22 @@ describe('GamePageComponent', () => {
     expect(Array.from(portraits, (image) => image.getAttribute('src'))).toEqual(paths);
   });
 
+  it('shows tier auras only on living elites and bosses', async () => {
+    await fixture.whenStable();
+    const enemy = { hp: 10, maxHp: 10, block: 0 };
+    component.loadingEnemies.set(false);
+    component.enemies.set([
+      { ...enemy, name: 'Normal', tier: 'normal' },
+      { ...enemy, name: 'Elite', tier: 'elite' },
+      { ...enemy, name: 'Boss', tier: 'boss' },
+      { ...enemy, name: 'Defeated', tier: 'boss', hp: 0 },
+    ]);
+    fixture.detectChanges();
+
+    const avatars = fixture.nativeElement.querySelectorAll('.enemy-avatar') as NodeListOf<HTMLElement>;
+    expect(Array.from(avatars, (avatar) => avatar.dataset['aura'])).toEqual([undefined, 'elite', 'boss', undefined]);
+  });
+
   it('ends the turn after spending the last energy on a draw', () => {
     const endTurn = vi.spyOn(component, 'endTurn').mockResolvedValue();
     component.loadingCards.set(false);

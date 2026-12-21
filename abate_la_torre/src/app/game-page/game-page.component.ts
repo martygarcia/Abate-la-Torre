@@ -4,6 +4,7 @@ import { ToastController } from '@ionic/angular';
 
 interface CombatEntity {
   img?: string;
+  tier?: EnemyDef['tier'];
   name: string;
   hp: number;
   maxHp: number;
@@ -87,7 +88,7 @@ type GameStatus = 'playing' | 'victory' | 'defeat';
 @Component({
   selector: 'app-game-page',
   templateUrl: './game-page.component.html',
-  styleUrls: ['./game-page.component.scss', './arena.scss', './hand.scss', './effects.scss'],
+  styleUrls: ['./game-page.component.scss', './arena.scss', './hand.scss', './effects.scss', './aura.scss'],
   standalone: true,
   imports: [],
 })
@@ -197,6 +198,7 @@ export class GamePageComponent implements OnInit {
       const mapped = picked.map((e) => ({
         name: e.name,
         img: e.img,
+        tier: e.tier,
         hp: e.baseMaxHp,
         maxHp: e.baseMaxHp,
         block: e.initialBlock,
