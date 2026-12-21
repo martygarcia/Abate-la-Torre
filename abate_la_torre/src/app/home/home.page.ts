@@ -18,35 +18,40 @@ export class HomePage {
   private readonly router = inject(Router);
   private readonly modalCtrl = inject(ModalController);
 
-  //se carga al hacer nueva partida 
+  //se carga al hacer nueva partida
   async startRun(): Promise<void> {
-
     const modal = await this.modalCtrl.create({
       component: ModalHomePageComponent,
+      cssClass: 'identity',
     });
     await modal.present();
 
     const { data, role } = await modal.onWillDismiss<NewGamePlayerData>();
 
-    //hace a la hora de q el usuario le de confirmar 
+    //hace a la hora de q el usuario le de confirmar
     if (role === 'confirm' && data) {
       localStorage.setItem('player_data', JSON.stringify(data));
-      // TODO: navegar a la pantalla de nueva partida
-      console.log('Datos guardados en localStorage:', data);
+      for (const key of ['map.current', 'map.rooms', 'map.pending', 'map.bonus', 'map.encounter'])
+        localStorage.removeItem(key);
       this.router.navigate(['/map']);
     }
   }
 
-
-  //ha de buscar dentro de localsorage si hay progresion en caso de q si la 
-  //haya tiene q cargar su anteior partida 
-  continueRun(): void {
-    // TODO: cargar desde localStorage y navegar
-    console.log('Continuar partida (pendiente)');
+  settings = false;
+  reduced = localStorage.getItem('reduceMotion') === 'true';
+  get saved() {
+    return !!localStorage.getItem('player_data');
   }
-
-  openSettings(): void {
-    // TODO: navegar a ajustes
-    console.log('Ajustes');
+  continueRun() {
+    const room = localStorage.getItem('map.pending');
+    void this.router.navigateByUrl(room === '/game' || room === '/rest' || room === '/treasure' ? room : '/map');
+  }
+  openSettings() {
+    this.settings = !this.settings;
+  }
+  toggleMotion() {
+    this.reduced = !this.reduced;
+    document.documentElement.classList.toggle('still', this.reduced);
+    localStorage.setItem('reduceMotion', String(this.reduced));
   }
 }

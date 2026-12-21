@@ -1,0 +1,71 @@
+.enemy-avatar[data-aura] {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 22dvh);
+  border-radius: 45%;
+  --flame: #ff8400;
+  --core: #fff488;
+  background: radial-gradient(ellipse at 50% 88%, var(--core), transparent 49%),
+    radial-gradient(ellipse at 50% 60%, var(--flame), transparent 68%);
+
+  &[data-aura='boss'] {
+    --flame: #943dff;
+    --core: #ffbaff;
+  }
+
+  img {
+    filter: drop-shadow(0 0 2px var(--core)) drop-shadow(0 0 6px var(--flame));
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  &::before {
+    inset: 0 2%;
+    mask-image: radial-gradient(ellipse at 50% 56%, black 47%, transparent 76%);
+    background: linear-gradient(transparent, var(--flame) 38%, var(--core) 80%, transparent);
+    clip-path: polygon(
+      50% 100%, 22% 93%, 8% 69%, 17% 74%, 2% 38%, 18% 55%, 11% 22%, 26% 48%, 24% 31%,
+      32% 38%, 29% 6%, 41% 37%, 43% 17%, 47% 25%, 54% 0, 62% 40%, 68% 15%, 71% 28%,
+      82% 9%, 75% 49%, 88% 30%, 84% 56%, 99% 38%, 89% 72%, 95% 66%, 79% 93%
+    );
+    transform-origin: bottom;
+    animation: flare 760ms ease-in-out infinite alternate;
+  }
+
+  &::after {
+    inset: 9% 0;
+    background:
+      radial-gradient(2px 6px at 9% 73%, var(--core), transparent),
+      radial-gradient(3px 8px at 17% 39%, var(--core), transparent),
+      radial-gradient(2px 5px at 33% 24%, white, transparent),
+      radial-gradient(2px 6px at 71% 28%, var(--core), transparent),
+      radial-gradient(3px 9px at 88% 55%, white, transparent),
+      radial-gradient(2px 7px at 95% 86%, var(--core), transparent);
+    filter: drop-shadow(0 0 3px var(--flame));
+    animation: sparks 1.15s linear infinite;
+  }
+}
+
+@keyframes flare {
+  from {
+    transform: scale(0.9, 0.78) skewX(-4deg);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1, 1.06) skewX(3deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes sparks {
+  0%, 100% { opacity: 0; }
+  20%, 72% { opacity: 1; }
+  from { transform: translateY(14%); }
+  to { transform: translateY(-26%); }
+}

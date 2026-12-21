@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/app/rest-page/rest-page.component.ts",
+    "src/app/rest-page/rest-page.component.html"
+  ],
+  "sourcesContent": [
+    "import { Component } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n@Component({ selector: 'app-rest-page', templateUrl: './rest-page.component.html', imports: [RouterLink] })\nexport class RestPageComponent {\n  claimed = localStorage.getItem('map.pending') !== '/rest';\n  claim() {\n    if (this.claimed) return;\n    localStorage.setItem('map.bonus', 'rest');\n    localStorage.removeItem('map.pending');\n    this.claimed = true;\n  }\n}\n",
+    "<main class=\"sanctuary\" [class.claimed]=\"claimed\">\n  <img src=\"assets/icon/hoguera-mapa.jpeg\" alt=\"\" />\n  <h1>Hoguera</h1>\n  @if (!claimed) {\n    <p>Consigue 10 de bloqueo para el próximo combate. Sustituye la bonificación anterior.</p>\n    <button type=\"button\" class=\"rune\" (click)=\"claim()\">Descansar</button>\n  } @else {\n    <p role=\"status\">Sala completada</p>\n    <a class=\"rune\" routerLink=\"/map\">Volver al mapa</a>\n  }\n</main>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;ACII,IAAA,yBAAA,GAAA,GAAA;AAAG,IAAA,iBAAA,GAAA,2FAAA;AAAmF,IAAA,uBAAA;AACtF,IAAA,yBAAA,GAAA,UAAA,CAAA;AAAmC,IAAA,qBAAA,SAAA,SAAA,mEAAA;AAAA,MAAA,wBAAA,GAAA;AAAA,YAAA,SAAA,wBAAA;AAAA,aAAA,sBAAS,OAAA,MAAA,CAAO;IAAA,CAAA;AAAE,IAAA,iBAAA,GAAA,WAAA;AAAS,IAAA,uBAAA;;;;;AAE9D,IAAA,yBAAA,GAAA,KAAA,CAAA;AAAiB,IAAA,iBAAA,GAAA,iBAAA;AAAe,IAAA,uBAAA;AAChC,IAAA,yBAAA,GAAA,KAAA,CAAA;AAAkC,IAAA,iBAAA,GAAA,gBAAA;AAAc,IAAA,uBAAA;;;ADL9C,IAAO,qBAAP,MAAO,mBAAiB;EAD9B,cAAA;AAEE,SAAA,UAAU,aAAa,QAAQ,aAAa,MAAM;;EAClD,QAAK;AACH,QAAI,KAAK;AAAS;AAClB,iBAAa,QAAQ,aAAa,MAAM;AACxC,iBAAa,WAAW,aAAa;AACrC,SAAK,UAAU;EACjB;;;mCAPW,oBAAiB;AAAA;mFAAjB,oBAAiB,WAAA,CAAA,CAAA,eAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,GAAA,WAAA,GAAA,CAAA,OAAA,iCAAA,OAAA,EAAA,GAAA,CAAA,QAAA,UAAA,GAAA,QAAA,GAAA,OAAA,GAAA,CAAA,QAAA,QAAA,GAAA,CAAA,cAAA,QAAA,GAAA,MAAA,CAAA,GAAA,UAAA,SAAA,2BAAA,IAAA,KAAA;AAAA,MAAA,KAAA,GAAA;ACH9B,IAAA,yBAAA,GAAA,QAAA,CAAA;AACE,IAAA,oBAAA,GAAA,OAAA,CAAA;AACA,IAAA,yBAAA,GAAA,IAAA;AAAI,IAAA,iBAAA,GAAA,SAAA;AAAO,IAAA,uBAAA;AACX,IAAA,8BAAA,GAAA,0CAAA,GAAA,CAAA,EAAgB,GAAA,0CAAA,GAAA,CAAA;AAOlB,IAAA,uBAAA;;;AAVwB,IAAA,sBAAA,WAAA,IAAA,OAAA;AAGtB,IAAA,oBAAA,CAAA;AAAA,IAAA,wBAAA,CAAA,IAAA,UAAA,IAAA,CAAA;;kBDD2F,UAAU,GAAA,eAAA,EAAA,CAAA;AACjG,IAAO,oBAAP;;sEAAO,mBAAiB,CAAA;UAD7B;uBAAsB,iBAAe,SAAsD,CAAC,UAAU,GAAC,UAAA,ucAAA,CAAA;;;;6EAC3F,mBAAiB,EAAA,WAAA,qBAAA,UAAA,4CAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "11d55643-0e1c-58c1-b02c-578c34f4e6fa"
+}

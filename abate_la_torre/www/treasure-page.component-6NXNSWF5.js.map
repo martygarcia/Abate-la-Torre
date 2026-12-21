@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/app/treasure-page/treasure-page.component.ts",
+    "src/app/treasure-page/treasure-page.component.html"
+  ],
+  "sourcesContent": [
+    "import { Component } from '@angular/core';\nimport { RouterLink } from '@angular/router';\n@Component({ selector: 'app-treasure-page', templateUrl: './treasure-page.component.html', imports: [RouterLink] })\nexport class TreasurePageComponent {\n  claimed = localStorage.getItem('map.pending') !== '/treasure';\n  claim() {\n    if (this.claimed) return;\n    localStorage.setItem('map.bonus', 'treasure');\n    localStorage.removeItem('map.pending');\n    this.claimed = true;\n  }\n}\n",
+    "<main class=\"sanctuary\" [class.claimed]=\"claimed\">\n  <img src=\"assets/icon/cofre-mapa.jpeg\" alt=\"\" />\n  <h1>Cofre de la torre</h1>\n  @if (!claimed) {\n    <p>Consigue 15 de vida máxima para el próximo combate. Sustituye la bonificación anterior.</p>\n    <button type=\"button\" class=\"rune\" (click)=\"claim()\">Abrir cofre</button>\n  } @else {\n    <p role=\"status\">Sala completada</p>\n    <a class=\"rune\" routerLink=\"/map\">Volver al mapa</a>\n  }\n</main>\n"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;ACII,IAAA,yBAAA,GAAA,GAAA;AAAG,IAAA,iBAAA,GAAA,kGAAA;AAAuF,IAAA,uBAAA;AAC1F,IAAA,yBAAA,GAAA,UAAA,CAAA;AAAmC,IAAA,qBAAA,SAAA,SAAA,uEAAA;AAAA,MAAA,wBAAA,GAAA;AAAA,YAAA,SAAA,wBAAA;AAAA,aAAA,sBAAS,OAAA,MAAA,CAAO;IAAA,CAAA;AAAE,IAAA,iBAAA,GAAA,aAAA;AAAW,IAAA,uBAAA;;;;;AAEhE,IAAA,yBAAA,GAAA,KAAA,CAAA;AAAiB,IAAA,iBAAA,GAAA,iBAAA;AAAe,IAAA,uBAAA;AAChC,IAAA,yBAAA,GAAA,KAAA,CAAA;AAAkC,IAAA,iBAAA,GAAA,gBAAA;AAAc,IAAA,uBAAA;;;ADL9C,IAAO,yBAAP,MAAO,uBAAqB;EADlC,cAAA;AAEE,SAAA,UAAU,aAAa,QAAQ,aAAa,MAAM;;EAClD,QAAK;AACH,QAAI,KAAK;AAAS;AAClB,iBAAa,QAAQ,aAAa,UAAU;AAC5C,iBAAa,WAAW,aAAa;AACrC,SAAK,UAAU;EACjB;;;mCAPW,wBAAqB;AAAA;uFAArB,wBAAqB,WAAA,CAAA,CAAA,mBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,QAAA,CAAA,CAAA,GAAA,WAAA,GAAA,CAAA,OAAA,+BAAA,OAAA,EAAA,GAAA,CAAA,QAAA,UAAA,GAAA,QAAA,GAAA,OAAA,GAAA,CAAA,QAAA,QAAA,GAAA,CAAA,cAAA,QAAA,GAAA,MAAA,CAAA,GAAA,UAAA,SAAA,+BAAA,IAAA,KAAA;AAAA,MAAA,KAAA,GAAA;ACHlC,IAAA,yBAAA,GAAA,QAAA,CAAA;AACE,IAAA,oBAAA,GAAA,OAAA,CAAA;AACA,IAAA,yBAAA,GAAA,IAAA;AAAI,IAAA,iBAAA,GAAA,mBAAA;AAAiB,IAAA,uBAAA;AACrB,IAAA,8BAAA,GAAA,8CAAA,GAAA,CAAA,EAAgB,GAAA,8CAAA,GAAA,CAAA;AAOlB,IAAA,uBAAA;;;AAVwB,IAAA,sBAAA,WAAA,IAAA,OAAA;AAGtB,IAAA,oBAAA,CAAA;AAAA,IAAA,wBAAA,CAAA,IAAA,UAAA,IAAA,CAAA;;kBDDmG,UAAU,GAAA,eAAA,EAAA,CAAA;AACzG,IAAO,wBAAP;;sEAAO,uBAAqB,CAAA;UADjC;uBAAsB,qBAAmB,SAA0D,CAAC,UAAU,GAAC,UAAA,wdAAA,CAAA;;;;6EACnG,uBAAqB,EAAA,WAAA,yBAAA,UAAA,oDAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "1363113d-c814-5b84-b6b2-c5fdcc6d9d96"
+}

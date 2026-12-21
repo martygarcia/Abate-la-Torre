@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="brass" x1=".2" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff8b6"/>
+      <stop offset=".29" stop-color="#ffc74d"/>
+      <stop offset=".46" stop-color="#994116"/>
+      <stop offset=".72" stop-color="#ffe17d"/>
+      <stop offset="1" stop-color="#773112"/>
+    </linearGradient>
+    <radialGradient id="gem" cx=".35" cy=".2" r=".8">
+      <stop stop-color="#efffff"/>
+      <stop offset=".22" stop-color="#81fbff"/>
+      <stop offset=".61" stop-color="#0390ea"/>
+      <stop offset="1" stop-color="#162485"/>
+    </radialGradient>
+  </defs>
+  <radialGradient id="hide" cx=".35" cy=".35" r=".7">
+    <stop stop-color="#f8a049"/>
+    <stop offset=".48" stop-color="#ae4e18"/>
+    <stop offset="1" stop-color="#491823"/>
+  </radialGradient>
+  <g stroke="#160e1b" stroke-width="4" stroke-linejoin="round" fill="url(#hide)">
+    <path d="M29 27L17 14L20 9L32 12L37 5L49 7L52 13L63 9L65 14L51 28Q77 43 71 65Q62 76 41 75Q7 76 9 57Q8 43 29 27Z"/>
+    <path d="M30 14L35 23M49 13L45 22M31 30Q19 40 20 53M44 30L54 43M52 31Q68 48 61 61M37 29L33 41" fill="none" stroke="#722516" stroke-width="3"/>
+    <path d="M24 24L52 21L56 28L24 31Z" fill="url(#brass)" stroke-width="3"/>
+    <path d="M42 26Q55 31 49 48L42 53" fill="none" stroke="#ffda68" stroke-width="3"/>
+    <circle cx="41" cy="52" r="13" fill="url(#brass)" stroke-width="3"/>
+    <path d="M41 43L48 51L41 61L34 51Z" fill="url(#gem)" stroke-width="2"/>
+    <path d="M3 3L22 9L14 14L9 22Z" fill="#ffffdf" stroke-width="3"/>
+  </g>
+  <path fill="#fff5a8" d="M65 23L67 32L75 34L67 36L65 45L63 36L55 34L63 32Z"/>
+</svg>

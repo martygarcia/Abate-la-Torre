@@ -3,7 +3,7 @@
 
   <div class="home-wrap">
     <header class="hero">
-      <p class="eyebrow">Una ascensión te espera</p>
+      <p class="eyebrow">Ascenso a la torre</p>
       <h1 class="title">
         <span class="title-top">Slay</span>
         <span class="title-bottom">The NUVS</span>
@@ -13,20 +13,23 @@
     </header>
 
     <section class="menu" aria-label="Menú principal">
-      <ion-button expand="block" class="btn btn-primary" (click)="startRun()">
-        Nueva partida
-      </ion-button>
-      <ion-button expand="block" fill="outline" class="btn btn-secondary" (click)="continueRun()">
+      <ion-button expand="block" class="btn btn-primary" (click)="startRun()"> Nueva partida </ion-button>
+      <ion-button expand="block" fill="outline" class="btn btn-secondary" [disabled]="!saved" (click)="continueRun()">
         Continuar
       </ion-button>
       <ion-button expand="block" fill="clear" class="btn btn-ghost" (click)="openSettings()">
-        Ajustes
+        {{ settings ? 'Cerrar ajustes' : 'Ajustes' }}
       </ion-button>
+      @if (settings) {
+      <button class="rune" type="button" [attr.aria-pressed]="reduced" (click)="toggleMotion()">
+        Reducir movimiento · {{ reduced ? 'Sí' : 'No' }}
+      </button>
+      }
     </section>
 
     <footer class="footer-note">
       <span class="dot" aria-hidden="true"></span>
-      <span>Bienvenido, viajero</span>
+      <span>{{ saved ? 'Partida guardada en este dispositivo' : 'Bienvenido, viajero' }}</span>
       <span class="dot" aria-hidden="true"></span>
     </footer>
   </div>

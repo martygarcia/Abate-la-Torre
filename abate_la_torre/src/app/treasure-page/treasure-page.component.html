@@ -1,1 +1,11 @@
-<p>treasure-page works!</p>
+<main class="sanctuary" [class.claimed]="claimed">
+  <img src="assets/icon/cofre-mapa.jpeg" alt="" />
+  <h1>Cofre de la torre</h1>
+  @if (!claimed) {
+    <p>Consigue 15 de vida máxima para el próximo combate. Sustituye la bonificación anterior.</p>
+    <button type="button" class="rune" (click)="claim()">Abrir cofre</button>
+  } @else {
+    <p role="status">Sala completada</p>
+    <a class="rune" routerLink="/map">Volver al mapa</a>
+  }
+</main>

@@ -1,0 +1,167 @@
+.combat-area {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  align-items: safe center;
+  overflow: auto;
+  gap: 10px;
+  padding: 10px 3%;
+  text-align: center;
+  text-shadow: 0 2px 6px #000;
+}
+.player-panel,
+.enemy-card {
+  position: relative;
+  margin: auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 260px;
+}
+.enemies-panel {
+  min-width: 0;
+}
+.panel-title,
+.entity-name {
+  font: bold 18px Georgia;
+  overflow-wrap: anywhere;
+}
+.panel-title {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.enemies-list {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.enemy-card {
+  margin: 0;
+  padding: 10px;
+  background: linear-gradient(#0a0f1ec9, #151527ed);
+  border: 1px solid #a17259;
+  border-radius: 50px 50px 12px 12px;
+  max-width: 218px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.enemy-card:has(button) {
+  cursor: var(--blade, crosshair);
+}
+.enemy-card:has(button):is(:hover, :focus-within) {
+  transform: translateY(-4px);
+  border-color: white;
+}
+.enemy-selected {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 2px #ffc565,
+    0 0 26px #ffae4566;
+}
+.enemy-dead {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.intent-name {
+  display: block;
+  font-size: 13px;
+  margin: 6px auto;
+}
+.intent-badge {
+  display: inline-flex;
+  gap: 6px;
+}
+.avatar-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.player-avatar {
+  height: clamp(110px, 29dvh, 310px);
+  filter: drop-shadow(0 6px 12px #0009);
+}
+.enemy-avatar {
+  height: clamp(110px, 22dvh, 240px);
+  margin: 7px auto;
+  background: radial-gradient(ellipse, #b7986540, transparent 70%);
+}
+.enemy-avatar img {
+  filter: drop-shadow(0 3px 4px #000b);
+}
+.stats {
+  background: #08111fe6;
+  padding: 7px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.stat-row {
+  flex-wrap: wrap;
+}
+.bar {
+  margin: 5px 0;
+  background: #412132;
+  height: 9px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #139e92, #80efc3);
+  transition: width 0.38s;
+}
+.enemy-fill {
+  background: linear-gradient(90deg, #c4374f, #ff9672);
+}
+.empty {
+  color: #c3c4cf;
+  background: transparent;
+}
+.target-btn {
+  color: var(--gold);
+  width: 100%;
+  min-height: 36px;
+}
+.target-active {
+  background: var(--gold);
+  color: #281a15;
+  border-radius: 6px;
+}
+@media (max-width: 700px) {
+  .combat-area {
+    padding: 6px 1px;
+    grid-template-columns: 29% 1fr;
+    gap: 5px;
+  }
+  .enemies-list {
+    gap: 5px;
+  }
+  .enemy-card {
+    padding: 5px 2px;
+    border-radius: 14px;
+    flex: 1;
+  }
+  .player-avatar {
+    height: 130px;
+  }
+  .entity-name,
+  .panel-title {
+    font-size: 14px;
+  }
+  .stats,
+  .intent-name,
+  .intent-badge,
+  .target-btn {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .enemy-avatar {
+    height: clamp(90px, 16dvh, 144px);
+  }
+  .stat-row {
+    justify-content: center;
+  }
+  .stat-label {
+    display: none;
+  }
+}
