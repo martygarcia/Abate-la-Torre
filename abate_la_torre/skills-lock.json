@@ -16,10 +16,25 @@
       "sourceType": "autoskills-registry",
       "computedHash": "959729aa281538edc7fdfed3e71250d4eae2b863a08cb89e32fc932ea94ae9cf"
     },
+    "brainstorming": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "4629ff83020929b4b2d17fe119a97f68146dc4b183f1c25294c6ed6282dd5789"
+    },
+    "capacitor-performance": {
+      "source": "Cap-go/capacitor-skills",
+      "sourceType": "github",
+      "computedHash": "80a4f6c5180963d725db1231f9ec1dbad055eeb6095e20543512614cf0c98166"
+    },
     "frontend-design": {
       "source": "anthropics/skills",
       "sourceType": "autoskills-registry",
       "computedHash": "a4e6516a601f72ffd8bcd0d64609e8ba724d2ce92569a059a6890a5caadf072b"
+    },
+    "ionic-design": {
+      "source": "Cap-go/capacitor-skills",
+      "sourceType": "github",
+      "computedHash": "cc2dd411440fa64622389ec205cd376c90721d8a587c4068e64d6fe21ae274cf"
     },
     "nodejs-backend-patterns": {
       "source": "wshobson/agents",
@@ -56,6 +71,11 @@
       "sourceType": "autoskills-registry",
       "computedHash": "96b33fe80f33529bb3050a6c0a81c69cf7f91b80b886e27a3571399fecb2722d"
     },
+    "safe-area-handling": {
+      "source": "Cap-go/capacitor-skills",
+      "sourceType": "github",
+      "computedHash": "44e01b64c06c3683771f03ec7dacb719a1402d229dd8fc23b50f981e9e9a9145"
+    },
     "seo": {
       "source": "addyosmani/web-quality-skills",
       "sourceType": "autoskills-registry",
@@ -70,6 +90,11 @@
       "source": "antfu/skills",
       "sourceType": "autoskills-registry",
       "computedHash": "bbb3d22f611fb721b9b475f014b323882732dc3f724e0f3de229c38795d77e8f"
+    },
+    "writing-plans": {
+      "source": "obra/superpowers",
+      "sourceType": "github",
+      "computedHash": "58676190e2cbcc46fcf09e3046b68bbc9d0ef2d8efad9401ee889005a39384d3"
     }
   }
 }
