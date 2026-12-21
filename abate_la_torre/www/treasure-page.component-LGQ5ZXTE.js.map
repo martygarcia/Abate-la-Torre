@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "sources": [
+    "src/app/treasure-page/treasure-page.component.ts",
+    "src/app/treasure-page/treasure-page.component.html"
+  ],
+  "sourcesContent": [
+    "import { Component, OnInit } from '@angular/core';\r\n\r\n@Component({\r\n  selector: 'app-treasure-page',\r\n  templateUrl: './treasure-page.component.html',\r\n  styleUrls: ['./treasure-page.component.scss'],\r\n  imports: [],\r\n})\r\nexport class TreasurePageComponent implements OnInit {\r\n  constructor() {}\r\n\r\n  ngOnInit() {}\r\n}\r\n",
+    "<p>treasure-page works!</p>\r\n"
+  ],
+  "mappings": ";;;;;;;;;;;;AAQM,IAAO,yBAAP,MAAO,uBAAqB;EAChC,cAAA;EAAe;EAEf,WAAQ;EAAI;;;mCAHD,wBAAqB;AAAA;uFAArB,wBAAqB,WAAA,CAAA,CAAA,mBAAA,CAAA,GAAA,OAAA,GAAA,MAAA,GAAA,UAAA,SAAA,+BAAA,IAAA,KAAA;AAAA,MAAA,KAAA,GAAA;ACRlC,IAAA,4BAAA,GAAA,GAAA;AAAG,IAAA,iBAAA,GAAA,sBAAA;AAAoB,IAAA,0BAAA;;;ADQjB,IAAO,wBAAP;;sEAAO,uBAAqB,CAAA;UANjC;uBACW,qBAAmB,SAGpB,CAAA,GAAE,UAAA,mCAAA,QAAA,CAAA,qHAAA,EAAA,CAAA;;;;6EAEA,uBAAqB,EAAA,WAAA,yBAAA,UAAA,oDAAA,YAAA,EAAA,CAAA;AAAA,GAAA;",
+  "names": [],
+  "debugId": "8c7e29d1-f9cf-5316-a7ea-efb10ed0aed5"
+}

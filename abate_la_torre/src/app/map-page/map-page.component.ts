@@ -36,6 +36,13 @@ function rollType(): MapNodeType {
   return 'elite';
 }
 
+function rollTypeFirst(): MapNodeType {
+  const roll = Math.random() * 10;
+  if (roll < 6) return 'battle';
+  if (roll < 8) return 'treasure';
+  return 'elite';
+}
+
 @Component({
   selector: 'app-map-page',
   templateUrl: './map-page.component.html',
@@ -49,9 +56,9 @@ export class MapPageComponent {
   readonly nodes: MapNode[] = [
     { id: 'start', x: 46, y: 7, type: 'start' },
 
-    { id: 'a1', x: 20, y: 17, type: rollType() },
-    { id: 'a2', x: 52, y: 17, type: rollType() },
-    { id: 'a3', x: 80, y: 17, type: rollType() },
+    { id: 'a1', x: 20, y: 17, type: rollTypeFirst() },
+    { id: 'a2', x: 52, y: 17, type: rollTypeFirst() },
+    { id: 'a3', x: 80, y: 17, type: rollTypeFirst() },
 
     { id: 'b1', x: 10, y: 27, type: rollType() },
     { id: 'b2', x: 36, y: 27, type: rollType() },
@@ -79,8 +86,8 @@ export class MapPageComponent {
     { id: 'g2', x: 58, y: 77, type: rollType() },
     { id: 'g3', x: 86, y: 77, type: rollType() },
 
-    { id: 'h1', x: 40, y: 87, type: rollType() },
-    { id: 'h2', x: 68, y: 87, type: rollType() },
+    { id: 'h1', x: 40, y: 87, type: 'rest' },
+    { id: 'h2', x: 68, y: 87, type: 'rest' },
 
     { id: 'boss', x: 52, y: 96, type: 'boss' },
   ];

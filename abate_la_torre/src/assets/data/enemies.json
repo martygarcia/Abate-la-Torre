@@ -49,22 +49,6 @@
       ]
     },
     {
-      "id": "limo_acido",
-      "img": "assets/enemies/limo_acido.png",
-      "name": "Limo Ácido",
-      "tier": "normal",
-      "minFloor": 1,
-      "maxFloor": 5,
-      "baseMaxHp": 48,
-      "initialBlock": 2,
-      "critChance": 0.12,
-      "critMultiplier": 1.5,
-      "actions": [
-        { "id": "escupitajo_acido", "name": "Escupitajo Ácido", "type": "attack", "baseDamage": 8 },
-        { "id": "masa_viscosa", "name": "Masa Viscosa", "type": "attack_defend", "baseDamage": 5, "baseBlock": 6 }
-      ]
-    },
-    {
       "id": "cultista_menor",
       "img": "assets/enemies/cultista_menor.png",
       "name": "Cultista Menor",
@@ -97,38 +81,6 @@
       ]
     },
     {
-      "id": "acechador_cripta",
-      "img": "assets/enemies/acechador_cripta.png",
-      "name": "Acechador de la Cripta",
-      "tier": "normal",
-      "minFloor": 6,
-      "maxFloor": 12,
-      "baseMaxHp": 72,
-      "initialBlock": 0,
-      "critChance": 0.25,
-      "critMultiplier": 1.75,
-      "actions": [
-        { "id": "emboscada", "name": "Emboscada", "type": "attack", "baseDamage": 14 },
-        { "id": "paso_fantasma", "name": "Paso Evasivo", "type": "attack_defend", "baseDamage": 10, "baseBlock": 8 }
-      ]
-    },
-    {
-      "id": "golem_runico",
-      "img": "assets/enemies/golem_runico.png",
-      "name": "Gólem Rúnico",
-      "tier": "normal",
-      "minFloor": 7,
-      "maxFloor": 13,
-      "baseMaxHp": 95,
-      "initialBlock": 10,
-      "critChance": 0.12,
-      "critMultiplier": 1.6,
-      "actions": [
-        { "id": "punetazo_piedra", "name": "Puñetazo de Piedra", "type": "attack", "baseDamage": 16 },
-        { "id": "muralla_runica", "name": "Muralla Rúnica", "type": "defend", "baseBlock": 14 }
-      ]
-    },
-    {
       "id": "acólito_sangre",
       "img": "assets/enemies/acolito_sangre.png",
       "name": "Acólito de Sangre",
@@ -142,38 +94,6 @@
       "actions": [
         { "id": "corte_carmin", "name": "Corte Carmesí", "type": "attack", "baseDamage": 13 },
         { "id": "escudo_sangre", "name": "Barrera de Sangre", "type": "attack_defend", "baseDamage": 9, "baseBlock": 9 }
-      ]
-    },
-    {
-      "id": "gargola_vigia",
-      "img": "assets/enemies/gargola_vigia.png",
-      "name": "Gárgola Vigía",
-      "tier": "normal",
-      "minFloor": 7,
-      "maxFloor": 12,
-      "baseMaxHp": 78,
-      "initialBlock": 8,
-      "critChance": 0.18,
-      "critMultiplier": 1.65,
-      "actions": [
-        { "id": "picada_petrea", "name": "Picada Pétrea", "type": "attack", "baseDamage": 15 },
-        { "id": "piel_granito", "name": "Piel de Granito", "type": "defend", "baseBlock": 12 }
-      ]
-    },
-    {
-      "id": "espectro_ceniciento",
-      "img": "assets/enemies/espectro_ceniciento.png",
-      "name": "Espectro Ceniciento",
-      "tier": "normal",
-      "minFloor": 11,
-      "maxFloor": 18,
-      "baseMaxHp": 92,
-      "initialBlock": 6,
-      "critChance": 0.28,
-      "critMultiplier": 1.85,
-      "actions": [
-        { "id": "toque_helado", "name": "Toque Helado", "type": "attack", "baseDamage": 18 },
-        { "id": "niebla_espectral", "name": "Niebla Espectral", "type": "attack_defend", "baseDamage": 13, "baseBlock": 11 }
       ]
     },
     {
@@ -206,22 +126,6 @@
       "actions": [
         { "id": "golpe_letal", "name": "Golpe Letal", "type": "attack", "baseDamage": 20 },
         { "id": "finta_oscura", "name": "Finta Oscura", "type": "attack_defend", "baseDamage": 15, "baseBlock": 10 }
-      ]
-    },
-    {
-      "id": "mago_abismo",
-      "img": "assets/enemies/mago_abismo.png",
-      "name": "Mago del Abismo",
-      "tier": "normal",
-      "minFloor": 13,
-      "maxFloor": 20,
-      "baseMaxHp": 84,
-      "initialBlock": 8,
-      "critChance": 0.25,
-      "critMultiplier": 1.9,
-      "actions": [
-        { "id": "lanza_vacio_menor", "name": "Descarga del Vacío", "type": "attack", "baseDamage": 19 },
-        { "id": "esfera_arcana", "name": "Esfera Arcana", "type": "attack_defend", "baseDamage": 14, "baseBlock": 12 }
       ]
     },
 
