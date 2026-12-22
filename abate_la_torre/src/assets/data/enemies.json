@@ -178,9 +178,9 @@
       ]
     },
     {
-      "id": "bruja_maldiciones",
-      "img": "assets/enemies/bruja_maldiciones.png",
-      "name": "Bruja de Maldiciones",
+      "id": "brujo_sectario",
+      "img": "assets/enemis/eliteEnemis/brujo_sectario.png",
+      "name": "Brujo de Sectas",
       "tier": "elite",
       "minFloor": 9,
       "maxFloor": 16,

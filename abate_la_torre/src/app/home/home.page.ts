@@ -1,21 +1,27 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { IonButton, IonContent, ModalController } from '@ionic/angular';
 
+import { environment } from '../../environments/environment';
 import {
   ModalHomePageComponent,
   type NewGamePlayerData,
 } from '../components/modal-home-page/modal-home-page.component';
+import { RUN_KEY, savedCards } from '../game-page/cards';
+import { resetRelics } from '../relics';
+import { ChestAudio } from '../treasure-page/chest-audio';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['./home.page.scss'],
   standalone: true,
-  imports: [IonContent, IonButton],
+  imports: [IonContent, IonButton, RouterLink],
 })
 export class HomePage {
+  readonly chestPreview = environment.chestPreview;
   private readonly router = inject(Router);
+  private readonly chestAudio = inject(ChestAudio);
   private readonly modalCtrl = inject(ModalController);
 
   //se carga al hacer nueva partida
@@ -30,8 +36,9 @@ export class HomePage {
 
     //hace a la hora de q el usuario le de confirmar
     if (role === 'confirm' && data) {
+      resetRelics();
       localStorage.setItem('player_data', JSON.stringify(data));
-      for (const key of ['map.current', 'map.rooms', 'map.pending', 'map.bonus', 'map.encounter'])
+      for (const key of [RUN_KEY, 'map.current', 'map.rooms', 'map.pending', 'map.bonus', 'map.encounter'])
         localStorage.removeItem(key);
       this.router.navigate(['/map']);
     }
@@ -39,17 +46,18 @@ export class HomePage {
 
   settings = false;
   reduced = localStorage.getItem('reduceMotion') === 'true';
-  get saved() {
+  get saved(): boolean {
     return !!localStorage.getItem('player_data');
   }
-  continueRun() {
-    const room = localStorage.getItem('map.pending');
+  continueRun(): void {
+    const room = savedCards()?.offers.length ? '/game' : localStorage.getItem('map.pending');
+    if (room === '/treasure') this.chestAudio.prepare();
     void this.router.navigateByUrl(room === '/game' || room === '/rest' || room === '/treasure' ? room : '/map');
   }
-  openSettings() {
+  openSettings(): void {
     this.settings = !this.settings;
   }
-  toggleMotion() {
+  toggleMotion(): void {
     this.reduced = !this.reduced;
     document.documentElement.classList.toggle('still', this.reduced);
     localStorage.setItem('reduceMotion', String(this.reduced));

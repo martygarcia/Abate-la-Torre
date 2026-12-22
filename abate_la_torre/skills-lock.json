@@ -1,22 +1,32 @@
 {
   "skills": {
     "accessibility": {
-      "computedHash": "",
+      "computedHash": "2174f783a038a7ca4869c4c18e14726ec13b9c6b705d59253f647d0ca37cb78d",
       "source": "addyosmani/web-quality-skills",
       "sourceType": "autoskills-registry"
     },
     "adev-writing-guide": {
-      "computedHash": "",
+      "computedHash": "c7ab4fc48e0edcefb0b8a2ec19ce724fe02c0f068f384fe5c0b9de6b39f6f197",
       "source": "angular/angular",
       "sourceType": "autoskills-registry"
     },
     "angular-developer": {
-      "computedHash": "",
+      "computedHash": "959729aa281538edc7fdfed3e71250d4eae2b863a08cb89e32fc932ea94ae9cf",
       "source": "angular/skills",
       "sourceType": "autoskills-registry"
     },
+    "brainstorming": {
+      "computedHash": "4629ff83020929b4b2d17fe119a97f68146dc4b183f1c25294c6ed6282dd5789",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "capacitor-performance": {
+      "computedHash": "80a4f6c5180963d725db1231f9ec1dbad055eeb6095e20543512614cf0c98166",
+      "source": "Cap-go/capacitor-skills",
+      "sourceType": "github"
+    },
     "frontend-design": {
-      "computedHash": "",
+      "computedHash": "a4e6516a601f72ffd8bcd0d64609e8ba724d2ce92569a059a6890a5caadf072b",
       "source": "anthropics/skills",
       "sourceType": "autoskills-registry"
     },
@@ -83,55 +93,70 @@
       "source": "greensock/gsap-skills",
       "sourceType": "github"
     },
+    "ionic-design": {
+      "computedHash": "cc2dd411440fa64622389ec205cd376c90721d8a587c4068e64d6fe21ae274cf",
+      "source": "Cap-go/capacitor-skills",
+      "sourceType": "github"
+    },
     "nodejs-backend-patterns": {
-      "computedHash": "",
+      "computedHash": "ec099fc7d7ece12e8a89c24b12eff36f27dd243db15c5a70f3df8406ec9c738e",
       "source": "wshobson/agents",
       "sourceType": "autoskills-registry"
     },
     "nodejs-best-practices": {
-      "computedHash": "",
+      "computedHash": "2c543ab51c9c4093c8a94aa615f39ca55d93835816aeeaa5bbd89261d85c584c",
       "source": "sickn33/antigravity-awesome-skills",
       "sourceType": "autoskills-registry"
     },
     "playwright-best-practices": {
-      "computedHash": "",
+      "computedHash": "e561c4afbeb78350e32621b505a1e5f42194e8df33d8d03ed77b16bf06651862",
       "source": "currents-dev/playwright-best-practices-skill",
       "sourceType": "autoskills-registry"
     },
     "pr_review": {
-      "computedHash": "",
+      "computedHash": "f53bb16d1a293a3440f04a607a78a7c0c908739e712592e39c484259354c889b",
       "source": "angular/angular",
       "sourceType": "autoskills-registry"
     },
     "reference-compiler-cli": {
-      "computedHash": "",
+      "computedHash": "03610c5196684d4ba6b6079bc3b2c8d28645ce1bc4443dc62dbc78b444684dad",
       "source": "angular/angular",
       "sourceType": "autoskills-registry"
     },
     "reference-core": {
-      "computedHash": "",
+      "computedHash": "c198e0de139cef99e8dd330132a27981a5e1d298be2ecf485f8af81162ad474a",
       "source": "angular/angular",
       "sourceType": "autoskills-registry"
     },
     "reference-signal-forms": {
-      "computedHash": "",
+      "computedHash": "96b33fe80f33529bb3050a6c0a81c69cf7f91b80b886e27a3571399fecb2722d",
       "source": "angular/angular",
       "sourceType": "autoskills-registry"
     },
+    "safe-area-handling": {
+      "computedHash": "44e01b64c06c3683771f03ec7dacb719a1402d229dd8fc23b50f981e9e9a9145",
+      "source": "Cap-go/capacitor-skills",
+      "sourceType": "github"
+    },
     "seo": {
-      "computedHash": "",
+      "computedHash": "7495da57766c99f787a729d4a21234ecb5d29d90f304a0d9a5996dcdc1eec048",
       "source": "addyosmani/web-quality-skills",
       "sourceType": "autoskills-registry"
     },
     "typescript-advanced-types": {
-      "computedHash": "",
+      "computedHash": "cb5d18bc19191b388cc49c15ff98dcbc714fa343373d078be00833e8a18ef291",
       "source": "wshobson/agents",
       "sourceType": "autoskills-registry"
     },
     "vitest": {
-      "computedHash": "",
+      "computedHash": "bbb3d22f611fb721b9b475f014b323882732dc3f724e0f3de229c38795d77e8f",
       "source": "antfu/skills",
       "sourceType": "autoskills-registry"
+    },
+    "writing-plans": {
+      "computedHash": "58676190e2cbcc46fcf09e3046b68bbc9d0ef2d8efad9401ee889005a39384d3",
+      "source": "obra/superpowers",
+      "sourceType": "github"
     }
   },
   "version": 2

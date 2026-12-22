@@ -24,6 +24,8 @@
       <button class="rune" type="button" [attr.aria-pressed]="reduced" (click)="toggleMotion()">
         Reducir movimiento · {{ reduced ? 'Sí' : 'No' }}
       </button>
+      } @if (chestPreview) {
+      <a class="test-chests" routerLink="/test-cofres">Probar cofres</a>
       }
     </section>
 

@@ -76,6 +76,8 @@ button:disabled {
   backdrop-filter: blur(5px);
 }
 .result-card {
+  max-height: 94dvh;
+  overflow: auto;
   background: #10182a;
   border: 2px solid currentColor;
   border-radius: 16px;
@@ -109,4 +111,25 @@ button:disabled {
   .turn-badge {
     text-align: center;
   }
+}
+.poison,
+.buffs,
+.card-cost.discounted {
+  color: #a7ffc6;
+}
+.buffs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px 12px;
+  font-size: 13px;
+  margin: 4px 0;
+}
+.card-power .card-art {
+  background-image: url('/assets/icon/cofre-mapa.jpeg');
+}
+.action-btn.test-win {
+  color: #a7ffc6;
+  background: #12392e;
+  border: 1px dashed currentColor;
 }

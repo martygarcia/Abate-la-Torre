@@ -1,0 +1,142 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: min(94vw, 60dvh, 550px);
+  aspect-ratio: 500/370;
+  margin: 1.5dvh auto;
+}
+canvas {
+  position: absolute;
+  width: 120%;
+  top: -6%;
+  left: -10%;
+  pointer-events: none;
+}
+.sigil {
+  position: absolute;
+  top: 5%;
+  left: 15%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--accent);
+  opacity: 0.75;
+  box-shadow:
+    0 0 85px -30px currentColor,
+    inset 0 0 60px -23px currentColor;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 28%, transparent), transparent 72%);
+}
+.sigil::before,
+.sigil::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.55;
+}
+.sigil::after {
+  inset: 7px;
+  border: 4px dotted currentColor;
+  animation: turn 74s linear infinite;
+}
+main[data-finale] section {
+  opacity: 0;
+}
+main[data-finale]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #05020a;
+  animation: darken 0.32s ease-in 0.38s both;
+}
+main[data-finale='burst']::after {
+  background: radial-gradient(ellipse at center, #ffffef, var(--glow) 18%, transparent 73%);
+  mix-blend-mode: screen;
+  animation: flare 0.65s ease-out both;
+}
+main[data-level='3'][data-finale='burst']::after {
+  animation-duration: 1.2s;
+}
+@keyframes darken {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.99;
+  }
+}
+@keyframes flare {
+  from {
+    opacity: 0.86;
+  }
+  to {
+    opacity: 0;
+  }
+}
+[data-level='3'] .sigil {
+  opacity: 1;
+}
+[data-phase='busy'] .sigil {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.42;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+.embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+i {
+  position: absolute;
+  bottom: 8%;
+  width: 3px;
+  height: 5px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: #fff3cd;
+  box-shadow:
+    0 0 4px 1px currentColor,
+    0 0 11px 3px currentColor;
+  opacity: 0;
+  animation: rise linear infinite;
+}
+i:nth-child(odd) {
+  width: 2px;
+  height: 2px;
+}
+h2 span {
+  animation: spell 0.28s ease-out backwards;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+  }
+  18%,
+  60% {
+    opacity: 0.87;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(24px, -38dvh) rotate(140deg);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes spell {
+  from {
+    opacity: 0;
+    text-shadow: 0 0 12px var(--glow);
+  }
+}

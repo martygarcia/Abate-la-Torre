@@ -1,0 +1,113 @@
+.result-win {
+  width: min(840px, 96vw);
+  max-width: 96vw;
+  max-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 3vw, 28px);
+  background: radial-gradient(ellipse at top, #283354, #0b1120 75%);
+  overflow: auto;
+  box-shadow: 0 16px 76px #000b;
+}
+.reward-kicker,
+.rarity {
+  font:
+    bold 12px/1.4 'Trebuchet MS',
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.result-win .result-title {
+  margin: 6px 0;
+  color: #ffe4a4;
+}
+.result-win .result-sub {
+  margin: 0 auto 18px;
+}
+.rewards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+  color: var(--ivory);
+  flex-shrink: 0;
+  padding: 5px;
+}
+.reward {
+  padding: 8px 8px 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reward .card-art {
+  height: clamp(70px, 15dvh, 156px);
+}
+.reward[aria-pressed='true'] {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 20px #f4c77866;
+}
+.reward[aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  border-radius: 50%;
+  font: bold 18px/26px sans-serif;
+  color: #291629;
+  background: var(--gold);
+}
+.rarity {
+  color: #9beccb;
+}
+[data-rarity='uncommon'] .rarity {
+  color: #99dcff;
+}
+[data-rarity='rare'] .rarity {
+  color: #ffda84;
+}
+.result-win .result-sub span {
+  display: block;
+  color: var(--gold);
+}
+@media (min-width: 661px) {
+  .rewards.extra-choice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .result-win:has(.extra-choice) {
+    width: min(1060px, 96vw);
+  }
+  .rewards.extra-choice {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 660px) {
+  .rewards {
+    grid-template-columns: 1fr;
+  }
+  .reward {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    text-align: left;
+    padding: 6px;
+    gap: 3px 10px;
+  }
+  .reward .card-art {
+    grid-area: 1 / 1 / 4 / 2;
+    height: 100%;
+    min-height: 80px;
+  }
+  .reward .card-cost,
+  .reward[aria-pressed='true']::after {
+    text-align: center;
+  }
+  .rarity {
+    font-size: 10px;
+    padding-right: 22px;
+  }
+  .reward .card-desc {
+    font-size: 13px;
+  }
+}
