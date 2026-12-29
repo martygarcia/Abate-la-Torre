@@ -1,6 +1,7 @@
 import { Component, afterNextRender, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { readHealth } from '../run-health';
 import { ChestAudio } from '../treasure-page/chest-audio';
 
 export type MapNodeType = 'start' | 'battle' | 'rest' | 'treasure' | 'elite' | 'boss';
@@ -171,6 +172,8 @@ export class MapPageComponent {
 
   /** Sala en la que está el jugador ahora mismo. */
   currentId: string;
+
+  readonly health = readHealth();
 
   readonly labels = {
     start: 'Inicio',

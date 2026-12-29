@@ -35,3 +35,38 @@ p {
     display: none;
   }
 }
+
+ion-toolbar {
+  --background: var(--iron);
+  --border-color: var(--bronze);
+  font-family: Georgia, serif;
+}
+ion-button {
+  min-height: 44px;
+}
+.confirm-btn {
+  --background: var(--ember);
+  --color: var(--ivory);
+  --border-radius: 6px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+ion-content {
+  --background: radial-gradient(ellipse at top, #572415, var(--night) 70%);
+}
+img {
+  border-radius: 50% 50% 6px 6px;
+  box-shadow: 0 0 0 3px #270d08, 0 0 0 4px var(--bronze), 0 0 24px #ff802655;
+}
+.modal-item {
+  --background: #160c0cdb;
+  border: 1px solid #876345;
+}
+.modal-item:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px #fb982a38;
+}
+ion-input {
+  --placeholder-color: #dac6af;
+  --placeholder-opacity: 0.85;
+}

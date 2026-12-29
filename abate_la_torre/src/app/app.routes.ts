@@ -19,6 +19,8 @@ export const routes: Routes = [
     path: 'game',
     canActivate: [
       (): boolean | UrlTree => {
+        const pending = localStorage.getItem('map.pending');
+        if (pending === '/rest' || pending === '/treasure') return inject(Router).parseUrl(pending);
         const saved = savedCards();
         return saved && !saved.offers.length && saved.room === localStorage.getItem('map.current')
           ? inject(Router).parseUrl('/map')
@@ -29,7 +31,15 @@ export const routes: Routes = [
   },
   {
     path: 'map',
-    canActivate: [(): boolean | UrlTree => (savedCards()?.offers.length ? inject(Router).parseUrl('/game') : true)],
+    canActivate: [
+      (): boolean | UrlTree => {
+        const pending = localStorage.getItem('map.pending');
+        if (pending === '/rest') return inject(Router).parseUrl('/rest');
+        const saved = savedCards();
+        const completed = saved?.room === localStorage.getItem('map.current') && !saved?.offers.length;
+        return saved?.offers.length || (pending === '/game' && !completed) ? inject(Router).parseUrl('/game') : true;
+      },
+    ],
     loadComponent: () => import('./map-page/map-page.component').then((m) => m.MapPageComponent),
   },
   {

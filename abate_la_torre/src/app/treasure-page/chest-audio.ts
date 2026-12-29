@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 
 import { MusicService } from '../music.service';
 
-export type Cue = 'drop' | 'land' | 'strain' | 'rise' | 'open';
+export type Cue = 'drop' | 'land' | 'strain' | 'rise' | 'open' | 'notch' | 'charge';
 
 // La percusión combina una caída de tono, ruido filtrado y parciales metálicos.
 // El contexto se crea únicamente a partir de un gesto del jugador.
@@ -90,6 +90,20 @@ export class ChestAudio {
       src.stop(now + duration);
     };
 
+    // La ruleta usa el mismo golpe de metal en miniatura al cruzar cada división.
+    if (cue === 'notch') {
+      rush(3900, 900, 0.33, 0.034, 0.001);
+      tone(960 + level * 100, 0.16, 0.046, 0, 320, 0.001, 'triangle');
+      tone(2600, 0.045, 0.028, 0, 1400, 0.001);
+      return;
+    }
+    if (cue === 'charge') {
+      const armor = level === 1;
+      rush(armor ? 1200 : 360, armor ? 5200 : 2200, 0.22, 0.61, 0.18);
+      tone(armor ? 560 : 275, 0.08, 0.66, 0, armor ? 1460 : 730, 0.13);
+      if (armor) tone(1980, 0.06, 0.32, 0.47, 1860);
+      return;
+    }
     if (cue === 'drop') {
       rush(2100, 230, 0.42, 0.36, 0.22);
       tone(405, 0.13, 0.36, 0, 85, 0.22);

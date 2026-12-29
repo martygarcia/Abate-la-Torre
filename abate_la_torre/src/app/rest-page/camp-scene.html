@@ -1,0 +1,104 @@
+<svg viewBox="0 0 560 342" role="img" aria-label="Luna duerme con la espada a su lado mientras arde la hoguera">
+  <defs>
+    <linearGradient id="fur" x1="0" x2="1" y1="0.4" y2="0.7">
+      <stop stop-color="#773622"/><stop offset=".52" stop-color="#dc8034"/><stop offset="1" stop-color="#ffe397"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="1" y2=".6">
+      <stop stop-color="#241f29"/><stop offset=".42" stop-color="#65585a"/><stop offset=".61" stop-color="#312834"/>
+      <stop offset=".91" stop-color="#986451"/><stop offset="1" stop-color="#ffd88b"/>
+    </linearGradient>
+    <linearGradient id="fire" x2="0" y2="1">
+      <stop stop-color="#b8210a"/><stop offset=".56" stop-color="#ff6714"/><stop offset="1" stop-color="#ffdc50"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffaf35" stop-opacity=".85"/><stop offset=".38" stop-color="#ff6410" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ff4718" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#482219"/><stop offset="1" stop-color="#11080b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Arcos y escalones del refugio -->
+  <g fill="#150e14" stroke="#995833" stroke-width="2" opacity=".8">
+    <path d="M66 248V115Q94 39 186 17Q279 41 307 115V248M307 210V135Q338 76 400 55Q467 80 494 135V245"/>
+    <path d="M85 246V118Q107 60 186 36Q263 59 288 118V246M324 234V139Q354 89 400 75Q450 94 477 139V259"/>
+    <path d="M57 114H96V132H57ZM277 114H332V132H277ZM467 132H503V148H467Z" fill="#382127"/>
+    <path d="M64 132H88V237H64ZM283 132H325V246H283ZM475 148H496V239H475Z" fill="#2f1e20"/>
+    <path d="M65 165H88M65 202H88M284 158H324M284 195H324M475 183H496M475 213H496"/>
+  </g>
+  <ellipse cx="282" cy="278" rx="263" ry="48" fill="url(#floor)"/>
+  <ellipse cx="385" cy="265" rx="168" ry="64" fill="url(#glow)"/>
+  <circle class="glow" cx="389" cy="190" r="160" fill="url(#glow)"/>
+  <ellipse cx="185" cy="284" rx="141" ry="18" fill="#10090a"/>
+
+  <!-- Espada clavada en el suelo -->
+  <g transform="rotate(-13 110 267)" stroke="#1b1013" stroke-width="3" stroke-linejoin="round">
+    <path d="M98 150H122L119 249L110 279L101 249Z" fill="url(#steel)"/>
+    <path d="M110 154H120L117 246L110 267Z" fill="#ffd49a" stroke="none"/>
+    <path d="M104 149V105H116V149" fill="#734126"/>
+    <path d="M105 115L115 110M105 125L115 120M105 135L115 130" stroke="#d48b4a"/>
+    <path d="M110 92L120 102L110 113L100 102ZM75 137Q109 148 145 137L139 152L110 161L81 152Z" fill="#ba7840"/>
+    <path d="M110 140L118 150L110 158L102 150Z" fill="#ffb132"/>
+  </g>
+
+  <!-- Cola, capa y patas en reposo -->
+  <g stroke="#211116" stroke-width="3" stroke-linejoin="round">
+    <g class="tail" fill="none" stroke-linecap="round">
+      <path d="M156 266Q59 313 47 240Q42 219 59 214" stroke-width="26"/>
+      <path d="M156 266Q59 313 47 240Q42 219 59 214" stroke="url(#fur)" stroke-width="20"/>
+      <path d="M70 264L61 274M87 270L84 283M47 246L57 243" stroke="#78311e" stroke-width="7"/>
+      <path d="M48 226L58 215" stroke="#ffdda0" stroke-width="18"/>
+    </g>
+    <path d="M156 164Q130 180 121 213Q115 253 75 279Q136 293 206 272L236 166Z" fill="#432027"/>
+    <path d="M154 186L108 272L143 256L128 274L186 270Z" fill="#24151d" stroke="none"/>
+    <path d="M146 220Q107 263 160 280H255L296 242Q283 211 240 225Z" fill="#442822"/>
+    <path d="M209 253Q244 214 270 223Q291 227 287 250L271 277H241Z" fill="url(#steel)"/>
+    <path d="M265 266Q282 233 303 249Q326 279 287 282H264Z" fill="#f3bf80"/>
+    <path d="M299 261Q310 267 305 277M288 268Q294 274 291 281" fill="none" stroke-width="2"/>
+    <path d="M155 255Q197 210 223 249L258 274L232 293L172 284Z" fill="url(#steel)"/>
+    <path d="M220 288Q234 249 262 264Q293 296 249 296Z" fill="#ffce91"/>
+    <path d="M259 276Q269 284 266 293M246 279Q254 286 251 295" fill="none" stroke-width="2"/>
+  </g>
+
+  <g class="breath" stroke="#24151a" stroke-width="3" stroke-linejoin="round">
+    <path d="M155 156Q134 183 153 240Q192 262 233 239L251 178L229 151Z" fill="url(#steel)"/>
+    <path d="M160 182L228 241L241 230L174 169Z" fill="#7f412a"/>
+    <path d="M146 229L228 197L234 208L151 243Z" fill="#623322"/>
+    <path d="M141 157Q182 121 248 168L247 191Q182 211 141 172Z" fill="#492127"/>
+    <path d="M139 171Q111 179 122 214Q145 197 173 209Q188 178 139 171Z" fill="url(#steel)"/>
+    <path d="M127 197Q150 185 173 200M134 212Q150 202 171 215" stroke="#dca46c" fill="none" stroke-width="2"/>
+    <path d="M134 212Q129 242 173 253L216 252L224 227L172 224L167 206Z" fill="url(#steel)"/>
+    <path d="M177 222L172 249M207 226L201 252" stroke="#b57a50"/>
+    <path d="M215 227Q237 218 247 238Q254 253 212 251Z" fill="#f3b578"/>
+    <path d="M231 237L237 249M222 240L226 251" stroke-width="2"/>
+
+    <!-- Luna, con los ojos cerrados -->
+    <g class="head">
+      <path d="M149 107Q132 76 149 46Q181 53 198 76Q218 72 236 84Q255 65 280 66L267 119Q280 155 251 174Q215 201 163 168L137 152L146 147L133 131L142 130Z" fill="url(#fur)" stroke="#3b1a14"/>
+      <path d="M156 98Q146 76 154 59L187 82ZM246 88L272 74L262 109Z" fill="#9a4936" stroke="#ffbc66"/>
+      <path d="M153 145Q174 156 194 147Q210 142 224 121Q232 119 236 141Q265 141 257 162Q225 202 171 165Z" fill="#ffe1aa" stroke="none"/>
+      <path d="M193 78L204 103L203 80L214 108L216 78L222 106L233 84L230 113L246 90Q224 78 193 78M143 119L181 129L142 131ZM145 139L182 136L158 147ZM263 122L251 130L268 131Z" fill="#833919" stroke="none"/>
+      <path d="M180 119Q188 134 207 128M239 130Q248 141 258 130" fill="none" stroke-linecap="round" stroke-width="4"/>
+      <path d="M217 143Q225 140 233 145L224 151Z" fill="#a24e3a" stroke-width="2"/>
+      <path d="M224 151Q219 162 207 157M224 151Q226 162 237 160" fill="none" stroke-width="2"/>
+      <path d="M198 149Q160 139 128 155M197 155Q171 154 145 173M245 151Q265 145 289 152M244 156Q269 156 284 169" fill="none" stroke="#ffe0a6" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- Leña, llamas y chispas -->
+  <g fill="#58271c" stroke="#210f0e" stroke-width="4">
+    <path d="M329 277L428 237L449 256L349 294Z"/>
+    <path d="M332 248L350 236L452 276L433 296L326 266Z"/>
+    <ellipse cx="440" cy="285" rx="15" ry="12" fill="#b76332"/>
+    <ellipse cx="341" cy="283" rx="14" ry="11" fill="#c36d32"/>
+  </g>
+  <path class="flame" fill="url(#fire)" d="M390 272Q330 260 341 202Q347 216 361 218C337 165 399 155 378 101Q423 139 401 192Q424 183 420 150Q470 234 414 264Z"/>
+  <path class="flame core" fill="#ffcf43" d="M384 271Q345 242 366 211Q367 224 379 230Q372 207 401 164Q390 211 413 225L423 197Q444 260 384 271"/>
+  <path class="flame heart" fill="#fff6bb" d="M391 268Q359 258 389 214Q389 234 402 236L407 226Q423 259 391 268"/>
+  @for (i of sparks; track i) {
+    <circle class="spark" [attr.cx]="350 + (i * 43) % 87" [attr.cy]="235 - (i * 19) % 72"
+      [attr.r]="1 + i % 3" fill="#ffda78" [style.animation-delay.s]="-i * 0.41"
+      [style.animation-duration.s]="1.6 + i % 4 * 0.45" />
+  }
+</svg>

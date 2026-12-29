@@ -8,6 +8,12 @@
           ? 'Elige una sala dorada'
           : 'Pulsa Inicio para entrar'
     }}</span>
+    <div class="map-health">
+      Vida {{ health.hp }} / {{ health.maxHp }}
+      @if (health.shield) {
+        <span>Escudo +{{ health.shield }} · próximo combate</span>
+      }
+    </div>
     <a routerLink="/home">Menú</a>
   </header>
 

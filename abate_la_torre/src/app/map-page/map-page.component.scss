@@ -11,7 +11,9 @@
   position: relative;
   text-align: center;
   padding: max(16px, env(safe-area-inset-top)) 70px 16px;
-  background: var(--panel);
+  background: var(--iron);
+  box-shadow: 0 4px 0 #170b07, 0 5px 0 #ac793755, 0 8px 26px #0009;
+  z-index: 1;
   border-bottom: 1px solid var(--bronze);
 }
 .map-title {
@@ -29,7 +31,11 @@
   top: max(16px, env(safe-area-inset-top));
   min-height: 44px;
   color: var(--gold);
-  padding: 10px;
+  padding: 11px 8px;
+  border: 1px solid var(--bronze);
+  border-radius: 6px;
+  text-decoration: none;
+  background: #130908;
 }
 .map-scroll {
   overflow: auto;
@@ -49,7 +55,9 @@
   height: 100%;
 }
 line {
-  stroke: #baa98b;
+  stroke: #f0bf80;
+  stroke-linecap: round;
+  stroke-dasharray: 2 6;
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
   opacity: 0.5;
@@ -57,6 +65,7 @@ line {
 line.is-active {
   stroke: var(--gold);
   stroke-width: 4;
+  filter: drop-shadow(0 0 3px #ff8527);
   stroke-dasharray: 8 6;
   opacity: 1;
   animation: path 1s linear 3;
@@ -82,6 +91,7 @@ line.is-active {
   aspect-ratio: 1;
   object-fit: cover;
   border: 2px solid #827764;
+  box-shadow: 0 0 0 3px #100707, 0 0 0 4px #a76b3d, 0 6px 12px #000b;
   transition:
     transform 0.22s,
     box-shadow 0.22s;
@@ -95,6 +105,8 @@ b {
   color: var(--gold);
   font: bold 14px Georgia;
   padding: 3px 6px;
+  white-space: nowrap;
+  border: 1px solid currentColor;
   border-radius: 5px;
 }
 [data-state='locked'] img {
@@ -119,5 +131,52 @@ b {
 }
 [data-type='boss'] img {
   border-color: #ff765c;
-  border-radius: 24%;
+  border-radius: 50% 50% 10% 10%;
+}
+
+[data-state='available'] a::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: var(--gilt);
+  border: 2px solid #653015;
+  box-shadow: 0 0 9px #ff932c;
+  pointer-events: none;
+}
+[data-state='available'] b {
+  background: var(--gilt);
+  color: #271107;
+}
+.map-scroll {
+  background: linear-gradient(90deg, #100609b8, transparent 30% 70%, #100609b8);
+}
+.map-topbar a:is(:hover, :focus-visible) {
+  background: var(--ember);
+}
+@media (min-width: 620px) {
+  .map-title::before, .map-title::after {
+    content: '';
+    display: inline-block;
+    width: 76px;
+    height: 29px;
+    margin-inline: 14px;
+    vertical-align: bottom;
+    background: var(--gate);
+  }
+}
+
+.map-health {
+  margin-top: 6px;
+  color: #ffb59c;
+  font-weight: bold;
+  font-size: 14px;
+}
+.map-health span {
+  display: block;
+  color: var(--ice);
 }

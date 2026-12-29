@@ -1,16 +1,155 @@
-<main class="sanctuary" [class.claimed]="claimed">
-  <img src="assets/icon/hoguera-mapa.jpeg" alt="" />
-  <h1>Hoguera</h1>
-  @if (!claimed) {
-    <p>
-      Consigue 10 de bloqueo para el próximo combate.
-      @if (healing) {
-        La Vela Encendida añade {{ healing }} de vida temporal.
+<main class="camp" [attr.data-level]="level()" [attr.data-phase]="counting()?.phase">
+  <div class="layout">
+    <section class="refuge">
+      <header>
+        <span>La puerta de las brasas</span>
+        <h1>Hoguera</h1>
+      </header>
+      <div class="scene">
+        <app-camp-scene />
+        @if (counting()?.phase === 'life') {
+          <strong class="gain" aria-hidden="true">+{{ roll()?.healed }} vida</strong>
+        } @else if (counting()?.phase === 'shield') {
+          <strong class="gain armor" aria-hidden="true">+{{ roll()?.excess }} escudo</strong>
+        }
+      </div>
+      <div class="meters">
+        <div class="meter" [class.charging]="counting()?.phase === 'life'">
+          <div class="readout">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22 3 13C-4 5 6-2 12 5 18-2 28 5 21 13Z"/></svg>
+            Vida
+            <strong>{{ round(meters().hp) }} / {{ life().maxHp }}</strong>
+          </div>
+          <div class="track" role="meter" aria-label="Vida" aria-valuemin="0"
+            [attr.aria-valuenow]="round(meters().hp)" [attr.aria-valuemax]="life().maxHp">
+            <div [style.width.%]="meters().hp * 100 / life().maxHp"></div>
+          </div>
+        </div>
+        <div class="meter armor" [class.charging]="counting()?.phase === 'shield'"
+          [attr.data-shield]="round(meters().shield)">
+          <div class="readout">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1 2 5v6q0 7 10 12 10-5 10-12V5zm0 4v14q-6-4-6-9V8z"/></svg>
+            Escudo <small>Próximo combate</small>
+            <strong>{{ round(meters().shield) }}</strong>
+          </div>
+          <div class="track" aria-hidden="true">
+            <div [style.width.%]="meters().shield * 100 / shieldScale"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ritual" aria-label="Descanso">
+      @if (pending || roll()) {
+        <div class="wheels">
+          @for (wheel of wheels; track wheel.id) {
+            <div class="wheel" [class.factor]="wheel.id === 'factor'"
+              [class.featured]="featured() === wheel.id" [class.turning]="spinning() === wheel.id"
+              [class.won]="!!roll()?.[wheel.id]"
+              [attr.data-hit]="landed() === wheel.id ? hitLevel(wheel.current().chance) : null">
+              <h2>
+                {{ wheel.title }}
+                @if (roll()?.[wheel.id]; as prize) {
+                  <b>{{ label(prize, wheel.id === 'factor') }}</b>
+                }
+              </h2>
+              <div class="rim" aria-hidden="true">
+                @for (underPointer of [wheel.current()]; track underPointer.value) {
+                  <i class="needle"></i>
+                }
+                <div class="disk" [style.background-image]="wheel.background"
+                  [style.transform]="'rotate(' + wheel.angle() + 'deg)'">
+                  @for (sector of wheel.sectors; track sector.value) {
+                    <i [style.transform]="'rotate(' + sector.start * 3.6 + 'deg)'"></i>
+                    <span [class.narrow]="sector.chance <= 6" [class.slim]="sector.chance <= 10"
+                      [style.transform]="'rotate(' + sector.center + 'deg)'">
+                      <b>{{ label(sector.value, wheel.id === 'factor') }}</b>
+                    </span>
+                  }
+                </div>
+                <div class="hub">
+                  @if (spinning() === wheel.id || roll()?.[wheel.id]) {
+                    <b [class.decimal]="wheel.current().value === 1.5">
+                      {{ label(wheel.current().value, wheel.id === 'factor') }}
+                    </b>
+                  } @else {
+                    <svg viewBox="0 0 24 24">
+                      @if (wheel.id === 'base') {
+                        <path d="M12 22 3 13C-4 5 6-2 12 5 18-2 28 5 21 13Z"/>
+                      } @else {
+                        <path d="m4 7 3-3 5 5 5-5 3 3-5 5 5 5-3 3-5-5-5 5-3-3 5-5z"/>
+                      }
+                    </svg>
+                  }
+                </div>
+                @if (landed() === wheel.id) {
+                  <div class="impact"></div>
+                }
+              </div>
+            </div>
+          }
+          @if (counting(); as frame) {
+            @if (!frame.done) {
+              <app-rest-burst [level]="level()" [points]="frame.total" />
+            }
+          }
+        </div>
       }
-    </p>
-    <button type="button" class="rune" (click)="claim()">Descansar</button>
-  } @else {
-    <p role="status">Sala completada</p>
-    <a class="rune" routerLink="/map">Volver al mapa</a>
-  }
+      <div class="outcome" role="status" aria-atomic="true">
+        @if (roll(); as result) {
+          <strong>
+            {{ result.base }} × {{ result.factor === 1.5 ? '1,5' : result.factor || '?' }}
+            @if (result.candle) { + {{ result.candle }} }
+            @if (result.factor) {
+              {{ (result.base * result.factor) % 1 ? '≈' : '=' }}
+              {{ showingTotal() ? result.healed + result.excess : '…' }}
+            }
+          </strong>
+          @if (result.factor && !showingTotal()) {
+            <p>Calculando el premio…</p>
+          } @else if (result.factor) {
+            <p>
+              @if (result.healed) { <b>+{{ result.healed }} de vida</b> }
+              @if (result.healed && result.excess) { · }
+              @if (result.excess) { <b class="armor">+{{ result.excess }} de escudo</b> }
+            </p>
+          } @else {
+            <p>Gira el multiplicador para completar el descanso.</p>
+          }
+        } @else if (pending) {
+          <p>Gira las dos ruletas para recuperar vida.</p>
+          <small>{{ life().hp === life().maxHp ? 'Vida completa. Toda la curación se convertirá en escudo.' :
+            'La curación sobrante se convierte en escudo.' }}</small>
+        } @else {
+          <strong>Descanso completado</strong>
+        }
+        @if (candle && (pending || roll())) { <small>Vela Encendida · +{{ candle }} al resultado</small> }
+      </div>
+      @if (pending && (!roll()?.factor || busy())) {
+        <button class="rune" type="button" [disabled]="busy()" (click)="spin()">
+          {{ spinning() ? 'Girando…' : busy() ? 'Recibiendo premio…' : roll() ? 'Girar multiplicador' : 'Girar vida' }}
+        </button>
+      } @else {
+        <a class="rune" routerLink="/map" [replaceUrl]="true">Volver al mapa</a>
+      }
+      @if (pending || roll()) {
+        <details>
+          <summary>Ver probabilidades</summary>
+          <div class="odds">
+            @for (wheel of wheels; track wheel.id) {
+              <dl>
+                <dt>{{ wheel.title }}</dt>
+                @for (sector of wheel.sectors; track sector.value) {
+                  <dd>
+                    <span>{{ label(sector.value, wheel.id === 'factor') }}</span>
+                    <strong>{{ sector.chance }} %</strong>
+                  </dd>
+                }
+              </dl>
+            }
+          </div>
+        </details>
+      }
+    </section>
+  </div>
 </main>

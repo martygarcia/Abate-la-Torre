@@ -26,7 +26,9 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(var(--ink), var(--night));
+  background: linear-gradient(var(--ink), #180e0e 76%);
+  box-shadow: inset 0 0 0 2px #140906, inset 0 0 0 3px #ffde9a45;
+  overflow-wrap: anywhere;
   border: 2px solid var(--edge);
   border-radius: 11px;
   padding: 5px 5px 12px;
@@ -61,7 +63,9 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  background: var(--night);
+  background: radial-gradient(circle at 50% 25%, #673612, #160b09 72%);
+  z-index: 1;
+  box-shadow: 0 2px 5px #000;
   border: 2px solid var(--gold);
   border-radius: 50%;
   font: bold 17px/27px Georgia;
@@ -104,8 +108,9 @@
 .retry-btn {
   padding: 10px;
   min-height: 46px;
-  background: #162f48;
-  border: 1px solid var(--ice);
+  background: var(--iron);
+  box-shadow: var(--rim);
+  border: 1px solid var(--bronze);
   border-radius: 7px;
   font-weight: bold;
   transition:
@@ -162,4 +167,19 @@
     flex: none;
     max-height: none;
   }
+}
+
+.card-art {
+  position: relative;
+  box-shadow: inset 0 -24px 18px -8px #090404, inset 0 0 0 1px #ffdf9955;
+}
+.card-type {
+  position: absolute;
+  inset: auto 0 3px;
+  text-align: center;
+  font: bold 11px Georgia, serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  text-shadow: 0 1px 3px black;
 }

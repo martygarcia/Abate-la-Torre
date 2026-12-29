@@ -68,13 +68,18 @@ ion-toast.combat-target-toast::part(button) {
   --night: #130b0c;
   --panel: #1d1112f2;
   --bronze: #ad8051;
-  --ember: linear-gradient(#8e3219, #4a140e);
+  --ember: radial-gradient(ellipse at top, #ad4120, transparent 75%), linear-gradient(#792611, #48100a);
+  --gate: url('/assets/icon/ember-gate.svg') center / contain no-repeat;
+  --gilt: linear-gradient(#fff9dc 12%, #ffdf97 53%, #c07a39 85%, #ffe1a3);
+  --rim: inset 0 0 0 3px #140906, inset 0 0 0 4px #d5995055, 0 6px 18px #09030380;
+  --iron: radial-gradient(ellipse at top, #432114, transparent 85%), linear-gradient(#211413, #10090a);
   --ion-font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
 }
 ion-modal.identity {
   --width: min(94vw, 480px);
   --height: min(92dvh, 520px);
-  --border-radius: 18px;
+  --border-radius: 12px;
+  --box-shadow: 0 0 0 4px #20100b, 0 0 0 5px #b27744, 0 20px 90px #000;
   --border-width: 1px;
   --border-color: #ad8956;
   --border-style: solid;
@@ -87,7 +92,9 @@ ion-modal.identity {
 }
 .rune {
   display: inline-block;
-  background: linear-gradient(#ffe7b0, #dca457);
+  background: var(--gilt);
+  box-shadow: var(--rim);
+  min-width: min(100%, 248px);
   color: #211528;
   border: 1px solid #fff0bc;
   border-radius: 8px;
@@ -139,50 +146,6 @@ html.still *::after {
   }
 }
 
-.sanctuary {
-  height: 100dvh;
-  overflow: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: safe center;
-  padding: calc(68px + env(safe-area-inset-top)) 30px max(30px, env(safe-area-inset-bottom));
-  text-align: center;
-  color: var(--ivory);
-  background:
-    radial-gradient(ellipse at center, #69301a85, #150b0aef 82%),
-    url('/assets/icon/fondo-batalla.jpeg') center/cover;
-}
-.sanctuary img {
-  flex: none;
-  width: min(72vw, 40dvh, 350px);
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50% 50% 12px 12px;
-  border: 3px double var(--gold);
-  box-shadow: 0 0 65px #ff8c3666;
-  animation: arrive 0.5s;
-}
-.sanctuary h1 {
-  font: bold 36px Georgia;
-  color: var(--gold);
-}
-.sanctuary p {
-  max-width: 360px;
-  line-height: 1.55;
-  margin: 6px auto 26px;
-}
-.claimed img {
-  animation: reward 0.65s ease-out;
-}
-@keyframes reward {
-  40% {
-    filter: brightness(1.65);
-    transform: scale(1.05);
-    box-shadow: 0 0 90px #ffcb67;
-  }
-}
-
 ion-app > router-outlet + * {
   position: absolute;
   inset: 0;
@@ -226,4 +189,21 @@ ion-app > router-outlet + * {
   ion-input, input, textarea {
     cursor: text;
   }
+}
+
+.gate-mark {
+  display: block;
+  width: clamp(94px, 17dvh, 154px);
+  aspect-ratio: 8 / 3;
+  flex: none;
+  background: var(--gate);
+  filter: drop-shadow(0 2px 3px #130606) drop-shadow(0 0 10px #ff692e77);
+}
+.result-card .result-title::after {
+  content: '';
+  display: block;
+  height: 1px;
+  width: min(52vw, 260px);
+  margin: 12px auto;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
 }

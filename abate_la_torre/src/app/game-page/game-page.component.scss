@@ -18,11 +18,12 @@
 }
 .game-topbar,
 .hand-zone {
-  background: var(--panel);
+  background: var(--iron);
   border: 1px solid var(--bronze);
   border-radius: 12px;
   padding: 10px 18px;
-  box-shadow: 0 6px 24px #0006;
+  box-shadow: var(--rim);
+  font-variant-numeric: tabular-nums;
 }
 .game-topbar,
 .hand-header,
@@ -76,13 +77,14 @@ button:disabled {
   display: grid;
   place-items: center;
   z-index: 10;
-  background: #040812cd;
+  background: radial-gradient(ellipse, #551f10a6, #0d0606ee);
   backdrop-filter: blur(5px);
 }
 .result-card {
   max-height: 94dvh;
   overflow: auto;
-  background: var(--night);
+  background: var(--iron);
+  box-shadow: var(--rim);
   border: 2px solid currentColor;
   border-radius: 16px;
   text-align: center;
@@ -95,7 +97,8 @@ button:disabled {
   color: #ff998b;
 }
 .result-title {
-  font: bold 32px Georgia;
+  font: bold clamp(30px, 5vw, 46px) Georgia;
+  text-shadow: 0 2px 6px #000;
 }
 .result-sub {
   margin: 20px auto;
@@ -136,4 +139,30 @@ button:disabled {
   color: #a7ffc6;
   background: #12392e;
   border: 1px dashed currentColor;
+}
+
+.combat-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+  fill: currentColor;
+}
+.turn-badge {
+  border-inline: 2px solid currentColor;
+  text-align: center;
+}
+.floor-label, .hand-label {
+  font-family: Georgia, serif;
+  letter-spacing: 0.04em;
+}
+.result-lose::before {
+  content: '';
+  display: block;
+  background: var(--gate);
+  height: 42px;
+  filter: grayscale(0.65);
+}
+@media (max-width: 420px) {
+  .game-topbar { grid-template-columns: auto 1fr; }
+  .deck-label { text-align: center; }
 }

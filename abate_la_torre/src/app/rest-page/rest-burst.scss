@@ -1,0 +1,95 @@
+:host {
+  --flare: #ffcd8a;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  isolation: isolate;
+  pointer-events: none;
+  color: var(--flare);
+  animation: vanish 1.21s ease both;
+}
+:host([data-grade='1']) { --flare: #92ffd5; }
+:host([data-grade='2']) { --flare: #84eaff; }
+:host([data-grade='3']) { --flare: #e6a3ff; }
+.veil, .reward, .wave, .rays, i { position: absolute; }
+.veil {
+  inset: -10%;
+  background: radial-gradient(ellipse, #110608 8%, #140809ed 34%, transparent 72%);
+}
+.reward {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  text-shadow: 0 3px 4px #160907, 0 0 12px #160907;
+  animation: pop 480ms cubic-bezier(0.16, 0.9, 0.27, 1.4) both;
+}
+span {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font: bold clamp(14px, 1.5vw, 22px) Georgia, serif;
+}
+b {
+  font: bold clamp(64px, 8vw, 108px)/1.1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px #211011, 0 0 26px currentColor;
+}
+i {
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+  animation: scatter 870ms cubic-bezier(0.1, 0.65, 0.35, 1) both;
+}
+:host([data-grade='1']) i {
+  clip-path: polygon(0 35%, 35% 35%, 35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%);
+  animation-name: restore;
+}
+:host([data-grade='3']) i:nth-of-type(even) {
+  clip-path: polygon(50% 0, 75% 50%, 50% 100%, 25% 50%);
+  aspect-ratio: 1 / 2;
+  color: #ffddff;
+}
+@keyframes restore {
+  from { opacity: 0; transform: translateY(28px); }
+  32%, 62% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--x), calc(var(--y) - 42px)); }
+}
+i:nth-of-type(3n) { color: #fffce7; }
+.wave, .rays {
+  width: min(57vmin, 440px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.wave {
+  border: 2px solid currentColor;
+  box-shadow: 0 0 16px, inset 0 0 15px;
+  animation: expand 850ms ease-out both;
+}
+.echo { animation-delay: 180ms; }
+.rays {
+  background: repeating-conic-gradient(currentColor 0 3deg, transparent 4deg 15deg);
+  mask-image: radial-gradient(transparent 25%, #0009 44%, transparent 71%);
+  animation: sweep 1.2s ease-out both;
+}
+@keyframes vanish {
+  0%, 100% { opacity: 0; }
+  12%, 78% { opacity: 1; }
+}
+@keyframes pop {
+  from { transform: translateY(28px) scale(0.44); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes scatter {
+  from { opacity: 0; transform: scale(0.2); }
+  18%, 60% { opacity: 1; }
+  to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(150deg) scale(0.65); }
+}
+@keyframes expand {
+  from { transform: scale(0.24); }
+  to { transform: scale(1.12); opacity: 0; }
+}
+@keyframes sweep {
+  from { transform: scale(0.35) rotate(-35deg); }
+  to { transform: scale(1.32) rotate(25deg); }
+}

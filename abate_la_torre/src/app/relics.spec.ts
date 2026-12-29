@@ -1,3 +1,4 @@
+import { readHealth, spinRest } from './run-health';
 import { claimChest, drawRelic, relics, runRelics } from './relics';
 
 describe('Cofres', () => {
@@ -18,7 +19,10 @@ describe('Cofres', () => {
 
   it('solo concede un premio por sala y conserva el descanso', () => {
     expect(claimChest()).toBeUndefined();
-    localStorage.setItem('map.bonus', 'rest');
+    localStorage.setItem('map.current', 'start-rest');
+    localStorage.setItem('map.pending', '/rest');
+    spinRest('start-rest', 'base', () => 0);
+    spinRest('start-rest', 'factor', () => 0);
     for (const room of ['a1', 'a1', 'b1']) {
       localStorage.setItem('map.current', room);
       localStorage.setItem('map.pending', '/treasure');
@@ -26,7 +30,7 @@ describe('Cofres', () => {
       claimChest();
     }
     expect(new Set(Object.values(runRelics())).size).toBe(2);
-    expect(localStorage.getItem('map.bonus')).toBe('rest');
+    expect(readHealth().shield).toBe(5);
     expect(localStorage.getItem('map.pending')).toBeNull();
   });
 });

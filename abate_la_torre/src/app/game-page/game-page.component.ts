@@ -3,6 +3,7 @@ import { Component, inject, isDevMode, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 
+import { enterBattle, readHealth, resetHealth, saveLife } from '../run-health';
 import { MusicService } from '../music.service';
 import { relicEffects, resetRelics } from '../relics';
 
@@ -180,20 +181,9 @@ export class GamePageComponent implements OnInit {
       this.player.name = 'Viajero';
     }
 
-    const bonus = localStorage.getItem('map.bonus');
-    if (bonus === 'rest') this.player.block = 10;
-    this.player.block += this.effect('pluma_de_hierro');
-    this.player.maxHp += this.effect('corazon_de_piedra') + (Number(localStorage.getItem('map.vitality')) || 0);
-    this.player.hp = this.player.maxHp;
-    if (this.effect('pocion_eterna')) {
-      const shield = Math.random() < 0.5;
-      if (shield) this.player.block += 8;
-      else {
-        this.player.maxHp += 8;
-        this.player.hp = this.player.maxHp;
-      }
-      this.announce(shield ? 'Poción · +8 bloqueo' : 'Poción · +8 vida', 'player', 'info');
-    }
+    const life = readHealth();
+    this.player.maxHp = life.maxHp;
+    this.player.hp = life.hp;
     const fallback = {
       name: 'Esbirro de la Torre',
       img: 'assets/enemies/esbirro_torre.png',
@@ -245,6 +235,22 @@ export class GamePageComponent implements OnInit {
     return { ...card, uid: `${card.id}-${this.nextUid++}` };
   }
 
+  private startBattle(): void {
+    const { shield, firstEntry } = enterBattle(this.room);
+    this.player.block = shield + this.effect('pluma_de_hierro');
+    if (shield) this.announce('Hoguera · +' + shield + ' de escudo', 'player', 'block');
+    if (firstEntry && this.effect('pocion_eterna')) {
+      const armor = Math.random() < 0.5;
+      if (armor) this.player.block += 8;
+      else {
+        this.player.maxHp += 8;
+        this.player.hp += 8;
+        saveLife(this.player.hp);
+      }
+      this.announce(armor ? 'Poción · +8 bloqueo' : 'Poción · +8 vida', 'player', 'info');
+    }
+  }
+
   async loadCards(): Promise<void> {
     this.loadingCards.set(true);
     this.loadCardsError.set(false);
@@ -263,6 +269,7 @@ export class GamePageComponent implements OnInit {
         return;
       }
 
+      this.startBattle();
       this.drawPile.set(this.shuffle(deck));
       this.hand.set([]);
       this.discardPile.set([]);
@@ -462,6 +469,7 @@ export class GamePageComponent implements OnInit {
     const loss = effect(card, 'lose_hp');
     if (loss) {
       this.player.hp = Math.max(0, this.player.hp - loss);
+      saveLife(this.player.hp);
       this.audio.playEffect('hurt');
       this.announce('−' + loss + ' vida', 'player', 'info');
     }
@@ -520,6 +528,7 @@ export class GamePageComponent implements OnInit {
       this.player.maxHp,
       this.player.hp + this.buffs.lifesteal + this.effect('calavera_sonriente'),
     );
+    saveLife(this.player.hp);
   }
 
   private gainBlock(amount: number): void {
@@ -684,6 +693,7 @@ export class GamePageComponent implements OnInit {
         remaining -= absorbed;
       }
       this.player.hp = Math.max(0, this.player.hp - remaining);
+      saveLife(this.player.hp);
       const reflected = this.effect('amuleto_de_espinas');
       if (remaining > 0 && reflected && this.playerAlive()) {
         this.enemies.update((list) =>
@@ -724,15 +734,14 @@ export class GamePageComponent implements OnInit {
   }
 
   private endCombat(status: 'victory' | 'defeat'): void {
-    localStorage.removeItem('map.bonus');
+    if (this.gameStatus() !== 'playing') return;
     this.gameStatus.set(status);
     this.audio.playEffect(status);
     this.turn.set('enemy');
     if (status === 'victory') {
       const healing = this.effect('anillo_de_sangre');
       this.player.hp = Math.min(this.player.maxHp, this.player.hp + healing);
-      // El siguiente combate ya empieza a vida completa. Conserva el valor de la cura como vida temporal.
-      localStorage.setItem('map.vitality', String(healing));
+      saveLife(this.player.hp);
       this.gold += this.effect('bolsa_de_monedas');
       localStorage.setItem('map.gold', String(this.gold));
       const extra = this.room === 'boss' ? 0 : this.effect('mapa_arrugado');
@@ -750,6 +759,7 @@ export class GamePageComponent implements OnInit {
   private clearSavedProgress(): void {
     for (const key of ['map.pending', 'map.encounter', 'map.rooms', RUN_KEY]) localStorage.removeItem(key);
     resetRelics();
+    resetHealth();
     localStorage.removeItem('player_data');
     localStorage.removeItem('map.current');
   }

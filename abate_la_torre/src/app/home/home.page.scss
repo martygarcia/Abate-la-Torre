@@ -13,9 +13,9 @@
 
 h1 {
   margin: 0;
-  font: bold clamp(2rem, min(10vw, 11vh), 8rem) / 1 Georgia, serif;
+  font: bold clamp(2rem, min(10vw, 10dvh), 8rem) / 1 Georgia, serif;
   text-transform: uppercase;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   color: var(--gold);
   text-shadow: 0 2px #86512e, 0 5px 9px #080606, 0 0 26px #201207;
 }
@@ -53,7 +53,8 @@ p {
 }
 
 button {
-  background: #100d11d9;
+  background: var(--iron);
+  box-shadow: var(--rim);
   color: var(--ivory);
   border: 1px solid #cfad75;
   min-height: clamp(48px, 7vh, 68px);
@@ -65,7 +66,7 @@ button {
 .primary {
   background: var(--ember);
   border-color: #f0bb70;
-  box-shadow: inset 0 0 0 3px #411608, 0 0 22px #fa551448;
+  box-shadow: var(--rim), 0 0 22px #fa551448;
   text-shadow: 0 2px 3px #310e04;
 }
 
@@ -85,6 +86,7 @@ button:enabled:active {
 .settings {
   background: transparent;
   border: 0;
+  box-shadow: none;
   min-height: 48px;
   font-weight: normal;
   color: var(--gold);
@@ -98,7 +100,8 @@ button:enabled:active {
   align-items: center;
   text-align: left;
   border: 1px solid #ad8956;
-  background: #160c0af7;
+  background: var(--iron);
+  box-shadow: var(--rim);
   border-radius: 8px;
   padding: 16px;
 }
@@ -140,4 +143,41 @@ small {
   .menu {
     gap: 8px;
   }
+}
+
+@supports (background-clip: text) {
+  h1 {
+    background: var(--gilt);
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px #60280d) drop-shadow(0 4px 7px #000);
+  }
+}
+.menu > button:not(.settings) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 22px;
+  letter-spacing: 0.035em;
+}
+.menu > button:not(.settings)::before,
+.menu > button:not(.settings)::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: 1px solid currentColor;
+  background: var(--gilt);
+  box-shadow: 0 0 0 3px #250e09, 0 0 0 4px #bd8046;
+}
+.menu button:disabled {
+  filter: grayscale(0.75);
+}
+.settings[aria-expanded='true'] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+@media (max-height: 560px) {
+  .gate-mark { display: none; }
 }

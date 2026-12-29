@@ -100,3 +100,19 @@ li b {
     margin-top: 19px;
   }
 }
+
+ul {
+  background: var(--iron);
+  border-block: 1px solid var(--bronze);
+  padding-block: 10px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 24px #09030388;
+}
+li.lit {
+  background: radial-gradient(ellipse, #ffffff20, transparent 72%);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-height: 680px) {
+  ul { padding-block: 4px; }
+}

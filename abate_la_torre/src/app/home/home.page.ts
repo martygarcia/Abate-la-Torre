@@ -9,6 +9,7 @@ import {
 } from '../components/modal-home-page/modal-home-page.component';
 import { RUN_KEY, savedCards } from '../game-page/cards';
 import { MusicService } from '../music.service';
+import { resetHealth } from '../run-health';
 import { resetRelics } from '../relics';
 import { ChestAudio } from '../treasure-page/chest-audio';
 
@@ -45,8 +46,9 @@ export class HomePage {
     //hace a la hora de q el usuario le de confirmar
     if (role === 'confirm' && data) {
       resetRelics();
+      resetHealth();
       localStorage.setItem('player_data', JSON.stringify(data));
-      for (const key of [RUN_KEY, 'map.current', 'map.rooms', 'map.pending', 'map.bonus', 'map.encounter'])
+      for (const key of [RUN_KEY, 'map.current', 'map.rooms', 'map.pending', 'map.encounter'])
         localStorage.removeItem(key);
       this.router.navigate(['/map']);
     }

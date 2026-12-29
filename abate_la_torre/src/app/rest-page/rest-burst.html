@@ -1,0 +1,27 @@
+<div class="veil"></div>
+@if (level() >= 2) {
+  <div class="wave"></div>
+}
+@if (level() >= 3) {
+  <div class="rays"></div>
+  <div class="wave echo"></div>
+}
+@if (level() === 4) {
+  <div class="sun"></div>
+  <div class="seal"></div>
+}
+@for (spark of sparks(); track $index) {
+  <i [style.--x]="spark.x" [style.--y]="spark.y" [style.width.px]="spark.size"
+    [style.animation-delay.ms]="spark.delay"></i>
+}
+<div class="reward">
+  @if (level() === 4) {
+    <svg viewBox="0 0 120 62" fill="currentColor">
+      <path d="M22 48 9 15l28 15L60 3l23 27 28-15-13 33-38-6zM22 53l38-6 38 6v7l-38-6-38 6z" />
+      <path fill="#9b3b0d" d="m60 14 9 13-9 12-9-12z" />
+      <path fill="#fff9cd" d="m60 14 9 13h-9zM22 48 9 15l22 30zM98 48l13-33-22 30z" />
+    </svg>
+  }
+  <span>{{ titles[level()] }}</span>
+  <b>+{{ points() }}</b>
+</div>

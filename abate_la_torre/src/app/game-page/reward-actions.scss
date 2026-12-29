@@ -43,18 +43,18 @@
 }
 .reward-add:disabled {
   color: #c4cbd7;
-  background: #273148;
-  border: 1px solid #58647c;
+  background: #302522;
+  border: 1px solid #806553;
   box-shadow: none;
   opacity: 1;
 }
 .reward-skip {
-  color: #e0ebff;
-  background: linear-gradient(#1b2c47, #101c30);
-  border: 1px solid #728bb2;
+  color: var(--ivory);
+  background: var(--iron);
+  border: 1px solid var(--bronze);
   box-shadow:
-    inset 0 0 0 3px #09152880,
-    0 3px #050c19;
+    inset 0 0 0 3px #170a0880,
+    0 3px #100708;
 }
 .reward-actions button:enabled:hover {
   filter: brightness(1.15);
