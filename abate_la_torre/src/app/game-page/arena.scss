@@ -36,7 +36,7 @@
 .enemy-card {
   margin: 0;
   padding: 10px;
-  background: linear-gradient(#0a0f1ec9, #151527ed);
+  background: linear-gradient(#180c0ad9, var(--panel));
   border: 1px solid #a17259;
   border-radius: 50px 50px 12px 12px;
   max-width: 218px;
@@ -90,7 +90,7 @@
   filter: drop-shadow(0 3px 4px #000b);
 }
 .stats {
-  background: #08111fe6;
+  background: var(--night);
   padding: 7px;
   border-radius: 8px;
   font-size: 14px;
@@ -120,7 +120,7 @@
 .target-btn {
   color: var(--gold);
   width: 100%;
-  min-height: 36px;
+  min-height: 44px;
 }
 .target-active {
   background: var(--gold);

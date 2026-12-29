@@ -1,6 +1,6 @@
 ion-toolbar,
 ion-content {
-  --background: #10182a;
+  --background: var(--night);
   --color: var(--ivory);
 }
 ion-button {
@@ -8,7 +8,7 @@ ion-button {
   text-transform: none;
 }
 ion-item {
-  --background: #19253b;
+  --background: #301b17;
   --color: white;
   --border-color: #746143;
   margin: 12px auto;

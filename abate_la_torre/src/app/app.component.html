@@ -1,3 +1,17 @@
 <ion-app>
+  @if (!music.inTreasure()) {
+    <button
+      type="button"
+      class="music-toggle"
+      [attr.aria-label]="music.enabled() ? 'Silenciar música y efectos' : 'Activar música y efectos'"
+      [title]="music.enabled() ? 'Silenciar música y efectos' : 'Activar música y efectos'"
+      (click)="$event.stopPropagation(); music.setMuted(music.enabled())"
+    >
+      <ion-icon [icon]="music.enabled() ? icons.musicalNotes : icons.volumeMuteOutline" aria-hidden="true" />
+    </button>
+  }
+  @if (music.failed()) {
+    <span class="music-error" role="status">Pulsa para reintentar la música</span>
+  }
   <router-outlet></router-outlet>
 </ion-app>

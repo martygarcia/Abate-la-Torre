@@ -11,8 +11,8 @@ main {
   padding: max(24px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
   color: var(--ivory);
   background:
-    radial-gradient(ellipse at 50% 48%, #40213a22, #110d21bb 56%, #060818fa 90%),
-    linear-gradient(#06081b5e, #29152440 64%, #060715c9),
+    radial-gradient(ellipse at 50% 48%, #a34a1222, #25100dbb 56%, #12090afa 90%),
+    linear-gradient(#1b09065e, #29152440 64%, #130607c9),
     url('/assets/icon/fondo-batalla.jpeg') center/cover;
 }
 main:not([data-level='0']) {

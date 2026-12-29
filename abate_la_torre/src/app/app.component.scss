@@ -1,0 +1,32 @@
+.music-toggle,
+.music-error {
+  position: fixed;
+  z-index: 20;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  color: var(--gold);
+  border: 1px solid #dcb478;
+  background: #1b0e0be6;
+  box-shadow: 0 3px 14px #0007;
+}
+.music-toggle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 23px;
+  transition: background 160ms;
+}
+.music-toggle:is(:hover, :focus-visible) {
+  background: #592211;
+}
+.music-toggle:active {
+  background: #842f17;
+}
+.music-error {
+  margin-top: 54px;
+  padding: 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}

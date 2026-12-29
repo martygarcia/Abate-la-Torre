@@ -3,6 +3,7 @@ import { Component, inject, isDevMode, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 
+import { MusicService } from '../music.service';
 import { relicEffects, resetRelics } from '../relics';
 
 import { type CardDef, type CardInstance, RUN_KEY, effect, restoreCards, rollRewards, saveCards } from './cards';
@@ -163,6 +164,7 @@ export class GamePageComponent implements OnInit {
   private messageId = 0;
 
   private readonly router = inject(Router);
+  private readonly audio = inject(MusicService);
 
   async ngOnInit(): Promise<void> {
     const playerData = localStorage.getItem('player_data');
@@ -336,6 +338,7 @@ export class GamePageComponent implements OnInit {
 
   drawOne(): void {
     if (!this.canDraw()) return;
+    this.audio.playEffect('draw');
     this.energy.update((e) => e - 1);
     this.drawCards(1);
     if (this.shouldEndTurn()) void this.endTurn();
@@ -459,6 +462,7 @@ export class GamePageComponent implements OnInit {
     const loss = effect(card, 'lose_hp');
     if (loss) {
       this.player.hp = Math.max(0, this.player.hp - loss);
+      this.audio.playEffect('hurt');
       this.announce('−' + loss + ' vida', 'player', 'info');
     }
   }
@@ -474,6 +478,7 @@ export class GamePageComponent implements OnInit {
   private async dealDamageToEnemy(enemyIndex: number, damage: number, bypassBlock = false): Promise<void> {
     if (damage <= 0 || !this.enemies()[enemyIndex] || this.enemies()[enemyIndex].hp <= 0) return;
     this.attackAnimation.set({ enemyIndex, incoming: false });
+    if (!bypassBlock) this.audio.playEffect('swing');
     this.enemies.update((ents) => {
       const updated = [...ents];
       const e = updated[enemyIndex];
@@ -519,6 +524,7 @@ export class GamePageComponent implements OnInit {
 
   private gainBlock(amount: number): void {
     this.player.block += amount;
+    if (amount > 0) this.audio.playEffect('guard');
     this.announce(`🛡 +${amount}`, 'player', 'block');
   }
 
@@ -666,6 +672,7 @@ export class GamePageComponent implements OnInit {
 
     if (action.type === 'attack' || action.type === 'attack_defend') {
       this.attackAnimation.set({ enemyIndex, incoming: true });
+      this.audio.playEffect('swing', 0, 0.85);
       const finalDamage = preDamage;
       const isCrit = preIsCrit;
 
@@ -683,6 +690,7 @@ export class GamePageComponent implements OnInit {
           list.map((e, i) => (i === enemyIndex ? { ...e, hp: Math.max(0, e.hp - reflected) } : e)),
         );
         if (!this.enemies()[enemyIndex].hp) this.healOnKill();
+        this.audio.playEffect('wound', 0.22);
         this.announce('Espinas · -' + reflected, 'enemy', 'info', enemyIndex);
       }
 
@@ -710,13 +718,15 @@ export class GamePageComponent implements OnInit {
     // El bloqueo ya se aplicó al inicio del turno del jugador (applyEnemyIntentBlocks),
     // aquí solo se ejecuta el daño de la intención anunciada.
     if (action.type === 'defend' || action.type === 'attack_defend') {
+      if (preBlock > 0) this.audio.playEffect('guard', 0, 0.83);
       await new Promise((r) => setTimeout(r, 200));
     }
   }
 
-  private endCombat(status: GameStatus): void {
+  private endCombat(status: 'victory' | 'defeat'): void {
     localStorage.removeItem('map.bonus');
     this.gameStatus.set(status);
+    this.audio.playEffect(status);
     this.turn.set('enemy');
     if (status === 'victory') {
       const healing = this.effect('anillo_de_sangre');
@@ -745,6 +755,12 @@ export class GamePageComponent implements OnInit {
   }
 
   private addFloatingDamage(dmg: FloatingDamage): void {
+    // El destello del impacto llega al 30 % de la animación de 320 ms.
+    if (dmg.isBlock) this.audio.playEffect('parry', 0.09);
+    if (dmg.amount > 0) {
+      const heavy = dmg.isCrit || dmg.amount >= 12;
+      this.audio.playEffect(dmg.target === 'player' ? 'hurt' : 'wound', 0.1, heavy ? 0.76 : 1);
+    }
     this.floatingDamage.update((f) => [...f, dmg]);
     // Auto-eliminar el texto flotante tras la animación
     setTimeout(() => {

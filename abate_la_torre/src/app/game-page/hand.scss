@@ -15,7 +15,7 @@
   overflow-x: auto;
   padding: 14px 6px 9px;
   scroll-snap-type: x proximity;
-  scrollbar-color: #bb965e #0b1425;
+  scrollbar-color: var(--bronze) var(--night);
 }
 .card {
   --edge: #ff9173;
@@ -26,7 +26,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(var(--ink), #121423);
+  background: linear-gradient(var(--ink), var(--night));
   border: 2px solid var(--edge);
   border-radius: 11px;
   padding: 5px 5px 12px;
@@ -61,7 +61,7 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  background: #0b1222;
+  background: var(--night);
   border: 2px solid var(--gold);
   border-radius: 50%;
   font: bold 17px/27px Georgia;
@@ -114,9 +114,9 @@
 }
 .end-turn-btn,
 .result-btn {
-  background: linear-gradient(#ffe5ad, #dda659);
+  background: var(--ember);
   border-color: var(--gold);
-  color: #261729;
+  color: var(--ivory);
 }
 .action-btn:enabled:hover {
   filter: brightness(1.15);

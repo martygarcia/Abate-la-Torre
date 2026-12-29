@@ -1,0 +1,90 @@
+ion-content {
+  --background: transparent;
+}
+
+.fortress {
+  position: absolute;
+  isolation: isolate;
+  pointer-events: none;
+  inset: 0;
+  overflow: hidden;
+  background: #130807;
+}
+
+.fortress::before,
+.fortress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.fortress::before {
+  background: url('/assets/enemis/normalEnemis/fondo-inicio.jpeg') 78% 25% / 139% auto no-repeat;
+  filter: contrast(1.18) saturate(1.5);
+}
+
+.fortress::after {
+  background:
+    linear-gradient(0deg, #0e0606 0%, #110807ce 28%, transparent 62%),
+    radial-gradient(ellipse at 68% 50%, #ff782240, transparent 26%),
+    linear-gradient(175deg, #340c0a99, #ffa55833 32%, #0d060531 68%),
+    radial-gradient(ellipse, transparent 35%, #110809a6);
+}
+
+.fortress i {
+  position: absolute;
+  z-index: 1;
+  width: 3px;
+  height: 4px;
+  opacity: 0.6;
+  border-radius: 50%;
+  background: #ffce7e;
+  box-shadow: 0 0 7px 2px #ff5f14;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0%, 100% { opacity: 0; }
+  25% { opacity: 0.86; }
+  70% { opacity: 0.34; }
+  to { transform: translate(4vw, -26vh) rotate(140deg); }
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .fortress::before {
+    background-size: auto 85%;
+    background-position: 70% top;
+  }
+
+  .fortress::after {
+    background: linear-gradient(0deg, #130707 16%, #1b0807e6 41%, transparent 70%),
+      linear-gradient(#d651193b, #ffae5633);
+  }
+}
+
+
+.test-chests {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 14px 4px 5px;
+  background: #1b0e0be6;
+  border: 1px solid #dcb478;
+  border-radius: 24px;
+  color: var(--gold);
+  text-decoration: none;
+  font: bold 16px Georgia;
+}
+
+.test-chests::before {
+  content: '';
+  width: 36px;
+  height: 36px;
+  border: 1px solid #956636;
+  border-radius: 50%;
+  background: url('/assets/icon/cofre-mapa.jpeg') center / 150%;
+}

@@ -1,4 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+
+import { MusicService } from '../music.service';
 
 export type Cue = 'drop' | 'land' | 'strain' | 'rise' | 'open';
 
@@ -6,12 +8,13 @@ export type Cue = 'drop' | 'land' | 'strain' | 'rise' | 'open';
 // El contexto se crea únicamente a partir de un gesto del jugador.
 @Injectable({ providedIn: 'root' })
 export class ChestAudio {
+  private readonly music = inject(MusicService);
   private ctx?: AudioContext;
   private bus?: GainNode;
   private noise?: AudioBuffer;
 
   prepare(): void {
-    if (localStorage.getItem('treasure.muted') !== 'true') this.enable();
+    if (!this.music.silent) this.enable();
   }
 
   enable(): void {
@@ -21,7 +24,7 @@ export class ChestAudio {
         const ctx = new AudioContext();
         this.ctx = ctx;
         this.bus = ctx.createGain();
-        this.bus.gain.value = 0.56;
+        this.bus.gain.value = this.music.volume() / 100;
         this.bus.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
         const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
         const data = noise.getChannelData(0);
@@ -45,7 +48,7 @@ export class ChestAudio {
     const ctx = this.ctx,
       bus = this.bus,
       noise = this.noise;
-    if (!ctx || !bus || !noise || ctx.state === 'closed') return;
+    if (!ctx || !bus || !noise || ctx.state === 'closed' || this.music.silent || document.hidden) return;
     const now = ctx.currentTime;
     const note = [293.66, 392, 493.88, 587.33][level];
 

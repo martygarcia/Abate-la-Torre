@@ -1,38 +1,51 @@
-<ion-content [fullscreen]="true" class="home-content">
-  <div class="bg-atmosphere" aria-hidden="true"></div>
+<div class="fortress" aria-hidden="true">
+  @for (ember of embers; track $index) {
+    <i
+      [style.left.%]="ember.left"
+      [style.bottom.%]="ember.bottom"
+      [style.animation-delay.s]="ember.delay"
+      [style.animation-duration.s]="ember.duration"
+    ></i>
+  }
+</div>
 
-  <div class="home-wrap">
-    <header class="hero">
-      <p class="eyebrow">Ascenso a la torre</p>
-      <h1 class="title">
-        <span class="title-top">Slay</span>
-        <span class="title-bottom">The NUVS</span>
-      </h1>
-      <div class="title-rule" aria-hidden="true"></div>
-      <p class="tagline">Forja tu mazo. Enfréntate a lo desconocido.<br />Sobrevive a la torre… o cae intentándolo.</p>
-    </header>
+<ion-content [fullscreen]="true">
+  <main class="home-wrap">
+    @if (chestPreview) {
+      <a class="test-chests" routerLink="/test-cofres">Probar cofres</a>
+    }
+    <h1>Slay The NUVS</h1>
+    <div class="title-rule" aria-hidden="true"></div>
+    <p>Forja tu mazo. Enfréntate a lo desconocido.<br />Sobrevive a la torre… o cae intentándolo.</p>
 
     <section class="menu" aria-label="Menú principal">
-      <ion-button expand="block" class="btn btn-primary" (click)="startRun()"> Nueva partida </ion-button>
-      <ion-button expand="block" fill="outline" class="btn btn-secondary" [disabled]="!saved" (click)="continueRun()">
-        Continuar
-      </ion-button>
-      <ion-button expand="block" fill="clear" class="btn btn-ghost" (click)="openSettings()">
+      <button class="primary" type="button" (click)="startRun()">Nueva partida</button>
+      <button type="button" [disabled]="!saved" (click)="continueRun()">Continuar</button>
+      <button class="settings" type="button" [attr.aria-expanded]="settings" (click)="openSettings()">
         {{ settings ? 'Cerrar ajustes' : 'Ajustes' }}
-      </ion-button>
-      @if (settings) {
-      <button class="rune" type="button" [attr.aria-pressed]="reduced" (click)="toggleMotion()">
-        Reducir movimiento · {{ reduced ? 'Sí' : 'No' }}
       </button>
-      } @if (chestPreview) {
-      <a class="test-chests" routerLink="/test-cofres">Probar cofres</a>
+      @if (settings) {
+        <div class="preferences">
+          <label for="music-volume">Volumen de la música y efectos</label>
+          <span>{{ music.volume() }} %</span>
+          <input
+            #volume
+            id="music-volume"
+            type="range"
+            min="0"
+            max="100"
+            [value]="music.volume()"
+            [attr.aria-valuetext]="music.volume() + ' %'"
+            (input)="music.setVolume(volume.valueAsNumber)"
+          />
+          <button type="button" [attr.aria-pressed]="reduced" (click)="toggleMotion()">
+            Reducir movimiento · {{ reduced ? 'Sí' : 'No' }}
+          </button>
+        </div>
       }
     </section>
-
-    <footer class="footer-note">
-      <span class="dot" aria-hidden="true"></span>
-      <span>{{ saved ? 'Partida guardada en este dispositivo' : 'Bienvenido, viajero' }}</span>
-      <span class="dot" aria-hidden="true"></span>
-    </footer>
-  </div>
+    @if (saved) {
+      <small>Partida guardada en este dispositivo</small>
+    }
+  </main>
 </ion-content>

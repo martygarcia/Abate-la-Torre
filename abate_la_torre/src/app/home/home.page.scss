@@ -1,110 +1,143 @@
-.home-content {
-  --background: #0b1020;
-}
-.bg-atmosphere {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #070e1dfc 0%, #091023dc 30%, transparent 86%),
-    url('/assets/icon/fondo-inicio.jpeg') center/cover;
-}
 .home-wrap {
-  position: relative;
-  display: grid;
-  align-content: center;
-  justify-items: center;
   min-height: 100%;
-  width: min(660px, 55%);
-  padding: 36px 20px;
-  text-align: center;
-  color: var(--ivory);
-  animation: arrive 0.65s ease-out;
-}
-.eyebrow,
-.footer-note {
-  color: #e1cda8;
-  font-size: 0.9rem;
-  letter-spacing: 0.08em;
-}
-.title {
-  font: bold clamp(52px, 7vw, 100px)/0.95 Georgia;
-  margin: 20px auto;
-  color: var(--gold);
-  text-shadow:
-    0 3px #71432b,
-    0 8px 24px #000;
-}
-.title-top {
-  display: block;
-  color: white;
-}
-.title-rule {
-  margin: 28px auto 20px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  height: 1px;
-  width: 80%;
-}
-.title-rule:after {
-  content: '';
-  display: block;
-  width: 11px;
-  height: 11px;
-  transform: translateY(-5px) rotate(45deg);
-  background: var(--gold);
-  margin: auto;
-}
-.tagline {
-  line-height: 1.65;
-  text-shadow: 0 1px 5px black;
-}
-.menu {
-  width: min(100%, 320px);
-  margin: 14px auto;
-}
-.btn {
-  --border-radius: 8px;
-  --color: var(--ivory);
-  --border-color: #b29a71;
-  min-height: 48px;
-  margin: 10px auto;
-  text-transform: none;
-  font: bold 18px Georgia;
-  transition: transform 0.2s;
-}
-.btn-primary {
-  --background: linear-gradient(#ffe5aa, #dca55b);
-  --color: #261528;
-}
-.btn-secondary {
-  --background: #0b1729bd;
-}
-.btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.15);
-}
-.test-chests {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  justify-content: flex-end;
+  padding: calc(70px + env(safe-area-inset-top)) 16px max(5vh, env(safe-area-inset-bottom));
+  color: var(--ivory);
+  font-family: Georgia, serif;
+  text-shadow: 0 2px 6px black;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font: bold clamp(2rem, min(10vw, 11vh), 8rem) / 1 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
   color: var(--gold);
-  text-decoration: none;
-  font: bold 16px Georgia;
+  text-shadow: 0 2px #86512e, 0 5px 9px #080606, 0 0 26px #201207;
 }
-.test-chests::before {
+
+.title-rule {
+  width: min(390px, 80%);
+  height: 1px;
+  margin: clamp(14px, 2.4vh, 30px) auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.title-rule::after {
   content: '';
-  width: 36px;
-  height: 36px;
-  border: 1px solid #956636;
-  border-radius: 50%;
-  background: url('/assets/icon/cofre-mapa.jpeg') center / 150%;
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: auto;
+  transform: translateY(-4px) rotate(45deg);
+  background: var(--gold);
+  box-shadow: 0 0 9px #f39636;
 }
-@media (max-width: 760px) {
-  .home-wrap {
-    width: 100%;
-    background: #070e1d88;
+
+p {
+  margin: 0 0 clamp(16px, 3vh, 32px);
+  text-wrap: balance;
+  font-size: clamp(1rem, 2.25vh, 1.4rem);
+  line-height: 1.5;
+}
+
+.menu {
+  width: min(100%, 360px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+button {
+  background: #100d11d9;
+  color: var(--ivory);
+  border: 1px solid #cfad75;
+  min-height: clamp(48px, 7vh, 68px);
+  font: bold 1.25rem Georgia, serif;
+  border-radius: 5px;
+  transition: filter 160ms;
+}
+
+.primary {
+  background: var(--ember);
+  border-color: #f0bb70;
+  box-shadow: inset 0 0 0 3px #411608, 0 0 22px #fa551448;
+  text-shadow: 0 2px 3px #310e04;
+}
+
+button:disabled {
+  color: #b6a997;
+  border-color: #837057;
+}
+
+button:enabled:hover {
+  filter: brightness(1.28);
+}
+
+button:enabled:active {
+  filter: brightness(0.82);
+}
+
+.settings {
+  background: transparent;
+  border: 0;
+  min-height: 48px;
+  font-weight: normal;
+  color: var(--gold);
+}
+
+.preferences {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  overflow-wrap: anywhere;
+  align-items: center;
+  text-align: left;
+  border: 1px solid #ad8956;
+  background: #160c0af7;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.preferences button,
+input {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  min-height: 48px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+input:focus-visible {
+  outline: 2px solid var(--ice);
+}
+
+small {
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  p {
+    font-size: 0.9375rem;
   }
-  .bg-atmosphere {
-    background-position: 65% center;
+}
+
+@media (max-height: 560px) {
+  .home-wrap {
+    padding-block: 70px 14px;
+    background: #10070766;
+  }
+  .menu {
+    gap: 8px;
   }
 }

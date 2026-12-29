@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { IonButton, IonContent, ModalController } from '@ionic/angular';
+import { IonContent, ModalController } from '@ionic/angular';
 
 import { environment } from '../../environments/environment';
 import {
@@ -8,17 +8,25 @@ import {
   type NewGamePlayerData,
 } from '../components/modal-home-page/modal-home-page.component';
 import { RUN_KEY, savedCards } from '../game-page/cards';
+import { MusicService } from '../music.service';
 import { resetRelics } from '../relics';
 import { ChestAudio } from '../treasure-page/chest-audio';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
-  styleUrls: ['./home.page.scss'],
+  styleUrls: ['./home.page.scss', './atmosphere.scss'],
   standalone: true,
-  imports: [IonContent, IonButton, RouterLink],
+  imports: [IonContent, RouterLink],
 })
 export class HomePage {
+  readonly music = inject(MusicService);
+  readonly embers = Array.from({ length: 42 }, (_, index) => ({
+    left: (index * 37.42) % 100,
+    bottom: ((index * 0.4142) % 1) ** 2 * 67,
+    delay: -(index % 11),
+    duration: 5 + (index % 7),
+  }));
   readonly chestPreview = environment.chestPreview;
   private readonly router = inject(Router);
   private readonly chestAudio = inject(ChestAudio);

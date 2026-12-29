@@ -3,6 +3,7 @@ import { Component, afterNextRender, computed, inject, signal, viewChild } from 
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { environment } from '../../environments/environment';
+import { MusicService } from '../music.service';
 import type { Relic } from '../relics';
 import { availableTiers, claimChest, relics, runRelics, tiers } from '../relics';
 
@@ -43,7 +44,8 @@ export class TreasurePageComponent implements OnDestroy {
     ),
   );
   readonly tier = computed(() => tiers[this.level()]);
-  readonly muted = signal(localStorage.getItem('treasure.muted') === 'true');
+  private readonly music = inject(MusicService);
+  readonly muted = signal(this.music.silent);
   readonly odds = availableTiers(Object.values(this.saved));
   readonly total = this.odds.reduce((sum, t) => sum + t.weight, 0);
   readonly embers = Array.from({ length: 24 }, (_, i) => i);
@@ -72,6 +74,7 @@ export class TreasurePageComponent implements OnDestroy {
 
   toggleSound(): void {
     this.muted.update((m) => !m);
+    this.music.setMuted(this.muted(), !this.preview);
     if (!this.preview) localStorage.setItem('treasure.muted', String(this.muted()));
     if (this.muted()) this.audio.stop();
     else this.audio.enable();
@@ -130,5 +133,6 @@ export class TreasurePageComponent implements OnDestroy {
   ngOnDestroy(): void {
     this.scene?.stop();
     this.audio.stop();
+    if (this.preview) this.music.restorePreferences();
   }
 }

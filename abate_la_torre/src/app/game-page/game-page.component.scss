@@ -10,7 +10,7 @@
   gap: 10px;
   padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
   background:
-    linear-gradient(#07102263, #080e1b4a 48%, #080d19ed),
+    linear-gradient(#170c0c63, #32120742 48%, #120a0ced),
     url('/assets/icon/fondo-batalla.jpeg') center/cover;
 }
 .game-screen > * {
@@ -18,8 +18,8 @@
 }
 .game-topbar,
 .hand-zone {
-  background: #0b1425ed;
-  border: 1px solid #997948;
+  background: var(--panel);
+  border: 1px solid var(--bronze);
   border-radius: 12px;
   padding: 10px 18px;
   box-shadow: 0 6px 24px #0006;
@@ -31,6 +31,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+}
+.game-screen .game-topbar {
+  padding-right: calc(60px + env(safe-area-inset-right));
+  min-height: 52px;
 }
 .floor-label,
 .energy-label,
@@ -78,7 +82,7 @@ button:disabled {
 .result-card {
   max-height: 94dvh;
   overflow: auto;
-  background: #10182a;
+  background: var(--night);
   border: 2px solid currentColor;
   border-radius: 16px;
   text-align: center;
